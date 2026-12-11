@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft-07/schema#",
   "version": "1.0.0",
   "description": "Downstream Curated Agent Skills Hub for Harsh Singh (harshsinghmp)",
-  "lastUpdated": "2026-09-07T05:53:56.192Z",
+  "lastUpdated": "2026-12-11T20:26:45.791Z",
   "skills": [
     {
       "name": "60fps-animation",
@@ -24,6 +24,18 @@
         "repo": "iart-ai/web-animation-skills",
         "branch": "main",
         "sourcePath": "skills/accessible-animation",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "afk",
+      "category": "general",
+      "description": "Synced from jakubkrehel/skills",
+      "upstream": {
+        "repo": "jakubkrehel/skills",
+        "branch": "main",
+        "sourcePath": "skills/afk",
         "host": "github"
       },
       "autoAdded": true
@@ -85,6 +97,18 @@
       "autoAdded": true
     },
     {
+      "name": "animation-performance",
+      "category": "general",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/animation-performance",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "animation-vocabulary",
       "category": "general",
       "description": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in; \"the iOS rubber-band scroll\" → Rubber-banding). Use when the user asks \"what's it called when…\", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.",
@@ -127,6 +151,18 @@
         "repo": "iart-ai/web-animation-skills",
         "branch": "main",
         "sourcePath": "skills/ascii-animation",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "ask-emil",
+      "category": "general",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/ask-emil",
         "host": "github"
       },
       "autoAdded": true
@@ -192,6 +228,18 @@
       "autoAdded": true
     },
     {
+      "name": "better-motion",
+      "category": "general",
+      "description": "Synced from jakubkrehel/skills",
+      "upstream": {
+        "repo": "jakubkrehel/skills",
+        "branch": "main",
+        "sourcePath": "skills/better-motion",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "better-typography",
       "category": "creative",
       "description": "Focuses on type scale, spacing, sizing, variable fonts, OpenType features, wrapping, truncation and other details that make typography feel great across your product.",
@@ -245,6 +293,42 @@
         "repo": "jakubkrehel/skills",
         "branch": "main",
         "sourcePath": "skills/break",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "break-ui",
+      "category": "creative",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/break-ui",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "build-design",
+      "category": "creative",
+      "description": "Synced from jakubkrehel/skills",
+      "upstream": {
+        "repo": "jakubkrehel/skills",
+        "branch": "main",
+        "sourcePath": "skills/build-design",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "choreograph",
+      "category": "general",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/choreograph",
         "host": "github"
       },
       "autoAdded": true
@@ -340,6 +424,30 @@
       "version": "1.0.0"
     },
     {
+      "name": "diagnosing-superpowers",
+      "category": "general",
+      "description": "Synced from obra/superpowers",
+      "upstream": {
+        "repo": "obra/superpowers",
+        "branch": "main",
+        "sourcePath": "skills/diagnosing-superpowers",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "category": "general",
+      "description": "Synced from obra/superpowers",
+      "upstream": {
+        "repo": "obra/superpowers",
+        "branch": "main",
+        "sourcePath": "skills/dispatching-parallel-agents",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "doc-drafter",
       "category": "delivery",
       "description": "Produces a solid first draft of a business document or contract from a short brief. Covers SOW / statement of work, NDA, proposal, MSA, service agreement, engagement letter, and offer letter. Claude should use this skill when the user says \"draft a contract\", \"first draft of this doc\", \"draft an SOW / NDA / proposal\", \"write me a first draft\", or hands over a brief and wants a document built. Draft only, for human and legal review. It is not legal advice, is never final or execution-ready, and never sends or signs anything.",
@@ -419,6 +527,30 @@
       "autoAdded": true
     },
     {
+      "name": "finishing-a-development-branch",
+      "category": "general",
+      "description": "Synced from obra/superpowers",
+      "upstream": {
+        "repo": "obra/superpowers",
+        "branch": "main",
+        "sourcePath": "skills/finishing-a-development-branch",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "fix-layout-shift",
+      "category": "general",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/fix-layout-shift",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "follow-up-chaser",
       "category": "delivery",
       "description": "Finds the email threads where you are waiting on someone else, then drafts the nudge for you to send. Claude should use this skill whenever the user asks \"who owes me a reply\", \"what am I waiting on\", \"chase my follow-ups\", \"nudge them\", \"chase that up\", \"which of my emails went unanswered\", or wants to sweep sent mail for stalled threads and get polite chase drafts. Reads email (Gmail or Microsoft 365, including sent mail) and Google Calendar for context. Draft-only. The user always sends.",
@@ -456,6 +588,18 @@
         "sourcePath": "skills/gemini-infographic"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "gestures",
+      "category": "general",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/gestures",
+        "host": "github"
+      },
+      "autoAdded": true
     },
     {
       "name": "glassmorphism",
@@ -539,6 +683,18 @@
       "autoAdded": true
     },
     {
+      "name": "interrupt-ui",
+      "category": "creative",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/interrupt-ui",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "invoice-chaser",
       "category": "delivery",
       "description": "Spots overdue receivables in Xero or Stripe and drafts the chase emails, sorted by how late each invoice is and worded to match a polite escalation ladder. Claude should use this skill when the user asks to \"chase overdue invoices\", \"who owes me money\", \"AR follow-up\", \"chase unpaid invoices\", \"outstanding invoices\", \"credit control\", or wants their accounts receivable followed up. Pulls every figure from Xero or Stripe and drafts each chase in Gmail. Draft-only: the Gmail connector cannot send, so the user reviews and sends every chase.",
@@ -554,6 +710,18 @@
       "category": "engineering",
       "description": "Writes, debugs, and refactors JavaScript code using modern ES2023+ features, async/await patterns, ESM module systems, and Node.js APIs. Use when building vanilla JavaScript applications, implementing Promise-based async flows, optimising browser or Node.js performance, working with Web Workers or Fetch API, or reviewing .js/.mjs/.cjs files for correctness and best practices.",
       "version": "1.0.0"
+    },
+    {
+      "name": "learn-taste",
+      "category": "general",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/learn-taste",
+        "host": "github"
+      },
+      "autoAdded": true
     },
     {
       "name": "lottie-animation",
@@ -608,6 +776,90 @@
       "autoAdded": true
     },
     {
+      "name": "mobile-native",
+      "category": "general",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/mobile-native",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-accounts",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-accounts",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-analytics",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-analytics",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-animate",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/design-interface/muse-animate",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-audit",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/quality-review/muse-audit",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-automation",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-automation",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-brand",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-brand",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "muse-brief",
       "category": "cognitive",
       "description": "Proactive daily briefing and knowledge hygiene governor. Scans decaying knowledge, audits policy staleness, tracks overdue due_at deadlines, and surfaces unresolved open loops with zero resident daemons.",
@@ -616,6 +868,18 @@
         "sourcePath": ".agents/skills/muse-brief"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "muse-brief-2",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": "skills/muse-brief",
+        "host": "github"
+      },
+      "autoAdded": true
     },
     {
       "name": "muse-capture",
@@ -628,6 +892,114 @@
       "version": "1.0.0"
     },
     {
+      "name": "muse-capture-2",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": "skills/muse-capture",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-clean-system-cache",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/reflection-maintenance/muse-clean-system-cache",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-client-comms",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-client-comms",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-coach",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/reflection-maintenance/muse-coach",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-code-review",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/quality-review/muse-code-review",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-content",
+      "category": "marketing",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-content",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-context-anchor",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/context-orchestration/muse-context-anchor",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-coupling-router",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/context-orchestration/muse-coupling-router",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-crm",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-crm",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "muse-current",
       "category": "cognitive",
       "description": "Active working constraints and interruption-proof session handoff manager. Synchronizes hard invariants, open loops, and in-flight checkpoints directly into CURRENT.md.",
@@ -636,6 +1008,114 @@
         "sourcePath": ".agents/skills/muse-current"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "muse-current-2",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": "skills/muse-current",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-database",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-database",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-dead-letter",
+      "category": "marketing",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/quality-review/muse-dead-letter",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-design",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-design",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-devops",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-devops",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-drift",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": ".agents/skills/muse-drift",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-evidence-ledger",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/context-orchestration/muse-evidence-ledger",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-gauntlet-loop",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/quality-review/muse-gauntlet-loop",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-git",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/core-engine/muse-git",
+        "host": "github"
+      },
+      "autoAdded": true
     },
     {
       "name": "muse-graph",
@@ -648,6 +1128,18 @@
       "version": "1.0.0"
     },
     {
+      "name": "muse-graph-2",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": "skills/muse-graph",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "muse-ground",
       "category": "cognitive",
       "description": "Pre-flight context and invariant grounding for AI coding agents. Retrieves Top-K relevant memories, active USER.md persona, and CURRENT.md working constraints at the start of any session or major task.",
@@ -658,6 +1150,366 @@
       "version": "1.0.0"
     },
     {
+      "name": "muse-ground-2",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": "skills/muse-ground",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-growth",
+      "category": "marketing",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-growth",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-gtm",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-gtm",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-health",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": ".agents/skills/muse-health",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-humanize",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/quality-review/muse-humanize",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-incident-response",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-incident-response",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-mesh",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": ".agents/skills/muse-mesh",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-mobile",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-mobile",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-new-project",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/core-engine/muse-new-project",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-obliterate",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/reflection-maintenance/muse-obliterate",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-ops",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-ops",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-paidads",
+      "category": "marketing",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-paidads",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-periodic-retreat",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/reflection-maintenance/muse-periodic-retreat",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-pua",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/quality-review/muse-pua",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-qa-launch",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-qa-launch",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-refactor",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/design-interface/muse-refactor",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-relay",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/context-orchestration/muse-relay",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-research",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-research",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-retain",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-retain",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-sales-enablement",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-sales-enablement",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-secretary",
+      "category": "governance",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/context-orchestration/muse-secretary",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-security",
+      "category": "governance",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/quality-review/muse-security",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-seo",
+      "category": "marketing",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-seo",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-smm",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-smm",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-sync",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": ".agents/skills/muse-sync",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-telegram",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-telegram",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-updateagents",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/core-engine/muse-updateagents",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-updatedocs",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/core-engine/muse-updatedocs",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-webdev",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/agency-delivery/muse-webdev",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "muse-why",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": ".agents/skills/muse-why",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "muse-wiki",
       "category": "cognitive",
       "description": "Obsidian-compatible knowledge compounding and entity graph generation. Compiles confirmed memories into interlinked Markdown concept pages and tracks named entity co-occurrences.",
@@ -666,6 +1518,18 @@
         "sourcePath": ".agents/skills/muse-wiki"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "muse-wiki-2",
+      "category": "cognitive",
+      "description": "Synced from harshsinghmp/musememory",
+      "upstream": {
+        "repo": "harshsinghmp/musememory",
+        "branch": "main",
+        "sourcePath": "skills/muse-wiki",
+        "host": "github"
+      },
+      "autoAdded": true
     },
     {
       "name": "new-project",
@@ -698,6 +1562,18 @@
         "sourcePath": "skills/niche-research"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "oklch-skill",
+      "category": "general",
+      "description": "Synced from harshsinghmp/muse-skills",
+      "upstream": {
+        "repo": "harshsinghmp/muse-skills",
+        "branch": "main",
+        "sourcePath": "skills/core-engine/muse-updateagents/templates/.agents/skills/oklch-skill",
+        "host": "github"
+      },
+      "autoAdded": true
     },
     {
       "name": "page-transition-animation",
@@ -812,6 +1688,18 @@
       "version": "1.0.0"
     },
     {
+      "name": "receiving-code-review",
+      "category": "engineering",
+      "description": "Synced from obra/superpowers",
+      "upstream": {
+        "repo": "obra/superpowers",
+        "branch": "main",
+        "sourcePath": "skills/receiving-code-review",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "reels-scripting",
       "category": "creative",
       "description": "Turn a reference Instagram Reel into a script for your own Reel, tuned to your voice and repurposed from your newsletter content. Takes a Reel URL or Notion reference link, uses Apify to scrape the video, sends it to Gemini 2.5 Flash for full transcript + hook + structure analysis, then writes a new script applying the same patterns to your newsletter topic. Use this skill whenever the user says \"script a reel\", \"reels scripting\", \"turn this into a reel\", pastes an Instagram Reel URL, or references their Notion outlier reels database. Requires APIFY_API_TOKEN and GOOGLE_AI_API_KEY environment variables.",
@@ -821,6 +1709,18 @@
         "sourcePath": "skills/reels-scripting"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "remove-animations",
+      "category": "general",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/remove-animations",
+        "host": "github"
+      },
+      "autoAdded": true
     },
     {
       "name": "requesting-code-review",
@@ -919,6 +1819,18 @@
       "version": "1.0.0"
     },
     {
+      "name": "state-machine",
+      "category": "general",
+      "description": "Synced from jakubkrehel/skills",
+      "upstream": {
+        "repo": "jakubkrehel/skills",
+        "branch": "main",
+        "sourcePath": "skills/state-machine",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "subagent-driven-development",
       "category": "engineering",
       "description": "Use when executing implementation plans with independent tasks in the current session",
@@ -1000,6 +1912,18 @@
       "version": "1.0.0"
     },
     {
+      "name": "upskill",
+      "category": "general",
+      "description": "Synced from jakubkrehel/skills",
+      "upstream": {
+        "repo": "jakubkrehel/skills",
+        "branch": "main",
+        "sourcePath": "skills/upskill",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "using-git-worktrees",
       "category": "engineering",
       "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
@@ -1033,6 +1957,30 @@
         "repo": "jakubkrehel/skills",
         "branch": "main",
         "sourcePath": "skills/variant",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "verification-before-completion",
+      "category": "general",
+      "description": "Synced from obra/superpowers",
+      "upstream": {
+        "repo": "obra/superpowers",
+        "branch": "main",
+        "sourcePath": "skills/verification-before-completion",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "viewport-audit",
+      "category": "general",
+      "description": "Synced from jakubkrehel/skills",
+      "upstream": {
+        "repo": "jakubkrehel/skills",
+        "branch": "main",
+        "sourcePath": "skills/viewport-audit",
         "host": "github"
       },
       "autoAdded": true
@@ -1086,6 +2034,18 @@
         "sourcePath": "skills/writing-plans"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "writing-skills",
+      "category": "general",
+      "description": "Synced from obra/superpowers",
+      "upstream": {
+        "repo": "obra/superpowers",
+        "branch": "main",
+        "sourcePath": "skills/writing-skills",
+        "host": "github"
+      },
+      "autoAdded": true
     },
     {
       "name": "youtube-thumbnail",
