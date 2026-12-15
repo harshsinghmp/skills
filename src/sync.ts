@@ -366,17 +366,29 @@ async function discoverNewSkills(
         branch: info.branch,
         token,
       });
+      // A same-named skill already registered from this repo (even at a
+      // different harness path) is a duplicate copy, not a newly added skill.
+      const sameRepoNames = new Set(
+        manifest.skills
+          .filter((s) => s.upstream?.repo === repo)
+          .flatMap((s) => [
+            s.name.toLowerCase(),
+            (s.upstream!.sourcePath.split("/").pop() ?? "").toLowerCase(),
+          ])
+      );
       for (const found of result.skills) {
         const key = `${repo}#${found.path}`;
         if (existingPaths.has(key)) continue;
 
         const baseName = found.declaredName || found.dirName;
+        if (sameRepoNames.has(baseName.toLowerCase())) continue;
         const name = uniqueName(baseName, existingNames);
         if (name !== baseName) {
           console.warn(`[DISCOVER] Name collision for '${baseName}' from ${repo}; using '${name}'.`);
         }
         existingNames.add(name.toLowerCase());
         existingPaths.add(key);
+        sameRepoNames.add(baseName.toLowerCase());
 
         const entry: SkillEntry = {
           name,

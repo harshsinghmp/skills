@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft-07/schema#",
   "version": "1.0.0",
   "description": "Downstream Curated Agent Skills Hub for Harsh Singh (harshsinghmp)",
-  "lastUpdated": "2026-09-07T05:53:56.192Z",
+  "lastUpdated": "2026-12-15T11:51:50.827Z",
   "skills": [
     {
       "name": "60fps-animation",
@@ -228,6 +228,222 @@
       "autoAdded": true
     },
     {
+      "name": "blotato-automate-facebook",
+      "category": "marketing",
+      "description": "The simplest way for a complete beginner to automate their Facebook Page. Walks a non-technical person through it one small step at a time and does the work for them. Covers the brand brief, a viral hook, a Reel made with ContentSkills from their brand brief, the caption, scheduling it to their Page with Blotato, and an automatic message for everyone who comments a keyword. It runs the existing skills (brand-brief, viral-hooks, make-video, post-writer, post-scheduler), so the user never needs their names. Triggers on \"automate my Facebook\", \"put my Facebook page on autopilot\", \"help me post on Facebook\", \"I don't know how to do Facebook\", \"set up Facebook for my business\".",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/automate-facebook",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-automate-instagram",
+      "category": "marketing",
+      "description": "The simplest way for a complete beginner to automate their Instagram. Walks a non-technical person through it one small step at a time and does the work for them. Covers the brand brief, a viral hook, a Reel made with ContentSkills from their brand brief, the caption, scheduling it with Blotato, and an automatic DM for everyone who comments a keyword. It runs the existing skills (brand-brief, viral-hooks, make-video, post-writer, post-scheduler), so the user never needs their names. Triggers on \"automate my Instagram\", \"put my Instagram on autopilot\", \"help me post on Instagram\", \"I don't know how to do Instagram\", \"set up Instagram for my business\".",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/automate-instagram",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-automate-linkedin",
+      "category": "marketing",
+      "description": "The simplest way for a complete beginner to automate their LinkedIn. Walks a non-technical person through it one small step at a time and does the work for them. Covers the brand brief, a viral hook, a video made with ContentSkills from their brand brief, the caption, and scheduling it with Blotato. It runs the existing skills (brand-brief, viral-hooks, make-video, post-writer, post-scheduler), so the user never needs their names. Triggers on \"automate my LinkedIn\", \"put my LinkedIn on autopilot\", \"help me post on LinkedIn\", \"I don't know how to do LinkedIn\", \"set up LinkedIn for my business\".",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/automate-linkedin",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-automate-twitter",
+      "category": "marketing",
+      "description": "The simplest way for a complete beginner to automate their X (Twitter). Walks a non-technical person through it one small step at a time and does the work for them. Covers the brand brief, a viral hook, a text post written from their brand brief, and scheduling it with Blotato. Text only, no video. It runs the existing skills (brand-brief, viral-hooks, post-writer, post-scheduler), so the user never needs their names. Triggers on \"automate my Twitter\", \"automate my X\", \"put my Twitter on autopilot\", \"help me post on X\", \"I don't know what to tweet\".",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/automate-twitter",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-automate-youtube",
+      "category": "marketing",
+      "description": "The simplest way for a complete beginner to automate their YouTube channel. Walks a non-technical person through it one small step at a time and does the work for them. Covers the brand brief, a viral hook, a Short made with ContentSkills from their brand brief, its title and description, and scheduling it with Blotato. It runs the existing skills (brand-brief, viral-hooks, make-video, post-writer, post-scheduler), so the user never needs their names. Triggers on \"automate my YouTube\", \"put my YouTube on autopilot\", \"help me post YouTube Shorts\", \"I don't know how to do YouTube\", \"set up YouTube for my business\".",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/automate-youtube",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-brand-brief",
+      "category": "marketing",
+      "description": "Capture or update a small business owner's brand brief — what they sell, who buys, the action they want readers to take, recent stories, and voice. Saves it to the service with contentskills_save_brand_brief so other content skills can read it. Triggers on \"set up my brand,\" \"update my business info,\" \"save my brand voice,\" or when other skills need brand context and no brief is saved yet.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/brand-brief",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-content-coach",
+      "category": "marketing",
+      "description": "Guides a beginner marketer end-to-end from \"I don't know what to post\" to a scheduled social post. Auto-runs brand-brief, idea brainstorm, post-writer, and post-grader in one conversation. Triggers on broad asks like \"help me post something,\" \"I want to start posting,\" \"write me a post but I don't know what about,\" or any vague content request.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/content-coach",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-generate",
+      "category": "marketing",
+      "description": "AI-generated footage (image-to-video through kie.ai, a paid service). Runs on the user's own machine with their own kie.ai key and at their own cost; the hosted service does not run it and only takes the finished still or clip as an upload. For a narrated or edited video made by the service use make-video instead. Generate faceless video content cheaply and consistently. Draft a still on a cheap model, run a pre-animate quality check, then animate the approved still through kie.ai, always routing to the lowest cost model. Enforces a running spend cap with a cost ledger, applies reusable style and character presets so a whole channel stays consistent, and outputs a publish-ready clip that goes into a ContentSkills project or the brand workspace and hands off to Blotato for scheduling. Triggers on /generate, generate image, generate video, make a POV clip, animate this.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/generate",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-make-video",
+      "category": "marketing",
+      "description": "Use when making or editing short vertical videos with the hosted ContentSkills service — writing or changing a storyboard, editing a talking-head clip (cut, transcribe, layouts, zooms, captions, effects, transitions, sounds), choosing or building theme pieces, re-making one section, or acting on the user's review notes.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/make-video",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-personal-brand-os",
+      "category": "marketing",
+      "description": "Weekly Personal Brand OS for ContentSkills, with the live 3-tab Brand Studio page of its web app. Orchestrates full 7-day dated content calendars (weeks/YYYY-MM-DD/), custom carousel style extraction from references/ with PNG slides drawn by the service, reusable carousel and video style libraries synced to the video editor, lean 1-folder-per-post cards, approval-gated multi-platform scheduling & Comment-to-DM lead capture via Blotato, and plain-English weekly growth reviews. Triggers on \"personal brand os\", \"plan my week\", \"create content for the week\", \"write this week's posts\", \"create a carousel style\", \"match the style in references/\", \"generate new carousels\", \"open my studio\", \"open my board\", \"open my carousel styles\", \"open my video styles\", \"set up Blotato\", \"connect Blotato\", \"schedule my week\", \"schedule it\", \"create a new DM automation\", \"how did I do\", or \"weekly review\". For single-post writing or grading without a weekly calendar, defer to content-coach / post-writer / post-grader.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/personal-brand-os",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-post-grader",
+      "category": "marketing",
+      "description": "Grade a social media post for VIRALITY. Scores hook strength (50% — most critical), curiosity, emotional charge, share-worthiness, voice match, polarity, and platform fit. Returns a score out of 10, a scorecard, and the top 3 fixes ranked by impact. Auto-invoked by post-writer; usable standalone when a user pastes their own draft and asks \"is this good?\" or \"grade this post.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/post-grader",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-post-scheduler",
+      "category": "marketing",
+      "description": "Schedule a finished social post to one or more platforms via the Blotato API. Handles single-platform and multi-platform scheduling, fetches connected accounts, applies a final pre-publish check, and returns scheduled time + post IDs. Triggers on \"schedule this,\" \"post this to [platform],\" or as the final step in content-coach and post-writer flows. Falls back to giving the post in the conversation to copy and paste if Blotato isn't configured.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/post-scheduler",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-post-writer",
+      "category": "marketing",
+      "description": "Write a complete social media post (hook + body + CTA) from a topic or idea, sized for the target platform. Reads the brand brief (contentskills_get_brand_brief) for voice and audience context, applies proven hook patterns, and auto-runs post-grader as a final quality pass before returning the post. Triggers on \"write me a post about X,\" \"draft a [platform] post,\" or any specific writing request with a topic.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/post-writer",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-quality-check",
+      "category": "marketing",
+      "description": "Check a finished video before calling it done, and keep fixing the storyboard and re-making until it passes. Catches captions on the face, captions outside the app safe zone or running into graphics, graphics covering the face, wrong format, bad loudness, dead air, black or frozen frames. Use after every \"make\" job (contentskills_start_job) and before reporting a video to the user.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/quality-check",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-repurpose",
+      "category": "marketing",
+      "description": "Turns one long-form input (blog post, newsletter, YouTube transcript, or script) into 3 platform-native LinkedIn posts, 5 X/Twitter threads, and 2 short-form video scripts for Reels/TikTok. Extracts the core themes first, opens every output with a tested hook from the viral-hooks library, sizes each to its platform, and runs post-grader before returning. Triggers on \"repurpose this,\" \"turn this into posts,\" \"break this into content,\" or any paste of long content with a request for multiple posts.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/repurpose",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-reverse-engineer",
+      "category": "marketing",
+      "description": "Reverse engineer a video or image the user likes, frame by frame - the hook (what the first 3 seconds show, say and do) and the style (colours, type, captions, layouts, graphics, transitions, sound, pace) - and report it as a breakdown they can reuse. Triggers on \"reverse engineer this video\", \"break down this reel\", \"why does this hook work\", \"what style is this\", \"copy this style\", \"make one like this\", or any video, image or video link given as a reference. Use before make-video when the user wants a video like one they have seen.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/reverse-engineer",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-setup",
+      "category": "marketing",
+      "description": "Set up ContentSkills by Blotato on this computer and connect an agent to it. Triggers on \"setup blotato contentskills\", \"set up contentskills\", \"install contentskills\", \"connect contentskills\", \"connect my agent\", \"set me up\" (when the user means Blotato's ContentSkills).",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/setup",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
+      "name": "blotato-viral-hooks",
+      "category": "marketing",
+      "description": "A curated library of 100 proven viral hook frameworks across 13 categories (Receipts, Contrarian, Negative Frame, Stolen Lessons, Curiosity Gap, and more). Picks the strongest hook pattern for a given topic and platform, fills it in, generates 3 variations, and runs the first-3-words test. Triggers on \"give me a hook for X,\" \"write hook options,\" \"my intro is boring,\" or any request for an opening line. Auto-invoked by post-writer and repurpose to open every draft with a tested hook instead of a generic AI intro.",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/viral-hooks",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "brainstorming",
       "category": "creative",
       "description": "Use before creative or constructive work (features, architecture, behavior). Transforms vague ideas into validated designs through disciplined reasoning and collaboration.",
@@ -407,6 +623,18 @@
       "version": "1.0.0"
     },
     {
+      "name": "fframes-video",
+      "category": "creative",
+      "description": "Create, animate, review and render videos in code with fframes (Rust, SVG scenes, ffmpeg encoding, Skia GPU rendering). Use whenever the user wants a video, animation, motion graphic, explainer, promo, social clip, title card, podcast visual, lyric/caption video or any rendered .mp4/.webm made programmatically, or asks to change, fix, speed up or check an fframes video. Covers installing fframes, creating a project, designing good-looking motion, 3D shots (fframes::three_d, three.js style scenes), sound (music, voice, SFX, loudness), watching it in a real-time preview window, and checking the result without watching it: frames and contact sheets as PNG, automatic problem detection, loudness numbers, fast draft and range renders.",
+      "upstream": {
+        "repo": "dmtrKovalenko/fframes",
+        "branch": "main",
+        "sourcePath": "skills/fframes-video",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "find-animation-opportunities",
       "category": "general",
       "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
@@ -502,6 +730,18 @@
         "sourcePath": "skills/hook-generator"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "impeccable",
+      "category": "creative",
+      "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+      "upstream": {
+        "repo": "pbakaus/impeccable",
+        "branch": "main",
+        "sourcePath": ".agents/skills/impeccable",
+        "host": "github"
+      },
+      "autoAdded": true
     },
     {
       "name": "improve-animations",

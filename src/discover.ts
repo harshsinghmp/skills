@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { DiscoveredSkill, DiscoveryResult } from "./types.ts";
 
-const EXCLUDED_DIR_PARTS = /(^|\/)(node_modules|\.git|\.github|dist|build|\.cache|target|vendor)(\/|$)/;
+const EXCLUDED_DIR_PARTS =
+  /(^|\/)(node_modules|\.git|\.github|dist|build|\.cache|target|vendor|tests|test|fixtures)(\/|$)/;
 
 interface GitHubTreeEntry {
   path: string;
@@ -202,15 +203,32 @@ function parseFrontmatter(content: string): { name?: string; description?: strin
   return { name, description };
 }
 
-function dedupeSkillDirs(skills: DiscoveredSkill[]): DiscoveredSkill[] {
-  const seen = new Set<string>();
-  const out: DiscoveredSkill[] = [];
+/**
+ * Collapses duplicate copies of the same skill kept under several harness
+ * directories (e.g. `.claude/skills/x`, `.cursor/skills/x`, `plugin/skills/x`)
+ * into one canonical copy. Identity is the declared frontmatter name when
+ * known, otherwise the directory name.
+ */
+export function dedupeSkillDirs(skills: DiscoveredSkill[]): DiscoveredSkill[] {
+  const byIdentity = new Map<string, DiscoveredSkill>();
   for (const s of skills) {
-    if (!s.dirName) continue;
-    const key = `${s.path}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(s);
+    if (!s.dirName && !s.declaredName) continue;
+    const key = (s.declaredName || s.dirName).toLowerCase();
+    const existing = byIdentity.get(key);
+    if (!existing || canonicalRank(s) < canonicalRank(existing)) {
+      byIdentity.set(key, s);
+    }
   }
-  return out;
+  return [...byIdentity.values()];
+}
+
+/** Lower wins. Prefers repo-root `skills/<name>`, then the `.agents/skills` layout. */
+function canonicalRank(s: DiscoveredSkill): number {
+  const segments = s.path.split("/");
+  if (segments.some((seg) => seg === "tests" || seg === "test" || seg === "fixtures")) return 5;
+  if (s.path === `skills/${s.dirName}`) return 0;
+  if (s.path === s.dirName) return 1;
+  if (s.path === `.agents/skills/${s.dirName}`) return 2;
+  if (segments[segments.length - 2] === "skills") return 3;
+  return 4;
 }
