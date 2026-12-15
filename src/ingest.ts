@@ -79,6 +79,16 @@ async function registerWholeRepo(
     manifest.skills.map((s) => (s.upstream ? `${s.upstream.repo}#${s.upstream.sourcePath}` : ""))
   );
   const existingNames = new Set(manifest.skills.map((s) => s.name.toLowerCase()));
+  // Same-named skills already registered from this repo are duplicate
+  // harness copies of an existing skill, not new skills.
+  const sameRepoNames = new Set(
+    manifest.skills
+      .filter((s) => s.upstream?.repo === source.repo)
+      .flatMap((s) => [
+        s.name.toLowerCase(),
+        (s.upstream!.sourcePath.split("/").pop() ?? "").toLowerCase(),
+      ])
+  );
 
   for (const found of discovery.skills) {
     const pathKey = `${source.repo}#${found.path}`;
@@ -88,12 +98,17 @@ async function registerWholeRepo(
     }
 
     const baseName = found.declaredName || found.dirName;
+    if (sameRepoNames.has(baseName.toLowerCase())) {
+      report.skipped++;
+      continue;
+    }
     const name = uniqueName(baseName, existingNames);
     if (name !== baseName) {
       console.warn(`[INGEST] Name collision for '${baseName}'; registering as '${name}'.`);
     }
     existingNames.add(name.toLowerCase());
     existingPaths.add(pathKey);
+    sameRepoNames.add(baseName.toLowerCase());
 
     const entry: SkillEntry = {
       name,
