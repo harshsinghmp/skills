@@ -6,6 +6,9 @@ All notable changes to this hub are documented here, following [Keep a Changelog
 
 ### Added
 
+- `impeccable` (pbakaus/impeccable, `.agents/skills/impeccable`) and `fframes-video` (dmtrKovalenko/fframes, `skills/fframes-video`) upstream skills, category `creative`; tracked by the daily sync via `skills.manifest.json`.
+- All 18 `blotato/contentskills` skills, category `marketing`, renamed with a `blotato-` prefix (`blotato-automate-*`, `blotato-brand-brief`, `blotato-content-coach`, `blotato-generate`, `blotato-make-video`, `blotato-personal-brand-os`, `blotato-post-grader`, `blotato-post-scheduler`, `blotato-post-writer`, `blotato-quality-check`, `blotato-repurpose`, `blotato-reverse-engineer`, `blotato-setup`, `blotato-viral-hooks`) so generic upstream names stay distinguishable in this hub; the prefix also resolves the `post-writer` collision with the `charlie947/social-media-skills` skill. Folder/frontmatter name drift warnings for these are expected (upstream `SKILL.md` files are never edited).
+- Discovery now collapses same-named harness copies of a skill (e.g. `.claude/skills/x`, `plugin/skills/x`) to one canonical copy and ignores `tests/`/`fixtures/` skill copies, so daily `--discover` syncs cannot re-register duplicates like `impeccable-2`.
 - Link-only ingest protocol in `AGENTS.md`: any agent with just a skill link runs `bun run add <link>` then `bun run validate`.
 - Contract tests (`tests/link-ingest.test.ts`) covering collision suffixing and path re-registration skips.
 - `CONTRIBUTING.md`, issue templates, and pull request template.
