@@ -53,6 +53,14 @@ jobs:
       - name: Validate Synced Skills
         run: bun run validate
 
+      - name: Run Test Suite & Typecheck
+        # The sync PR is authored by github-actions[bot], so its own pull_request
+        # CI run is held as action_required until a maintainer approves it. Gate
+        # the sync here instead of relying on that approval.
+        run: |
+          bun test
+          bun run typecheck
+
       - name: Check for Changes
         id: git-diff
         run: |

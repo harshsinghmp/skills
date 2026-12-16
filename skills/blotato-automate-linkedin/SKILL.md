@@ -1,5 +1,5 @@
 ---
-name: automate-linkedin
+name: blotato-automate-linkedin
 description: The simplest way for a complete beginner to automate their LinkedIn. Walks a non-technical person through it one small step at a time and does the work for them. Covers the brand brief, a viral hook, a video made with ContentSkills from their brand brief, the caption, and scheduling it with Blotato. It runs the existing skills (brand-brief, viral-hooks, make-video, post-writer, post-scheduler), so the user never needs their names. Triggers on "automate my LinkedIn", "put my LinkedIn on autopilot", "help me post on LinkedIn", "I don't know how to do LinkedIn", "set up LinkedIn for my business".
 argument-hint: "[optional: what the first post is about]"
 allowed-tools: AskUserQuestion

@@ -1,5 +1,5 @@
 ---
-name: quality-check
+name: blotato-quality-check
 description: Check a finished video before calling it done, and keep fixing the storyboard and re-making until it passes. Catches captions on the face, captions outside the app safe zone or running into graphics, graphics covering the face, wrong format, bad loudness, dead air, black or frozen frames. Use after every "make" job (contentskills_start_job) and before reporting a video to the user.
 ---
 

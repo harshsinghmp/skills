@@ -1,5 +1,5 @@
 ---
-name: automate-youtube
+name: blotato-automate-youtube
 description: The simplest way for a complete beginner to automate their YouTube channel. Walks a non-technical person through it one small step at a time and does the work for them. Covers the brand brief, a viral hook, a Short made with ContentSkills from their brand brief, its title and description, and scheduling it with Blotato. It runs the existing skills (brand-brief, viral-hooks, make-video, post-writer, post-scheduler), so the user never needs their names. Triggers on "automate my YouTube", "put my YouTube on autopilot", "help me post YouTube Shorts", "I don't know how to do YouTube", "set up YouTube for my business".
 argument-hint: "[optional: what the first post is about]"
 allowed-tools: AskUserQuestion

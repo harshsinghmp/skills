@@ -1,5 +1,5 @@
 ---
-name: make-video
+name: blotato-make-video
 description: Use when making or editing short vertical videos with the hosted ContentSkills service — writing or changing a storyboard, editing a talking-head clip (cut, transcribe, layouts, zooms, captions, effects, transitions, sounds), choosing or building theme pieces, re-making one section, or acting on the user's review notes.
 ---
 

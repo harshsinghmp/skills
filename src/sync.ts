@@ -241,7 +241,7 @@ function syncSingleSkill(
   }
 
   const targetFull = join(baseDir, skill.name);
-  const contentEqual = directoriesEqual(sourceFull, targetFull, ".upstream-meta.json");
+  const contentEqual = directoriesEqual(sourceFull, targetFull, ".upstream-meta.json", skill.name);
 
   if (contentEqual) {
     const existingMetaPath = join(targetFull, ".upstream-meta.json");
@@ -283,6 +283,7 @@ function syncSingleSkill(
 
   rmSync(targetFull, { recursive: true, force: true });
   cpSync(sourceFull, targetFull, { recursive: true });
+  applyNameOverride(targetFull, skill.name);
 
   const meta: UpstreamMeta = {
     upstream: group.host === "git" ? group.repo : `https://github.com/${group.repo}`,
@@ -301,7 +302,31 @@ function syncSingleSkill(
   };
 }
 
-function directoriesEqual(source: string, target: string, ignoreFile?: string): boolean {
+/**
+ * Installed skill names come from the SKILL.md frontmatter `name:`, not the
+ * folder. Manifest names (e.g. `blotato-setup`) are therefore written into the
+ * copied frontmatter so the hub can disambiguate skills whose upstream names
+ * collide. This single line is the only edit the sync engine makes to upstream
+ * content; `directoriesEqual` normalizes it so syncs still report `unchanged`.
+ */
+export function applyNameOverride(skillDir: string, name: string): boolean {
+  const file = join(skillDir, "SKILL.md");
+  if (!existsSync(file)) return false;
+  const content = readFileSync(file, "utf8");
+  const frontmatter = content.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
+  if (!frontmatter) return false;
+  const updated = content.replace(/^name:[^\r\n]*/m, `name: ${name}`);
+  if (updated === content) return false;
+  writeFileSync(file, updated, "utf8");
+  return true;
+}
+
+export function directoriesEqual(
+  source: string,
+  target: string,
+  ignoreFile?: string,
+  expectedName?: string
+): boolean {
   if (!existsSync(target) || !statSync(target).isDirectory()) return false;
   const sourceFiles = listFilesRecursive(source, ignoreFile);
   const targetFiles = listFilesRecursive(target, ignoreFile);
@@ -310,11 +335,20 @@ function directoriesEqual(source: string, target: string, ignoreFile?: string): 
 
   for (const rel of sourceFiles) {
     if (!targetSet.has(rel)) return false;
-    const a = readFileSync(join(source, rel));
-    const b = readFileSync(join(target, rel));
+    let a = readFileSync(join(source, rel));
+    let b = readFileSync(join(target, rel));
+    if (expectedName && rel === "SKILL.md") {
+      // The managed `name:` line may differ from upstream; compare it as equal.
+      a = Buffer.from(normalizeNameLine(a.toString("utf8"), expectedName));
+      b = Buffer.from(normalizeNameLine(b.toString("utf8"), expectedName));
+    }
     if (Buffer.compare(a, b) !== 0) return false;
   }
   return true;
+}
+
+function normalizeNameLine(content: string, expectedName: string): string {
+  return content.replace(/^name:[^\r\n]*/m, `name: ${expectedName}`);
 }
 
 function listFilesRecursive(root: string, ignoreFile?: string): string[] {
