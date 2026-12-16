@@ -1934,6 +1934,18 @@
       "autoAdded": true
     },
     {
+      "name": "roast-room",
+      "category": "general",
+      "description": "Skill synced from nateherkai/roast-room",
+      "upstream": {
+        "repo": "nateherkai/roast-room",
+        "branch": "main",
+        "sourcePath": ".claude/skills/roast-room",
+        "host": "github"
+      },
+      "autoAdded": true
+    },
+    {
       "name": "save-progress",
       "category": "cognitive",
       "description": "Capture a whole working session's learnings into durable memory without overwriting what is already there. Use at the END of a session whenever the user says \"save progress\", \"save our progress\", \"bank what we learned\", \"capture the learnings\", \"save this for next time\", \"lock in our corrections\", or otherwise asks to commit a session's decisions, corrections and best practices. Sorts every learning by HOW LONG IT SHOULD LAST (durable rule / one-off override / project state / lesson), guards against a one-time choice becoming a permanent rule, writes additively so nothing is clobbered, and prints a receipt of exactly what changed. Works in Claude Code (writes to your memory and project files) and in Claude Chat (commits to Memory and gives you a block to paste into Project instructions). Do NOT use it to save a single isolated fact — write that directly.",
