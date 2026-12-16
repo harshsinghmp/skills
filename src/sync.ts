@@ -1,6 +1,6 @@
 import { execSync } from "node:child_process";
 import {
-  cpSync,
+  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -11,7 +11,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { discoverSkillsInRepo, resolveDefaultBranch } from "./discover.ts";
 import { addOrUpdateSkill, loadManifest, saveManifest } from "./manifest.ts";
 import type {
@@ -48,6 +48,22 @@ export function inferCategory(hint: string): SkillCategory {
   return "general";
 }
 
+export function syncableSkills(
+  skills: SkillEntry[],
+  options: Pick<SyncOptions, "filter" | "includePending"> = {}
+): SkillEntry[] {
+  return skills.filter((s) => {
+    if (!options.includePending && s.approved === false) return false;
+    if (
+      options.filter &&
+      !s.name.toLowerCase().includes(options.filter.toLowerCase())
+    ) {
+      return false;
+    }
+    return true;
+  });
+}
+
 export async function syncSkills(options: SyncOptions = {}): Promise<SyncReport> {
   const manifest = loadManifest();
 
@@ -55,9 +71,14 @@ export async function syncSkills(options: SyncOptions = {}): Promise<SyncReport>
     await discoverNewSkills(manifest, options);
   }
 
-  const skillsToSync = options.filter
-    ? manifest.skills.filter((s) => s.name.toLowerCase().includes(options.filter!.toLowerCase()))
-    : manifest.skills;
+  const pending = manifest.skills.filter((s) => s.approved === false);
+  if (pending.length > 0 && !options.includePending) {
+    console.log(
+      `[SYNC] Skipping ${pending.length} pending skill(s); review with \`bun run review\` and approve with \`bun run review --approve <name>\`.`
+    );
+  }
+
+  const skillsToSync = syncableSkills(manifest.skills, options);
 
   const groups = groupByRepo(skillsToSync);
   const report: SyncReport = {
@@ -205,7 +226,15 @@ async function syncRepoGroup(
   try {
     for (const skill of group.skills) {
       try {
-        const detail = syncSingleSkill(skill, group, cloneRoot, resolvedBranch, sha, baseDir);
+        const detail = syncSingleSkill(
+          skill,
+          group,
+          cloneRoot,
+          resolvedBranch,
+          sha,
+          baseDir,
+          options
+        );
         details.push(detail);
       } catch (err: any) {
         details.push({
@@ -228,7 +257,8 @@ function syncSingleSkill(
   cloneRoot: string,
   branch: string,
   sha: string,
-  baseDir: string
+  baseDir: string,
+  options: SyncOptions
 ): SyncReportDetail {
   const sourceFull = join(cloneRoot, skill.sourcePath);
   if (!existsSync(sourceFull)) {
@@ -241,14 +271,19 @@ function syncSingleSkill(
   }
 
   const targetFull = join(baseDir, skill.name);
-  const contentEqual = directoriesEqual(sourceFull, targetFull, ".upstream-meta.json", skill.name);
+  const existingMetaPath = join(targetFull, ".upstream-meta.json");
+  const existingMeta = existsSync(existingMetaPath)
+    ? (JSON.parse(readFileSync(existingMetaPath, "utf8")) as UpstreamMeta)
+    : null;
+  const contentEqual = directoriesEqual(
+    sourceFull,
+    targetFull,
+    ".upstream-meta.json",
+    skill.name,
+    existingMeta?.keptFiles ?? []
+  );
 
   if (contentEqual) {
-    const existingMetaPath = join(targetFull, ".upstream-meta.json");
-    const existingMeta = existsSync(existingMetaPath)
-      ? (JSON.parse(readFileSync(existingMetaPath, "utf8")) as UpstreamMeta)
-      : null;
-
     if (existingMeta?.syncedSha === sha) {
       return {
         name: skill.name,
@@ -267,6 +302,7 @@ function syncSingleSkill(
           sourcePath: skill.sourcePath,
           syncedSha: sha,
           syncedAt: new Date().toISOString(),
+          ...(existingMeta?.keptFiles?.length ? { keptFiles: existingMeta.keptFiles } : {}),
         } satisfies UpstreamMeta,
         null,
         2
@@ -281,9 +317,11 @@ function syncSingleSkill(
     };
   }
 
-  rmSync(targetFull, { recursive: true, force: true });
-  cpSync(sourceFull, targetFull, { recursive: true });
-  applyNameOverride(targetFull, skill.name);
+  const { keptFiles } = mergeSyncedDirectory(sourceFull, targetFull, {
+    ignoreFile: ".upstream-meta.json",
+    expectedName: skill.name,
+    prune: options.prune,
+  });
 
   const meta: UpstreamMeta = {
     upstream: group.host === "git" ? group.repo : `https://github.com/${group.repo}`,
@@ -291,6 +329,7 @@ function syncSingleSkill(
     sourcePath: skill.sourcePath,
     syncedSha: sha,
     syncedAt: new Date().toISOString(),
+    ...(keptFiles.length ? { keptFiles } : {}),
   };
   writeFileSync(join(targetFull, ".upstream-meta.json"), JSON.stringify(meta, null, 2) + "\n", "utf8");
 
@@ -298,8 +337,49 @@ function syncSingleSkill(
     name: skill.name,
     status: "synced",
     sha,
-    message: `Updated @ ${sha.slice(0, 7)}`,
+    message: keptFiles.length
+      ? `Updated @ ${sha.slice(0, 7)}; kept ${keptFiles.length} upstream-deleted file(s)`
+      : `Updated @ ${sha.slice(0, 7)}`,
   };
+}
+
+/**
+ * Copies an upstream skill over the local copy. Files that exist locally but
+ * were deleted upstream are kept by default (recorded in `keptFiles`); pass
+ * `prune: true` to delete them.
+ */
+export function mergeSyncedDirectory(
+  sourceDir: string,
+  targetDir: string,
+  options: {
+    ignoreFile?: string;
+    expectedName?: string;
+    prune?: boolean;
+  } = {}
+): { keptFiles: string[] } {
+  const ignoreFile = options.ignoreFile ?? ".upstream-meta.json";
+  const sourceFiles = listFilesRecursive(sourceDir, ignoreFile);
+  const sourceSet = new Set(sourceFiles);
+  const existingTargetFiles = existsSync(targetDir)
+    ? listFilesRecursive(targetDir, ignoreFile)
+    : [];
+  const extras = existingTargetFiles.filter((f) => !sourceSet.has(f)).sort();
+
+  let keptFiles: string[] = [];
+  if (options.prune) {
+    for (const rel of extras) rmSync(join(targetDir, rel), { force: true });
+  } else {
+    keptFiles = extras;
+  }
+
+  mkdirSync(targetDir, { recursive: true });
+  for (const rel of sourceFiles) {
+    const dest = join(targetDir, rel);
+    mkdirSync(dirname(dest), { recursive: true });
+    copyFileSync(join(sourceDir, rel), dest);
+  }
+  if (options.expectedName) applyNameOverride(targetDir, options.expectedName);
+  return { keptFiles };
 }
 
 /**
@@ -325,11 +405,13 @@ export function directoriesEqual(
   source: string,
   target: string,
   ignoreFile?: string,
-  expectedName?: string
+  expectedName?: string,
+  keptFiles: string[] = []
 ): boolean {
   if (!existsSync(target) || !statSync(target).isDirectory()) return false;
   const sourceFiles = listFilesRecursive(source, ignoreFile);
-  const targetFiles = listFilesRecursive(target, ignoreFile);
+  const kept = new Set(keptFiles);
+  const targetFiles = listFilesRecursive(target, ignoreFile).filter((f) => !kept.has(f));
   const targetSet = new Set(targetFiles);
   if (sourceFiles.length !== targetFiles.length) return false;
 
@@ -435,10 +517,14 @@ async function discoverNewSkills(
             host: info.host,
           },
           autoAdded: true,
+          // Upstream discovery never ships without explicit maintainer approval.
+          approved: false,
         };
         addOrUpdateSkill(manifest, entry);
         added++;
-        console.log(`[DISCOVER] Registered new upstream skill '${name}' from ${repo} (${found.path})`);
+        console.log(
+          `[DISCOVER] Registered pending upstream skill '${name}' from ${repo} (${found.path})`
+        );
       }
 
       if (result.truncated) {

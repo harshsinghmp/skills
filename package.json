@@ -7,6 +7,7 @@
   "scripts": {
     "sync": "bun scripts/sync-skills.ts",
     "sync:discover": "bun scripts/sync-skills.ts --discover",
+    "review": "bun scripts/review-skills.ts",
     "add": "bun scripts/add-skills.ts",
     "validate": "bun scripts/validate-skills.ts",
     "test": "bun test",

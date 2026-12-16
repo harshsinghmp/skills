@@ -25,6 +25,12 @@ export interface SkillEntry {
   version?: string;
   /** Set when the entry was auto-registered from repo-level discovery. */
   autoAdded?: boolean;
+  /**
+   * `false` marks a discovered candidate awaiting human approval: it stays in
+   * the manifest for review but sync skips it until approved. Undefined/true
+   * means active.
+   */
+  approved?: boolean;
 }
 
 export interface SkillsManifest {
@@ -41,6 +47,8 @@ export interface UpstreamMeta {
   sourcePath: string;
   syncedSha: string;
   syncedAt: string;
+  /** Local files upstream deleted; kept on purpose unless sync runs with `prune`. */
+  keptFiles?: string[];
 }
 
 /** A skill directory detected inside an upstream repository. */
@@ -95,6 +103,10 @@ export interface SyncOptions {
   discover?: boolean;
   /** Number of attempts per repository group before giving up (default 2). */
   attempts?: number;
+  /** Delete local files upstream removed (default: keep and record them). */
+  prune?: boolean;
+  /** Also sync entries pending approval (`approved: false`). */
+  includePending?: boolean;
 }
 
 export type SyncDetailStatus = "synced" | "unchanged" | "skipped" | "failed" | "added";

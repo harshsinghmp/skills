@@ -5,7 +5,12 @@ import { join } from "node:path";
 import type { DiscoveredSkill, DiscoveryResult } from "./types.ts";
 
 const EXCLUDED_DIR_PARTS =
-  /(^|\/)(node_modules|\.git|\.github|dist|build|\.cache|target|vendor|tests|test|fixtures)(\/|$)/;
+  /(^|\/)(node_modules|\.git|\.github|dist|build|\.cache|target|vendor|tests|test|fixtures|templates)(\/|$)/;
+
+/** True when a repo-relative path lives under a directory discovery never scans. */
+export function isExcludedSkillPath(relPath: string): boolean {
+  return EXCLUDED_DIR_PARTS.test(relPath);
+}
 
 interface GitHubTreeEntry {
   path: string;
@@ -108,7 +113,7 @@ async function discoverViaGithubApi(
       (e) =>
         e.type === "blob" &&
         e.path.split("/").pop() === "SKILL.md" &&
-        !EXCLUDED_DIR_PARTS.test(e.path)
+        !isExcludedSkillPath(e.path)
     );
 
     return {
@@ -170,7 +175,7 @@ function walkForSkillDirs(absRoot: string, current: string, out: DiscoveredSkill
   for (const entry of readdirSync(current, { withFileTypes: true })) {
     const fullPath = join(current, entry.name);
     if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
-    if (EXCLUDED_DIR_PARTS.test(entry.name)) continue;
+    if (isExcludedSkillPath(entry.name)) continue;
 
     const skillMd = join(fullPath, "SKILL.md");
     if (existsSync(skillMd)) {

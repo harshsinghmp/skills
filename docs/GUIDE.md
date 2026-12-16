@@ -31,7 +31,9 @@ Link shapes: repo root or `owner/repo` → all skills; `tree/<branch>/<path>` or
 ## Keep it synced
 
 - Daily GitHub Action syncs all upstreams and opens a review PR automatically. Nothing to do unless the PR needs eyes.
-- Manual: `bun run sync`, `bun run sync -- --discover` (register newly added upstream skills), `bun run sync -- --filter <name>`, preview with `--dry-run`.
+- Newly discovered upstream skills enter as pending (`approved: false`) and are not synced until you approve them: `bun run review` lists them, `bun run review --approve <name>` (or `--reject <name>`) decides.
+- Upstream-deleted files are kept locally by default; run `bun run sync -- --prune` only when you explicitly want them removed.
+- Manual: `bun run sync`, `bun run sync -- --discover` (discover and queue new upstream skills as pending), `bun run sync -- --filter <name>`, preview with `--dry-run`.
 
 ## Before any PR
 
@@ -61,7 +63,8 @@ Local clone is optional. `skills/` is ~6M; bulk lives in `node_modules` and `.ag
 
 ```bash
 bun run add <url> [--category X] [--no-sync] [--dry-run]
-bun run sync [-- --discover] [-- --filter name] [-- --dry-run]
+bun run review [--approve <name>|--reject <name>|--approve-all|--reject-all]
+bun run sync [-- --discover] [-- --filter name] [-- --dry-run] [-- --prune]
 bun run validate && bun test && bun run typecheck
 gh workflow run add-skill.yml -R harshsinghmp/skills -f urls="<link>"
 ```
