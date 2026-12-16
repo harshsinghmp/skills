@@ -1,5 +1,5 @@
 ---
-name: post-scheduler
+name: blotato-post-scheduler
 description: Schedule a finished social post to one or more platforms via the Blotato API. Handles single-platform and multi-platform scheduling, fetches connected accounts, applies a final pre-publish check, and returns scheduled time + post IDs. Triggers on "schedule this," "post this to [platform]," or as the final step in content-coach and post-writer flows. Falls back to giving the post in the conversation to copy and paste if Blotato isn't configured.
 argument-hint: "[post text] [platform(s)] [optional time]"
 allowed-tools: AskUserQuestion, mcp__blotato__blotato_list_accounts, mcp__blotato__blotato_get_post_status

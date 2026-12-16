@@ -1,5 +1,5 @@
 ---
-name: brand-brief
+name: blotato-brand-brief
 description: Capture or update a small business owner's brand brief — what they sell, who buys, the action they want readers to take, recent stories, and voice. Saves it to the service with contentskills_save_brand_brief so other content skills can read it. Triggers on "set up my brand," "update my business info," "save my brand voice," or when other skills need brand context and no brief is saved yet.
 allowed-tools: AskUserQuestion
 ---

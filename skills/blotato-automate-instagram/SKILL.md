@@ -1,5 +1,5 @@
 ---
-name: automate-instagram
+name: blotato-automate-instagram
 description: The simplest way for a complete beginner to automate their Instagram. Walks a non-technical person through it one small step at a time and does the work for them. Covers the brand brief, a viral hook, a Reel made with ContentSkills from their brand brief, the caption, scheduling it with Blotato, and an automatic DM for everyone who comments a keyword. It runs the existing skills (brand-brief, viral-hooks, make-video, post-writer, post-scheduler), so the user never needs their names. Triggers on "automate my Instagram", "put my Instagram on autopilot", "help me post on Instagram", "I don't know how to do Instagram", "set up Instagram for my business".
 argument-hint: "[optional: what the first post is about]"
 allowed-tools: AskUserQuestion

@@ -1,5 +1,5 @@
 ---
-name: reverse-engineer
+name: blotato-reverse-engineer
 description: Reverse engineer a video or image the user likes, frame by frame - the hook (what the first 3 seconds show, say and do) and the style (colours, type, captions, layouts, graphics, transitions, sound, pace) - and report it as a breakdown they can reuse. Triggers on "reverse engineer this video", "break down this reel", "why does this hook work", "what style is this", "copy this style", "make one like this", or any video, image or video link given as a reference. Use before make-video when the user wants a video like one they have seen.
 argument-hint: "[a video or image dropped into the chat, or a public link to one]"
 ---

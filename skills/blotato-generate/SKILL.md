@@ -1,5 +1,5 @@
 ---
-name: generate
+name: blotato-generate
 description: AI-generated footage (image-to-video through kie.ai, a paid service). Runs on the user's own machine with their own kie.ai key and at their own cost; the hosted service does not run it and only takes the finished still or clip as an upload. For a narrated or edited video made by the service use make-video instead. Generate faceless video content cheaply and consistently. Draft a still on a cheap model, run a pre-animate quality check, then animate the approved still through kie.ai, always routing to the lowest cost model. Enforces a running spend cap with a cost ledger, applies reusable style and character presets so a whole channel stays consistent, and outputs a publish-ready clip that goes into a ContentSkills project or the brand workspace and hands off to Blotato for scheduling. Triggers on /generate, generate image, generate video, make a POV clip, animate this.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---

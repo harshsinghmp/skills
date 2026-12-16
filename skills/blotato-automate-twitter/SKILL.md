@@ -1,5 +1,5 @@
 ---
-name: automate-twitter
+name: blotato-automate-twitter
 description: The simplest way for a complete beginner to automate their X (Twitter). Walks a non-technical person through it one small step at a time and does the work for them. Covers the brand brief, a viral hook, a text post written from their brand brief, and scheduling it with Blotato. Text only, no video. It runs the existing skills (brand-brief, viral-hooks, post-writer, post-scheduler), so the user never needs their names. Triggers on "automate my Twitter", "automate my X", "put my Twitter on autopilot", "help me post on X", "I don't know what to tweet".
 argument-hint: "[optional: what the first post is about]"
 allowed-tools: AskUserQuestion
