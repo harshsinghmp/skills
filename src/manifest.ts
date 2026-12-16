@@ -39,3 +39,24 @@ export function addOrUpdateSkill(manifest: SkillsManifest, skill: SkillEntry): v
     manifest.skills.push(skill);
   }
 }
+
+/** Discovered candidates awaiting explicit human approval. */
+export function pendingSkills(manifest: SkillsManifest): SkillEntry[] {
+  return manifest.skills.filter((s) => s.approved === false);
+}
+
+/** Marks a pending (or active) skill as approved for syncing. */
+export function approveSkill(manifest: SkillsManifest, name: string): SkillEntry | undefined {
+  const skill = findSkill(manifest, name);
+  if (!skill) return undefined;
+  skill.approved = true;
+  return skill;
+}
+
+/** Removes a pending skill from the manifest. Active skills are never removed here. */
+export function rejectSkill(manifest: SkillsManifest, name: string): SkillEntry | undefined {
+  const skill = findSkill(manifest, name);
+  if (!skill || skill.approved !== false) return undefined;
+  manifest.skills = manifest.skills.filter((s) => s !== skill);
+  return skill;
+}

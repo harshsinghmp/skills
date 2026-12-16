@@ -109,10 +109,10 @@ Skills for AI agents are authored across dozens of separate repositories. A sing
 
 A **GitHub Actions Sync Engine** (`.github/workflows/sync-skills.yml`) runs daily at **04:00 UTC** and performs four steps:
 
-1. **Discover** — re-scans all 12 upstream repos and registers skills newly added upstream (zero manual manifest edits).
-2. **Sync** — pulls changed skills using one shallow sparse clone per upstream, concurrent workers, retry logic, and default-branch fallback.
+1. **Discover** — re-scans all upstream repos and registers newly added skills as pending (`approved: false`); sync skips them until approved via `bun run review --approve <name>`.
+2. **Sync** — pulls changed skills using one shallow sparse clone per upstream, concurrent workers, retry logic, and default-branch fallback. Files upstream deleted are kept locally by default (`--prune` removes them).
 3. **Validate** — checks YAML frontmatter and skill structure (`bun run validate`).
-4. **Review PR** — opens an auto-mergeable pull request with the full changelog diff.
+4. **Review PR** — opens a validated pull request with the full changelog diff.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -143,8 +143,18 @@ bun run sync
 # Sync + re-scan upstream repos to register newly added skills
 bun run sync -- --discover
 
+# List newly discovered skills awaiting approval
+bun run review
+
+# Approve a pending skill (then sync it), or reject it from the manifest
+bun run review --approve <name>
+bun run review --reject <name>
+
 # Sync a specific skill by name filter
 bun run sync -- --filter answer-first
+
+# Delete files upstream removed (default keeps them locally)
+bun run sync -- --prune
 
 # Preview discovery + sync without writing anything
 bun run sync -- --discover --dry-run

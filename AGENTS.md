@@ -74,6 +74,8 @@ Protocol rules:
 5. `--category` fixed set only (`engineering|creative|delivery|governance|cognitive|marketing|general`).
 6. `--dry-run` previews. Release/archive URLs rejected — resend as root or tree/blob link.
 7. Placeholders backfill after sync.
+8. Discovered skills are registered pending (`approved: false`) and sync skips them until approved with `bun run review --approve <name>` (or removed with `--reject <name>`).
+9. Files deleted upstream are kept locally by default (recorded in `keptFiles`); `bun run sync -- --prune` is the only path that deletes them.
 
 ---
 
@@ -87,7 +89,7 @@ Protocol rules:
    ---
    ```
    Missing `name:` or `description:` = validation **error**. Description under 15 chars = **warning**.
-2. **Name Consistency**: Folder `skills/<skill-name>` SHOULD match `name:` in its `SKILL.md`. Mismatch = **warning** (upstream names drift). Known: `agent-handoff`→`handoff`, `code-review-linus-torvalds-style`→`code-review`. Never edit synced upstream `SKILL.md`.
+2. **Name Consistency**: Folder `skills/<skill-name>` SHOULD match `name:` in its `SKILL.md`. Mismatch = **warning**; sync rewrites the frontmatter `name:` line to the manifest name for renamed hub entries. Never edit synced upstream `SKILL.md` manually.
 3. **Manifest Synchronization**: `skills.manifest.json` is the single committed source of truth. Canonical: `bun run add <url>` (discovers, registers, syncs). Manual manifest edits allowed; `bun run sync` must follow.
 4. **Never Overwrite Collisions**: All ingest paths suffix taken names (`-2`, `-3`); same upstream path re-added skips. Never silently replace a skill folder.
 5. **Provenance**: `skills/*/.upstream-meta.json` = local gitignored cache. `skills.manifest.json` = committed truth. Never commit meta, never delete manifest links.

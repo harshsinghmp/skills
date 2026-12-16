@@ -69,7 +69,9 @@ git -C "<tmp-dir>" sparse-checkout add "<source-subpath>"
 # 3. Diff skill content against the local copy; skip if byte-identical
 #    (ignores .upstream-meta.json so timestamps don't cause churn)
 
-# 4. Clean-replace the target (removes files deleted upstream) and stamp provenance
+# 4. Merge the target (overwrites changed files, keeps files deleted upstream
+#    and records them in keptFiles under .upstream-meta.json) and stamp provenance;
+#    pass --prune to delete upstream-removed files instead
 git -C "<tmp-dir>" rev-parse HEAD > "skills/<skill-name>/.upstream-meta.json"
 ```
 
@@ -84,9 +86,10 @@ Reliability features:
 Aggregation is not limited to what the manifest already lists. The `--discover` flag (used by the nightly workflow) re-scans **every upstream repo referenced by any manifest entry** and registers skills that appeared upstream after the initial ingest:
 
 1. Lists each repo's full tree via the GitHub API (`git/trees/<branch>?recursive=1`), falling back to a shallow clone for other hosts or API failures.
-2. Finds every directory containing a `SKILL.md` (excluding `node_modules`, `.git`, build dirs).
-3. Registers unseen skills under a deduplicated name (collisions get a `-2`, `-3` suffix instead of overwriting).
-4. Auto-categorizes via keyword heuristics; descriptions are backfilled from the synced `SKILL.md` frontmatter.
+2. Finds every directory containing a `SKILL.md` (excluding `node_modules`, `.git`, build dirs, `tests`, `fixtures`, and `templates`).
+3. Registers unseen skills under a deduplicated name (collisions get a `-2`, `-3` suffix instead of overwriting) with `"approved": false`.
+4. Sync skips pending entries until a maintainer reviews them with `bun run review` and runs `bun run review --approve <name>` (or removes them with `--reject <name>`).
+5. Auto-categorizes via keyword heuristics; descriptions are backfilled from the synced `SKILL.md` frontmatter after approval.
 
 The same engine backs the **link-based ingest CLI** (`bun run add <url>`), which resolves GitHub tree/blob/raw URLs, bare `owner/repo` shorthands, and arbitrary git-host URLs (`src/resolve.ts`, `src/ingest.ts`). Release/archive URLs are rejected; single-skill name collisions suffix (`-2`, `-3`) exactly like whole-repo ingest.
 
@@ -102,8 +105,11 @@ Every synchronized skill includes an immutable provenance stamp:
   "branch": "main",
   "sourcePath": "skills/engineering-backend-architect",
   "syncedSha": "a1b2c3d4e5f6789012345678901234567890abcd",
-  "syncedAt": "2026-08-31T17:58:00.000Z"
+  "syncedAt": "2026-08-31T17:58:00.000Z",
+  "keptFiles": ["animations.md"]
 }
 ```
+
+`keptFiles` lists local files that upstream deleted; they are retained unless sync is run with `--prune`.
 
 This guarantees complete traceability and ensures downstream customizations can be audited against upstream diffs.

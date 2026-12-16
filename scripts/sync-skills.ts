@@ -22,6 +22,10 @@ async function main() {
       options.concurrency = Number(args[++i]);
     } else if (arg === "--attempts" && args[i + 1]) {
       options.attempts = Number(args[++i]);
+    } else if (arg === "--prune") {
+      options.prune = true;
+    } else if (arg === "--include-pending") {
+      options.includePending = true;
     } else if (arg === "--token" && args[i + 1]) {
       options.token = args[++i];
     }
