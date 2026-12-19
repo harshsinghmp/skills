@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -73,6 +74,21 @@ HR_ONLY_MD = """# 讲师介绍
 
 HR_AND_TABLE_MD = HR_ONLY_MD + "\n" + TABLE_MD
 
+# Synthetic uneven-content tables; no private document or device identifiers.
+CJK_AUTO_TABLES = {
+    "short": "| 标签 | 说明 |\n|---|---|\n| 状态 | 正常 |\n| 结果 | 完成 |\n",
+    "schedule": (
+        "| 序号 | 场次 | 日期 | 金额 |\n|---|---|---|---|\n"
+        "| 1 | 合成课程项目的基础应用练习（入门） | 4/28（周二）下午 | 1234元 |\n"
+        "| 2 | 合成复习 | 5/19（周二）下午 | 234元 |\n"
+    ),
+    "long": (
+        "| 标签 | 说明 | 状态 |\n|---|---|---|\n"
+        "| 长项 | " + "这是一段用于检验长表格单元格换行的合成中文说明，"
+        * 8 + " | 完成 |\n| 短项 | 正常 | 完成 |\n"
+    ),
+}
+
 
 def _render(md: str, out: Path, theme: str = "default",
             backend: str = "weasyprint") -> None:
@@ -95,6 +111,108 @@ def _render(md: str, out: Path, theme: str = "default",
     if proc.returncode != 0 or not out.exists():
         detail = (proc.stderr or proc.stdout or "").strip().splitlines()
         pytest.skip(f"{backend} cannot render here: {detail[-1] if detail else '?'}")
+
+
+@pytest.mark.parametrize("case", CJK_AUTO_TABLES)
+def test_cjk_auto_tables_keep_text_on_paper_and_borders_painted(case, tmp_path):
+    """Long cells wrap; healthy short and schedule tables stay complete."""
+    import pdfplumber
+
+    md = CJK_AUTO_TABLES[case]
+    out = tmp_path / f"cjk-auto-{case}.pdf"
+    _render(md, out, theme="cjk-auto")
+    chars = []
+    with pdfplumber.open(out) as pdf:
+        for page in pdf.pages:
+            assert page.chars, "The paper-bound check must examine actual text"
+            outside = [c for c in page.chars
+                       if c["x0"] < 0 or c["x1"] > page.width]
+            assert not outside, f"Text outside paper: {outside[:3]}"
+            chars.extend(c["text"] for c in page.chars)
+    cjk = lambda text: Counter(c for c in text if "\u4e00" <= c <= "\u9fff")
+    assert cjk("".join(chars)) == cjk(md), "CJK cell text was lost or duplicated"
+    ok, checked = ctb.check_ink(str(out))
+    assert checked > 0, "Border check must measure a table"
+    assert ok, "A promised table boundary has no painted ink"
+
+
+MOBILE_DENSE_CJK_TABLE_MD = """# 移动端窄页四列表格测试
+
+| 编号 | 角度说明 | 适用场景 | 核对要点 |
+|---|---|---|---|
+| 1 | 连续无标点中文长词组测试溢出碰撞边界 | 面向窄屏阅读的移动端对照清单 | 确认每一列字符均落在自身单元格内不串列 |
+| 2 | 第二行较长的合成中文描述文本继续验证换行 | 日常核查与手机转发场景 | 确认右边框与列间分隔线完整绘制 |
+"""
+
+MOBILE_DENSE_CJK_EXPECTED_CELL_LENGTHS = [
+    [2, 4, 4, 4],
+    [1, 18, 14, 19],
+    [1, 20, 11, 15],
+]
+
+
+@pytest.mark.parametrize("backend", ["chrome", "weasyprint"])
+def test_mobile_cjk_table_wraps_inside_column_bounds(backend, tmp_path):
+    """Narrow 148mm mobile tables must wrap continuous CJK runs inside each cell
+    without crossing any column border, escaping the table bbox, colliding on
+    the same line, or losing characters under either backend.
+    """
+    import pdfplumber
+
+    out = tmp_path / f"mobile-cjk-{backend}.pdf"
+    _render(MOBILE_DENSE_CJK_TABLE_MD, out, theme="mobile", backend=backend)
+    with pdfplumber.open(out) as pdf:
+        checked_tables = 0
+        for page in pdf.pages:
+            assert page.chars, "Mobile render must contain text"
+            outside = [c for c in page.chars if c["x0"] < 0 or c["x1"] > page.width]
+            assert not outside, f"Text outside mobile page ({backend}): {outside[:3]}"
+            for table in page.find_tables():
+                checked_tables += 1
+                xs = sorted(ctb.merge_positions([x for row in table.cells for x in (row[0], row[2])]))
+                assert len(xs) == 5, f"Expected 4 columns (5 vertical rules), got {xs} ({backend})"
+                tx0, ty0, tx1, ty1 = table.bbox
+                band_chars = [
+                    c for c in page.chars
+                    if c["top"] >= ty0 - 1.0 and c["bottom"] <= ty1 + 1.0
+                ]
+                assert band_chars, f"Expected glyphs inside table y-band ({backend})"
+                outside_tbl = [
+                    c for c in band_chars
+                    if c["x0"] < tx0 - 0.5 or c["x1"] > tx1 + 0.5
+                ]
+                assert not outside_tbl, (
+                    f"Mobile CJK cell text escaped table bbox ({backend}): "
+                    f"{[(c['text'], round(c['x0'], 1), round(c['x1'], 1)) for c in outside_tbl[:5]]}"
+                )
+                crossers = [
+                    c for c in band_chars
+                    if any(c["x0"] < rule and c["x1"] > rule for rule in xs)
+                ]
+                assert not crossers, (
+                    f"Mobile CJK cell text crosses vertical border ({backend}): "
+                    f"{[(c['text'], round(c['x0'], 1), round(c['x1'], 1)) for c in crossers[:5]]}"
+                )
+                overlaps = []
+                for idx, a in enumerate(band_chars):
+                    for b in band_chars[idx + 1:]:
+                        if min(a["bottom"], b["bottom"]) - max(a["top"], b["top"]) > 2.0:
+                            x_overlap = min(a["x1"], b["x1"]) - max(a["x0"], b["x0"])
+                            if x_overlap > 1.0:
+                                overlaps.append((a["text"], b["text"], round(x_overlap, 2)))
+                assert not overlaps, f"Same-line glyph overlaps inside table ({backend}): {overlaps[:5]}"
+                extracted = table.extract()
+                actual_lengths = [
+                    [len((cell or "").replace("\n", "").replace(" ", "")) for cell in row]
+                    for row in extracted
+                ]
+                assert actual_lengths == MOBILE_DENSE_CJK_EXPECTED_CELL_LENGTHS, (
+                    f"Mobile CJK cell lengths drifted ({backend}): {actual_lengths}"
+                )
+        assert checked_tables == 1, f"Expected 1 detected table in mobile render ({backend})"
+    ok, checked = ctb.check_ink(str(out))
+    assert checked > 0, f"Border check must measure the mobile table ({backend})"
+    assert ok, f"A promised mobile table boundary has no painted ink ({backend})"
 
 
 # --- merge_positions -------------------------------------------------------
