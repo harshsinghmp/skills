@@ -15,6 +15,12 @@ it there (`contentskills_update_settings`, `contentskills_save_style` with a new
 storyboard or a piece (`video-rules`, "The user's settings").
 This file is how to get a good video out quickly and change it without wasting the user's time.
 
+> **There is no separate storyboard step.** The project page opens the video editor, which plays the storyboard as it is,
+> with its graphics, captions and sound, before any video is made. A clip of someone talking is filled in scene by
+> scene while the user watches (`contentskills_add_graphics`, or a "graphics" job with `only` where that tool is not
+> offered). Wherever this file says the user approves the storyboard, that is their click on "Make the video" in the
+> editor: send them the link and stop. Only they can click it.
+
 Nothing runs on the user's machine. You call tools on the service; the user reviews and approves in the web app;
 workers render. Long work is a job: `contentskills_start_job` returns a `jobId`, then `contentskills_get_job` about
 every 20 seconds until `status` is `succeeded` or `failed`. One job per project at a time (only `patch` jobs wait in
@@ -38,6 +44,32 @@ no frame sheets for every beat. Edit the storyboard, save it (the save runs the 
 `"kind": "frames"` with `"mode": "scenes"` (one frame per scene with its graphics, no quality check, seconds: the grid of
 frames at the top of the project page), `"kind": "sketch"` if needed, send the link. One still only for a face-placement question. Python picture effects
 (cut-outs, poster, fly-through, 3D behind the speaker, grades) are rendered by `make`, after approval.
+
+## 0. Language first (every new video)
+
+A video has **one language**: its narration, titles, captions and every word drawn on screen are written in it, and the
+speech transcriber and quality checks follow it. Decide it before you write a single line.
+
+**A clip of someone talking is the exception: nothing comes before `contentskills_edit_clip` (or the "draft" job), and
+that includes this question.** The clip is heard in `settings.me.language` as it is saved (English when it is empty), and
+the graphics you add are written in the language of the transcript you get back. If that transcript is plainly another
+language heard as English (words that make no sentence), say so in one line, offer to save their language
+(`settings.me.language`), and start the draft again: it is heard again in the new language.
+
+1. **Find it.** In this order: what the user said for this video ("in Spanish", "em português"); the language of the script
+   or footage they gave you; `settings.me.language` from `contentskills_get_settings`; the language they are writing to
+   you in.
+2. **Do not ask.** One of those always settles it, and never guess from the user's name or country. When the language is
+   not English and `settings.me.language` is empty, offer once, after the storyboard is saved, to keep it for every
+   video and, on a yes, set `settings.me.language` (pass `me`, `audio`, `captions` and `voice` from `settings` as `own`
+   to `contentskills_update_settings`, so their other preferences stay).
+3. **Write it into the storyboard**: `"language": "pt-BR"` at the top, next to `"title"`, on every new storyboard, even when it
+   equals the user's default, so the project does not change if the default does. Codes: `en-US`, `en-GB`, `pt-BR`, `pt-PT`,
+   `es-ES`, `es-MX`, `fr-FR`, `it-IT`, `de-DE`, `ja-JP`, `zh-CN`, `hi-IN` (`pipeline/languages.json`).
+4. **Write everything in that language**: narration, `title`, piece `props` text, captions. Numbers, names and brands stay as the user
+   writes them. Do not set `voice.voice` unless the user asks for a particular voice: the built-in offline Kokoro voice
+   picks the language's default voice (`af_maple` for `en-US`, and `kokoro-v1.0` voices for `en-GB`, `pt-BR`, `es-ES`,
+   `es-MX`, `fr-FR` and `it-IT`).
 
 ## 1. Pick the workflow
 
@@ -117,6 +149,11 @@ before choosing a theme or writing a storyboard. Reading its script or notes is 
   hosted service: restyling the app by editing the kit's `ui.js` (colours, top bar, keyboard, icons); the kit is built
   in, so change only what each piece's props take (`contentskills_list_library_items` `{"slug": "ui/claude",
   "category": "overlays"}`).
+- **The TikTok font** (`ui/tiktok`, a UI kit, not a theme): when the user asks for the "TikTok font", "TikTok text"
+  or "TikTok-style captions", use this kit over any base theme. TikTok Sans in white with a thin black outline, the
+  app's Classic text. On-screen words: `{"piece": "overlays/text", "theme": "ui/tiktok", "props": {"lines": [...],
+  "y": …}}`, kept off the face. Captions: `"captionTrack": [{"start": 0, "end": <duration>, "style": "classic",
+  "theme": "ui/tiktok"}]`.
 
 ## 3. The storyboard standard
 
@@ -176,6 +213,23 @@ kind "make"                                     # check + voice + combine -> out
 2–3 candidates per shot. If none works, write a better one and go round again for that shot.
 
 ## 5. Footage edit, start to finish
+
+**The fast way, and the default for a clip of someone talking.** Show the cut first, graphics second:
+
+1. Upload the take to `raw/<file>`, then at once `contentskills_start_job` `{"name", "kind": "draft", "raw": "raw/<file>"}`.
+   In seconds it takes out mistakes and silences and gives the user one plain picture per sentence on the project page,
+   where a click plays the cut. Plan nothing before this, and read nothing: they see their clip first. If they asked
+   only to see the cut, send them the link and stop.
+2. To change the cut, start `draft` again with `"drop"` / `"keep"` (word numbers are in the job's `log`). It takes a second.
+3. Straight after the draft when the user asked for graphics, otherwise when they say the cut is right:
+   `{"kind": "graphics", "spec": {...}}` (`{"theme", "accent", "effects"}` from their words is enough to start; a colour they
+   name is `accent`, not a new theme; asked for effects or transitions, `"effects": "lots"` or `"some"` places them, so
+   never write effects by hand on the fast way). In seconds it makes exactly that cut and builds
+   the storyboard from the `talking-head` template (`contentskills_list_templates` says what the spec takes: a graphic per
+   scene, on the word it belongs to). Another spec later does not cut again. Then the user approves the storyboard as usual.
+
+The steps below are the careful way, with every dial, for when the fast way is not enough.
+
 
 1. **Cut** a raw take: upload it to `raw/<file>` (section 1), then `contentskills_start_job` `{"name", "kind": "cut",
    "raw": "raw/<file>", "list": true}` and read the numbered transcript in the job's `log`; then the same without

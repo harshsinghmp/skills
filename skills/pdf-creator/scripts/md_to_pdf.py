@@ -13,18 +13,17 @@ Usage:
     python md_to_pdf.py input.md  # outputs input.pdf, default theme, auto backend
 
 Themes:
-    Stored in ../themes/*.css. Built-in themes:
-    - default:     Songti SC + black/grey, formal documents
-    - warm-terra:  PingFang SC + terra cotta, training/workshop materials
+    Stored in ../themes/*.css. List available choices with --list-themes.
 
 Requirements:
     pandoc (system install, e.g. brew install pandoc)
-    weasyprint (pip install weasyprint) OR Google Chrome (for --backend chrome)
+    weasyprint (pip install weasyprint) OR Google Chrome / Windows Microsoft Edge
 """
 
 from __future__ import annotations
 
 import argparse
+from html import escape
 import os
 import platform
 import re
@@ -51,7 +50,7 @@ if platform.system() == "Darwin":
 
 
 def _find_chrome() -> str | None:
-    """Find Chrome/Chromium binary path."""
+    """Find Chrome/Chromium binary path (on Windows, Microsoft Edge as well)."""
     candidates = [
         "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
         "/Applications/Chromium.app/Contents/MacOS/Chromium",
@@ -59,10 +58,32 @@ def _find_chrome() -> str | None:
         shutil.which("chromium"),
         shutil.which("chrome"),
     ]
+    if os.name == "nt":
+        candidates += _windows_browser_candidates()
     for c in candidates:
         if c and Path(c).exists():
             return str(c)
     return None
+
+
+def _windows_browser_candidates() -> list[str | None]:
+    """Chrome, then Edge, where Windows installs them.
+
+    Windows puts neither browser on PATH: both live under Program Files (or a
+    per-user LocalAppData install) and register only under App Paths, which
+    shutil.which does not read. Edge is Chromium, takes the same headless
+    --print-to-pdf flags, and ships with Windows 10 and 11.
+    """
+    names = ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA")
+    roots = [os.environ.get(name) for name in names]
+    candidates: list[str | None] = []
+    for parts in (
+        ("Google", "Chrome", "Application", "chrome.exe"),
+        ("Microsoft", "Edge", "Application", "msedge.exe"),
+    ):
+        candidates += [os.path.join(root, *parts) for root in roots if root]
+    candidates.append(shutil.which("msedge"))
+    return candidates
 
 
 def _has_weasyprint() -> bool:
@@ -345,6 +366,7 @@ def _md_to_html(md_file: str) -> str:
         input=md_content,
         capture_output=True,
         text=True,
+        encoding="utf-8",
     )
     if result.returncode != 0:
         print(f"Error: pandoc failed: {result.stderr}", file=sys.stderr)
@@ -355,12 +377,16 @@ def _md_to_html(md_file: str) -> str:
     return html
 
 
-def _build_full_html(html_content: str, css: str, title: str) -> str:
+def _build_full_html(
+    html_content: str, css: str, title: str, base_url: str | None = None
+) -> str:
     """Wrap HTML content in a full document with CSS."""
+    base_element = f'<base href="{escape(base_url, quote=True)}">' if base_url else ""
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    {base_element}
     <title>{title}</title>
     <style>{css}</style>
 </head>
@@ -370,11 +396,15 @@ def _build_full_html(html_content: str, css: str, title: str) -> str:
 </html>"""
 
 
-def _render_weasyprint(full_html: str, pdf_file: str, css: str) -> None:
+def _render_weasyprint(
+    full_html: str, pdf_file: str, css: str, base_url: str | None = None
+) -> None:
     """Render PDF using weasyprint."""
     from weasyprint import CSS, HTML
 
-    HTML(string=full_html).write_pdf(pdf_file, stylesheets=[CSS(string=css)])
+    HTML(string=full_html, base_url=base_url).write_pdf(
+        pdf_file, stylesheets=[CSS(string=css)]
+    )
 
 
 def _render_chrome(full_html: str, pdf_file: str) -> None:
@@ -566,21 +596,25 @@ def _lint_pdf_typography(pdf_file: str) -> list[dict]:
          before next CJK content (suggests forced break in narrow cell)
 
     Returns: list of dicts {page, line, kind, snippet, message}.
-    Empty list if pdftotext unavailable or PDF clean.
+    Empty list if pdftotext or pdfinfo is unavailable, or the PDF is clean.
 
     Note: this only catches obvious cases. Subtle typography issues (uneven
     line spacing, awkward breaks at safe points) require visual inspection.
     """
-    if not shutil.which("pdftotext"):
+    # pdfinfo runs first, then pdftotext per page. Git for Windows ships
+    # pdftotext without pdfinfo, so checking pdftotext alone let a run crash
+    # with FileNotFoundError after the PDF was already written.
+    if not (shutil.which("pdftotext") and shutil.which("pdfinfo")):
         return []
 
     findings: list[dict] = []
 
     # Process each page separately to give accurate page numbers
     page_count_result = subprocess.run(
-        ["pdfinfo", str(pdf_file)],
+        ["pdfinfo", "-enc", "UTF-8", str(pdf_file)],
         capture_output=True,
         text=True,
+        encoding="utf-8",
     )
     page_count = 0
     if page_count_result.returncode == 0:
@@ -601,6 +635,8 @@ def _lint_pdf_typography(pdf_file: str) -> list[dict]:
         result = subprocess.run(
             [
                 "pdftotext",
+                "-enc",
+                "UTF-8",
                 "-layout",
                 "-f",
                 str(page_num),
@@ -611,6 +647,7 @@ def _lint_pdf_typography(pdf_file: str) -> list[dict]:
             ],
             capture_output=True,
             text=True,
+            encoding="utf-8",
         )
         if result.returncode != 0:
             continue
@@ -731,7 +768,8 @@ def _print_self_check_hint(pages: list[Path]) -> None:
     preview_dir = pages[0].parent
     print("")
     print(f"📋 Visual self-check required ({len(pages)} pages)")
-    print(f"   Previews: {preview_dir}/page-NN.png")
+    print(f"   Previews: {preview_dir}")
+    print(f"   First page: {pages[0]}")
     print("")
     print("   ⚠️  PDF generated cleanly does NOT mean rendering matches intent.")
     print("   Read each page PNG and verify against your markdown source:")
@@ -755,6 +793,9 @@ def _print_self_check_hint(pages: list[Path]) -> None:
     print("   [ ] Lists keep nested indentation (sub-items visually nested)")
     print("   [ ] Emoji + CJK glyphs render correctly (no boxes / placeholders)")
     print("   [ ] Code blocks readable (monospace + CJK both visible)")
+    print("   [ ] Executable commands extracted from the final PDF preserve")
+    print("       source tokens, quotes, pipes, redirections and continuations")
+    print("       (shell syntax checks alone do not prove equivalent commands)")
     print("   [ ] No content overflow / unexpected page breaks mid-table")
     print("   [ ] Last page ends naturally (no orphan title at top)")
     print("")
@@ -792,10 +833,13 @@ def markdown_to_pdf(
 
     css = _load_theme(theme)
     html_content = _md_to_html(md_file)
-    full_html = _build_full_html(html_content, css, md_path.stem)
+    # Chrome reads a temporary HTML file outside the Markdown directory. Keep
+    # relative images anchored to the input, including URI-escaped local paths.
+    resource_base = md_path.resolve().parent.as_uri() + "/"
+    full_html = _build_full_html(html_content, css, md_path.stem, resource_base)
 
     if backend == "weasyprint":
-        _render_weasyprint(full_html, pdf_file, css)
+        _render_weasyprint(full_html, pdf_file, css, resource_base)
     elif backend == "chrome":
         _render_chrome(full_html, pdf_file)
     else:
