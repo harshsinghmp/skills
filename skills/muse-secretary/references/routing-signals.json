@@ -73,7 +73,7 @@
     "muse-gauntlet-loop": "gauntlet-protocol",
     "muse-git": "branching-and-release-matrix",
     "muse-growth": "positioning",
-    "muse-gtm": "outreach",
+    "muse-gtm": "setup",
     "muse-humanize": "style-guide",
     "muse-incident-response": "triage",
     "muse-mobile": "cross",
@@ -340,7 +340,7 @@
       "boost": 10
     },
     {
-      "pattern": "\\b(footer|header|menu|banner|hero|layout|modal|button|overlaps?|misaligned)\\b",
+      "pattern": "\\b(footer|header|menu|banner|hero|layout|modal|button|blurry|retina|overlaps?|misaligned)\\b",
       "flags": "i",
       "department": "muse-webdev",
       "mode": "frontend",
@@ -413,6 +413,62 @@
       "department": "muse-seo",
       "mode": "technical",
       "boost": 8
+    },
+    {
+      "pattern": "\\b(dashboard|dashboards|reporting|metrics?)\\b[^.!?]{0,40}\\b(cohort|retention|kpi|leadership|revenue|funnel|attribution|campaign|analytics)\\b|\\b(cohort|retention|kpi|leadership|revenue|funnel|attribution|analytics)\\b[^.!?]{0,40}\\b(dashboard|dashboards|reporting|metrics?)\\b",
+      "flags": "i",
+      "department": "muse-analytics",
+      "mode": "dashboards",
+      "boost": 10
+    },
+    {
+      "pattern": "\\b(design|redesign|wireframe|sketch|mock\\s*up|layout)\\b[^.!?]{0,60}\\b(dashboard|admin\\s+(?:panel|console|screen)|operations\\s+console|analytics\\s+console|back[- ]?office|kpi\\s+(?:screen|dashboard))\\b|\\b(build|create|make|plan)\\b[^.!?]{0,40}\\b(admin\\s+(?:panel|console|dashboard)|operations\\s+console|back[- ]?office|data[- ]dense|kpi\\s+screen)\\b|\\b(build|create|make|design|redesign)\\b[^.!?]{0,40}\\b(dashboard|console|panel)\\b[^.!?]{0,40}\\b(support\\s+operations|operations|roles?|filters?|saved\\s+views?|dense)\\b",
+      "flags": "i",
+      "department": "muse-design",
+      "mode": "dashboard",
+      "boost": 12
+    },
+    {
+      "pattern": "\\b(write|rewrite|draft|craft|improve|edit|rename|tighten|polish|locali[sz]e)\\b[^.!?]{0,60}\\b(microcopy|micro-copy|wording|error messages?|error text|error copy|empty[- ]state(?:\\s+copy)?|button (?:labels?|copy|text|strings?)|cta (?:labels?|copy|text)|form labels?|helper text|validation messages?|permission (?:prompt|copy|text)|consent (?:copy|text)|onboarding (?:copy|microcopy|text)|toast (?:copy|text|messages?)|notification (?:copy|text)|tooltip (?:copy|text)|dialog (?:copy|text)|modal (?:copy|text)|product voice|terminology)\\b|\\b(ux|ui|micro|interface|in-product)\\s+copy\\b|\\bmicrocopy\\b|\\brename\\b[^.!?]{0,30}\\b(button|cta|label|action)\\b",
+      "flags": "i",
+      "department": "muse-design",
+      "mode": "ux-writing",
+      "boost": 16
+    },
+    {
+      "pattern": "\\b(brand assets? audit|adaptive favicon|brand favicon|brand immersion|selection colou?r|::selection|focus ring|focus-visible|scrollbar(?:s| styling)?|web app manifest|site\\.webmanifest)\\b",
+      "flags": "i",
+      "department": "muse-design",
+      "mode": "brand-immersion",
+      "boost": 16
+    },
+    {
+      "pattern": "\\b(design|visual|ui)\\s+(audit|review|qa|handoff review)\\b|\\b(390\\s*(?:and|&|\\/|-)\\s*1280)\\b|\\b(audit|review|check|qa)\\b[^.!?]{0,50}\\b(page|screen|checkout|signup|landing page|interface|ui|flow|app)\\b[^.!?]{0,100}\\b(contrast|keyboard|focus|responsive|mobile|feels? off|looks? off|states?|typography|spacing|layout)\\b|\\b(audit|check|review)\\b[^.!?]{0,60}\\b(accessibility and contrast|contrast and accessibility)\\b",
+      "flags": "i",
+      "department": "muse-design",
+      "mode": "audit",
+      "boost": 22
+    },
+    {
+      "pattern": "\\b(component (?:library|docs?|documentation|api|props)|ui kit|uikit|design system components?|component primitives?)\\b|\\b(document|spec(?:ify)?|write docs?|describe)\\b[^.!?]{0,40}\\b(component|button|input|modal|dialog)\\b",
+      "flags": "i",
+      "department": "muse-design",
+      "mode": "uikit",
+      "boost": 18
+    },
+    {
+      "pattern": "\\b(information architecture|user flows?|user journeys?|journey maps?|task flows?|ux architecture|ux research|persona walkthroughs?|site map|site structure)\\b",
+      "flags": "i",
+      "department": "muse-design",
+      "mode": "ux",
+      "boost": 16
+    },
+    {
+      "pattern": "\\b(extract|pull|capture|deconstruct|reverse[- ]engineer|tokeni[sz]e|map)\\b[^.!?]{0,70}\\b(design system|design tokens?|tokens?|layout tree|styles?|spacing|type scale|typography|colou?r palette|palette|components?)\\b|\\b(design[- ]system|design tokens?|hardcoded colou?rs?|hard-coded colou?rs?)\\b[^.!?]{0,50}\\b(extract(?:ion)?|report|map|tokeni[sz]e|read-?only|hand-?off)\\b",
+      "flags": "i",
+      "department": "muse-design",
+      "mode": "scope",
+      "boost": 16
     }
   ],
   "verbHints": [
@@ -645,12 +701,125 @@
       "mode": "tracking",
       "boost": 9,
       "tokens": [
-        "event",
-        "tracking",
-        "ga4",
-        "segment",
-        "pixel",
-        "payload"
+        "event taxonomy",
+        "measurement plan",
+        "analytics audit",
+        "tracking plan",
+        "server-side events"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "setup",
+      "boost": 12,
+      "tokens": [
+        "google tag manager",
+        "gtm container",
+        "gtm workspace",
+        "tag manager",
+        "container governance"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "events",
+      "boost": 12,
+      "tokens": [
+        "datalayer",
+        "data layer",
+        "data layer event",
+        "custom event",
+        "gtm trigger",
+        "gtag"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "server",
+      "boost": 12,
+      "tokens": [
+        "server-side tagging",
+        "server container",
+        "sgtm",
+        "first-party tags",
+        "google tag gateway"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "consent",
+      "boost": 12,
+      "tokens": [
+        "consent mode",
+        "consent management",
+        "cookie consent",
+        "privacy tags",
+        "gdpr tags"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "conversions",
+      "boost": 12,
+      "tokens": [
+        "conversion tracking",
+        "click id",
+        "gclid",
+        "fbclid",
+        "attribution plumbing",
+        "conversion linker",
+        "offline conversions"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "debug",
+      "boost": 12,
+      "tokens": [
+        "gtm preview",
+        "tag assistant",
+        "debug tags",
+        "tags not firing",
+        "gtm qa"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "audit",
+      "boost": 12,
+      "tokens": [
+        "gtm audit",
+        "tag audit",
+        "container audit",
+        "tracking audit",
+        "tag hygiene"
+      ]
+    },
+    {
+      "department": "muse-growth",
+      "mode": "cold",
+      "boost": 12,
+      "tokens": [
+        "cold email",
+        "cold outreach",
+        "cold email list",
+        "prospect list",
+        "prospecting",
+        "lead scoring",
+        "outbound sequence",
+        "follow up email",
+        "breakup email",
+        "cold linkedin",
+        "first touch",
+        "gets a reply",
+        "score these",
+        "score inbound leads",
+        "match the icp",
+        "trigger event",
+        "fifty accounts",
+        "two hundred accounts",
+        "sales handover",
+        "cold outreach experiment"
       ]
     },
     {
@@ -1307,14 +1476,16 @@
       ]
     },
     {
-      "department": "muse-gtm",
-      "mode": "dev-to-buyer",
+      "department": "muse-sales-enablement",
+      "mode": "playbook",
       "boost": 10,
       "tokens": [
         "changelogs",
         "engineers",
         "developers",
-        "technical-buyers"
+        "technical-buyers",
+        "champion enablement",
+        "dev-to-buyer"
       ]
     },
     {
@@ -1527,6 +1698,17 @@
       ]
     },
     {
+      "department": "muse-context-anchor",
+      "mode": "task-interruption-and-recovery",
+      "boost": 14,
+      "tokens": [
+        "reset the conversation",
+        "roll the workspace back",
+        "last green commit",
+        "editing the same file"
+      ]
+    },
+    {
       "department": "muse-dead-letter",
       "mode": "sweep-protocol",
       "boost": 10,
@@ -1696,12 +1878,14 @@
       ]
     },
     {
-      "department": "muse-gtm",
-      "mode": "founder-sales",
+      "department": "muse-sales-enablement",
+      "mode": "playbook",
       "boost": 10,
       "tokens": [
         "founder",
-        "repeatable sales motion"
+        "repeatable sales motion",
+        "founder sales",
+        "founder-led sales"
       ]
     },
     {
@@ -1720,6 +1904,18 @@
       "tokens": [
         "deploy bot",
         "threaded summary"
+      ]
+    },
+    {
+      "department": "muse-telegram",
+      "mode": "approve",
+      "boost": 16,
+      "tokens": [
+        "two buttons",
+        "wait for my thumb",
+        "approval buttons",
+        "inline keyboard",
+        "approve or reject"
       ]
     },
     {
@@ -1850,6 +2046,42 @@
       ]
     },
     {
+      "department": "muse-seo",
+      "mode": "ecommerce",
+      "boost": 10,
+      "tokens": [
+        "ecommerce seo",
+        "shopify seo",
+        "product feed",
+        "variant canonicals",
+        "merchant center"
+      ]
+    },
+    {
+      "department": "muse-seo",
+      "mode": "international",
+      "boost": 10,
+      "tokens": [
+        "international seo",
+        "hreflang",
+        "multilingual seo",
+        "x-default",
+        "multi-region"
+      ]
+    },
+    {
+      "department": "muse-seo",
+      "mode": "drift",
+      "boost": 10,
+      "tokens": [
+        "seo drift",
+        "core update",
+        "spam update",
+        "algorithm update",
+        "penalty recovery"
+      ]
+    },
+    {
       "department": "muse-smm",
       "mode": "analytics",
       "boost": 10,
@@ -1862,11 +2094,10 @@
     {
       "department": "muse-content",
       "mode": "copy",
-      "boost": 10,
+      "boost": 12,
       "tokens": [
         "homepage hero",
-        "one line",
-        "rewrite"
+        "one line"
       ]
     },
     {
@@ -1968,8 +2199,8 @@
       ]
     },
     {
-      "department": "muse-gtm",
-      "mode": "research",
+      "department": "muse-growth",
+      "mode": "cold",
       "boost": 10,
       "tokens": [
         "match the icp",
@@ -2127,6 +2358,164 @@
       ]
     },
     {
+      "department": "muse-design",
+      "mode": "ui",
+      "boost": 9,
+      "tokens": [
+        "hero section",
+        "landing page hero",
+        "landing hero",
+        "hero design",
+        "homepage hero",
+        "ui design",
+        "interface design",
+        "visual design",
+        "web design",
+        "website design",
+        "mockup",
+        "style tile",
+        "page layout",
+        "screen design"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "dashboard",
+      "boost": 10,
+      "tokens": [
+        "admin panel",
+        "admin console",
+        "admin dashboard",
+        "operations console",
+        "analytics console",
+        "back-office",
+        "backoffice",
+        "kpi screen",
+        "dense table",
+        "data tables",
+        "data table",
+        "saved views",
+        "bulk actions",
+        "support operations"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "ux-writing",
+      "boost": 10,
+      "tokens": [
+        "ux copy",
+        "ui copy",
+        "microcopy",
+        "micro copy",
+        "interface copy",
+        "in-product copy",
+        "empty-state copy",
+        "empty state copy",
+        "error messages",
+        "validation messages",
+        "button labels",
+        "helper text",
+        "onboarding copy",
+        "permission copy",
+        "consent copy"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "ux",
+      "boost": 10,
+      "tokens": [
+        "ai assistant panel",
+        "assistant panel",
+        "copilot panel",
+        "copilot ux",
+        "ai assistant interface",
+        "streaming answers",
+        "human handoff",
+        "human-in-the-loop",
+        "user flow",
+        "user flows",
+        "information architecture",
+        "journey map",
+        "user journey",
+        "ux architecture",
+        "task flow",
+        "persona walkthrough",
+        "ux research"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "uikit",
+      "boost": 12,
+      "tokens": [
+        "ui kit",
+        "uikit",
+        "component library",
+        "component documentation",
+        "component docs",
+        "component doc",
+        "component api",
+        "design system components",
+        "component primitives",
+        "token bindings"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "brand-immersion",
+      "boost": 12,
+      "tokens": [
+        "adaptive favicon",
+        "brand favicon",
+        "brand assets audit",
+        "brand asset audit",
+        "selection color",
+        "selection colour",
+        "focus ring",
+        "scrollbar",
+        "scrollbars",
+        "brand immersion",
+        "webmanifest",
+        "site webmanifest"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "audit",
+      "boost": 14,
+      "tokens": [
+        "design audit",
+        "design qa",
+        "visual audit",
+        "design review",
+        "design handoff",
+        "accessibility and contrast",
+        "contrast and accessibility",
+        "keyboard focus",
+        "responsive issues",
+        "feels off on mobile"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "scope",
+      "boost": 12,
+      "tokens": [
+        "hardcoded colors",
+        "hardcoded colours",
+        "hard-coded colors",
+        "design tokens",
+        "layout tree",
+        "token extraction",
+        "design system extraction",
+        "design-system extraction",
+        "design brief",
+        "responsive grid"
+      ]
+    },
+    {
       "department": "muse-paidads",
       "mode": "tiktok",
       "boost": 10,
@@ -2174,13 +2563,13 @@
       ]
     },
     {
-      "department": "muse-gtm",
-      "mode": "outreach",
+      "department": "muse-growth",
+      "mode": "cold",
       "boost": 10,
       "tokens": [
         "first touch",
         "gets a reply",
-        "accounts"
+        "outreach sequence"
       ]
     },
     {

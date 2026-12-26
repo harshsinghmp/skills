@@ -153,6 +153,13 @@ When continuing an existing question, first restore its supported conclusions, r
 corrections, remaining unknowns and reopening conditions under
 [incremental follow-up](references/research-asset-contract.md#incremental-follow-up).
 Passing one previous report to an executor does not by itself establish that this state was carried forward.
+For new dispatches using existing claims or selected prior research, fill the optional
+`study.json.continuation` contract, run `dispatch_context.py prepare` for each new lane, and
+bind the exact UTF-8 prompt with `record ... prepared --prompt-file`. The
+[dispatch check](references/provider-run-contract.md#continuation-dispatch-check) rejects
+undecided prior hits, unclassified claims, closed questions without a dated reopening basis,
+and missing context in the actual prompt. Initial studies and queries of existing tasks
+keep their current paths. The lead agent still checks relevance and semantic continuity.
 
 For every study, use the portable [provider-run contract](references/provider-run-contract.md):
 one question map, exact prompts, and a distinct `lane_id` per provider × actual mode, including a
@@ -499,6 +506,19 @@ Cross-check before finalization:
 3. **Sample low-impact claims:** Use spot checks only as a diagnostic; expand to the full affected class when one fails
 4. **Validate no dropped source resurrected**
 5. **Check evidence-family concentration** for key claims
+6. **Runtime mechanism claims need runtime evidence, not citations alone:** Items 1–5 prove
+   provenance, not that a software, protocol, or system mechanism behaves in
+   reality as claimed. When a load-bearing conclusion asserts runtime behavior
+   that can be safely exercised on local or isolated sandbox resources with
+   authorization, run a minimal probe with positive and negative controls
+   **before** reporting P7 complete and record environment version and observed
+   output. Label source-reading-only or `-selftest`-only inferences as source or
+   model facts, never "verified"; for product or competitor code analysis defer
+   to `product-analysis` or `competitors-analysis` for their outcome-verification
+   gate rather than duplicating it here. Leave unexercised only items genuinely
+   blocked by hardware, credentials, authorization, or safety red lines — state
+   the exact blocker and the conditions that would resolve it, never leave
+   locally testable items as optional post-report homework.
 
 Report: `[P7 complete] {N} spot-checks, {M} violations fixed.`
 
@@ -581,7 +601,16 @@ without claiming its recovery procedure ran. This does not authorize implementat
 The lead agent judges stage and authority against the originals; the local asset validators
 check record integrity, not whether the receiving prompt preserves those boundaries.
 
-After completing research, suggest verification and output:
+Complete all load-bearing verification inside P6–P7 **before** calling the
+research report complete. Deliver the result in the form the recipient's
+standing instructions require: lead with the judgment and the evidence behind
+it, run any checks or scripts yourself, and keep reproduction scripts as
+internal regression assets rather than commands the user must run to verify
+your work. The options below cover only genuinely optional extra checks or
+format conversions — `A) Verify facts` must never be the moment mandatory
+verification finally happens.
+
+After completing research and the checks above, offer optional extras or output formats:
 
 ```
 Research report complete: [N] sources cited, [M] claims made.
