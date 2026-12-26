@@ -63,11 +63,11 @@
       "anchors": [
         "Quick reference for manual workspace inspection when automated tools are unavailable.",
         "Command Discovery",
-        "gojq '.scripts' package.json 2>/dev/null || jq '.scripts' package.json 2>/dev/null || rg…",
-        "make -n 2>/dev/null || rg \"^[a-zA-Z]\" Makefile | choose 0 -d: 2>/dev/null || cat Makefile…",
-        "fd -d 1 \"^(package-lock\\.json|yarn\\.lock|pnpm-lock\\.yaml)$\" || ls package-lock.json…",
+        "gojq '.scripts' package.json 2>/dev/null || jq '.scripts' package.json 2>/dev/null || rga…",
+        "make -n 2>/dev/null || (rga \"^[a-zA-Z]\" Makefile 2>/dev/null || rg \"^[a-zA-Z]\" Makefile) |…",
+        "fd -d 1 \"^(package-lock\\.json|yarn\\.lock|pnpm-lock\\.yaml)$\" 2>/dev/null || ls…",
         "gojq -r '.packageManager' package.json 2>/dev/null || jq -r '.packageManager' package.json…",
-        "rg -A 10 \"\\[tool\\.\" pyproject.toml 2>/dev/null || grep -A 10 \"\\[tool\\.\" pyproject.toml…",
+        "rga -A 10 \"\\[tool\\.\" pyproject.toml 2>/dev/null || rg -A 10 \"\\[tool\\.\" pyproject.toml…",
         "bat requirements.txt 2>/dev/null | head -20 || head -20 requirements.txt 2>/dev/null"
       ],
       "text": "Quick reference for manual workspace inspection when automated tools are unavailable. ### Package.json scripts ### Makefile targets ### NPM/Yarn/Pnpm commands ### Python projects ### Go projects ### Rust projects ### Directory layout ### File type distribution ### Import/export patterns ### Testing patterns ### Configuration files ### Environment variables ### TODOs and FIXMEs ### Deprecated code ### cavemem ### code"
@@ -2072,32 +2072,32 @@
       "text": "> **Operating Principle**: 3D on the web should elevate spatial storytelling and product tangibility without destroying page performance, frame rates, or mobile battery life. Keep assets strictly optimized (<2MB target), leverage progressive loading with fallback posters, and enforce a strict 60fps budget. --- | Tool / Framework | Best For | Typical Asset Format | Integration Method | | :--- | :--- | :--- | :--- | | "
     },
     "audit": {
-      "heading": "audit — design audit mode",
+      "heading": "audit — Measured design QA: evidence probes, severity-routed findings, ship verdict.",
       "anchors": [
         "When to Use",
-        "Design QA audit: score a page, screen, or component against visual-hierarchy, contrast,…",
-        "Design-system adherence audit: verify an implementation actually uses the tokens/scales…",
-        "Pre-handoff review: catch the defects a screenshot review always misses (states, spacing…",
-        "Checklist",
-        "[ ] Visual hierarchy: one primary action per view; eye lands on it first…",
-        "[ ] Color contrast: text ≥ WCAG AA (4.5:1 body, 3:1 large text); never color-alone state…",
-        "[ ] Typography: type scale is stepped (no arbitrary sizes); line-length 45–75ch on body…"
+        "Design QA / pre-handoff audit: score a page, screen, component, or flow",
+        "against layout, typography, contrast, states, interaction, copy, and",
+        "responsive integrity before handoff.",
+        "Design-system adherence: verify an implementation actually uses the",
+        "declared tokens/scales and that design and code agree state by state.",
+        "Accessibility/responsive check: probe keyboard, focus, contrast, zoom,",
+        "targets, and reflow at 390px and 1280px."
       ],
-      "text": "- **Design QA audit**: score a page, screen, or component against visual-hierarchy, contrast, and consistency standards before handoff. - **Design-system adherence audit**: verify an implementation actually uses the tokens/scales the design system defines. - **Pre-handoff review**: catch the defects a screenshot review always misses (states, spacing rhythm, overflow). - [ ] Visual hierarchy: one primary action per vi"
+      "text": "- **Design QA / pre-handoff audit**: score a page, screen, component, or flow against layout, typography, contrast, states, interaction, copy, and responsive integrity before handoff. - **Design-system adherence**: verify an implementation actually uses the declared tokens/scales and that design and code agree state by state. - **Accessibility/responsive check**: probe keyboard, focus, contrast, zoom, targets, and re"
     },
     "brand-immersion": {
       "heading": "Brand Immersion & Adaptive Asset Standard",
       "anchors": [
-        "> The Agency Polish Invariant: A website or application looks amateur when it retains…",
-        "A premium digital product extends brand identity into every micro-interaction.",
-        "1. Brand Selection Styling (::selection)",
-        "Never allow the default OS blue highlight to break a bespoke brand palette.",
-        "Foreground and background must be specified using semantic tokens.",
-        "Color contrast ratio between selection background and text must meet WCAG AA (4.5:1…",
-        "background-color: var(--color-brand-highlight, oklch(0.85 0.15 85));",
-        "color: var(--color-brand-foreground, oklch(0.15 0.05 85));"
+        "> The Agency Polish Invariant: a website or application looks amateur when it",
+        "> retains default browser artifacts (generic blue selection boxes, default OS",
+        "> scrollbars, jarring rectangle focus outlines, or missing/static dark-tab",
+        "A premium digital product extends brand identity into every",
+        "> micro-interaction.",
+        "Critical rules",
+        "Consume the existing brand tokens/source first; never invent colors over them.",
+        "If no token source exists, run scope first or mark values ASSUMED."
       ],
-      "text": "> **The Agency Polish Invariant**: A website or application looks amateur when it retains default browser artifacts (generic blue selection boxes, default OS scrollbars, jarring rectangle focus outlines, or missing/static dark-tab favicons). A premium digital product extends brand identity into every micro-interaction. --- Never allow the default OS blue highlight to break a bespoke brand palette. - Foreground and ba"
+      "text": "> **The Agency Polish Invariant**: a website or application looks amateur when it > retains default browser artifacts (generic blue selection boxes, default OS > scrollbars, jarring rectangle focus outlines, or missing/static dark-tab > favicons). A premium digital product extends brand identity into every > micro-interaction. - Consume the existing brand tokens/source first; never invent colors over them. If no toke"
     },
     "branding": {
       "heading": "branding — Brand identity system: from logo+brief to tokens, assets rules, and voice guidelines.",
@@ -2126,6 +2126,20 @@
         "Asset[\"Design Component / OKLCH Tokens / Mermaid MMD\"] --> Relay[\"canvas-relay CLI…"
       ],
       "text": "> **Operating Role**: Jasper (Creative Technologist & Growth Mastermind) & Sol (Product Architect) > **Direct Triggers**: \"design canvas\", \"canvas relay\", \"live component preview\", \"component preview pipe\", \"oklch visualizer\", \"mermaid export\", \"visual sandbox\", \"token-gated canvas\", \"stream visual artifact\" > **Core Directives**: CNV-001 through CNV-004 The `canvas` mode bridges generative AI coding and visual desig"
+    },
+    "dashboard": {
+      "heading": "dashboard — Data-dense product UI: roles, KPIs, tables, filters, charts, operational states.",
+      "anchors": [
+        "Critical rules",
+        "Design product/operational surfaces (admin panels, analytics consoles,",
+        "back-office tools, KPI screens), not marketing landing pages.",
+        "hero, testimonial, or three-card marketing patterns for dense data UI.",
+        "Start from roles and jobs: who looks at this screen, what decision/action",
+        "they take, and what must be visible without scrolling.",
+        "Define a role/screen",
+        "matrix before layout."
+      ],
+      "text": "- Design **product/operational surfaces** (admin panels, analytics consoles, back-office tools, KPI screens), not marketing landing pages. Do not reuse hero, testimonial, or three-card marketing patterns for dense data UI. - Start from roles and jobs: who looks at this screen, what decision/action they take, and what must be visible without scrolling. Define a role/screen matrix before layout. - Separate monitoring f"
     },
     "graphics": {
       "heading": "graphics — Graphic assets: web banners, OG/share images, hero art, print-adjacent collateral.",
@@ -2170,18 +2184,18 @@
       "text": "Disposable by design. Answers one visual question (\"does this flow read?\") before hi-fi investment. Mock never becomes production markup. - The single riskiest visual unknown, stated as one question (e.g. \"can first-time buyers find checkout in this layout?\") - Approved structure (`wireframe`) and direction inputs (tokens, brand doc, or style tile) — prototype tests, never invents - Real copy for the tested path; fak"
     },
     "scope": {
-      "heading": "scope — Design System Extraction & Documentation",
+      "heading": "scope — Design System Extraction, Token Mapping & Documentation",
       "anchors": [
-        "Point at a visual source — screenshot, live URL, Figma link, mockup — and extract its",
-        "structured design system: a design.md brief with a responsive CSS Grid/Flexbox",
-        "component layout tree, a W3C DTCG design-tokens.json, and an optional WCAG report.",
-        "Element mode copies one component as a rebuild spec or a token-grounded image prompt.",
-        "This single mode consolidates the former designscope workflows.",
-        "for the work at hand; do not load every section by default.",
-        "Layout-tree extraction",
-        "1. Analysis framework"
+        "Point at a visual source — screenshot, live URL, design-tool link, mockup, or code —",
+        "and extract its structured design system: a design.md brief with a responsive CSS",
+        "Grid/Flexbox component layout tree, a W3C DTCG design-tokens.json, and an optional",
+        "Element copy reproduces one component as a rebuild spec or a",
+        "token-grounded image prompt.",
+        "Token mapping maps existing code values to project tokens",
+        "This single mode consolidates extraction, element copy, and read-only design-system",
+        "Read-only by default: extraction, mapping, and audits never edit source"
       ],
-      "text": "Point at a visual source — screenshot, live URL, Figma link, mockup — and extract its structured design system: a `design.md` brief with a responsive CSS Grid/Flexbox component layout tree, a W3C DTCG `design-tokens.json`, and an optional WCAG report. Element mode copies one component as a rebuild spec or a token-grounded image prompt. This single mode consolidates the former `designscope` workflows. Read the section"
+      "text": "Point at a visual source — screenshot, live URL, design-tool link, mockup, or code — and extract its structured design system: a `design.md` brief with a responsive CSS Grid/Flexbox component layout tree, a W3C DTCG `design-tokens.json`, and an optional WCAG report. Element copy reproduces one component as a rebuild spec or a token-grounded image prompt. Token mapping maps existing code values to project tokens and r"
     },
     "slides": {
       "heading": "design:slides — Presentation Decks, Slide Layouts & Narrative Pitch Structures",
@@ -2226,18 +2240,18 @@
       "text": "> **Executive Scope**: Visual communication, narrative architecture, storyboarding, data storytelling, and emotional journey mapping across digital and physical touchpoints. Translates brand strategy, complex data, and messaging into compelling visual narratives. --- Visual storytelling transforms abstract information or raw product features into an emotionally resonant, visually structured journey. 1. **Narrative Ar"
     },
     "ui": {
-      "heading": "ui — Design interfaces: layouts, hierarchy, tokens, and component states.",
+      "heading": "ui — Design interfaces: layout, hierarchy, tokens, states, and copy-first specs.",
       "anchors": [
-        "Distilled from a 127-source production-UI corpus (tool-independent mechanisms only;",
-        "evaluative audit/polish mechanics live in refactor-ui, routed below).",
-        "Intake",
-        "Page inventory and each page's single business goal",
-        "Audience and primary device (mobile-first if unknown)",
-        "Brand tokens or brand doc (mandatory if the client has one)",
-        "Approved references/mood; existing stack and component library",
-        "Visitor lens: Persuade+Experience (marketing) vs Operate+Read (product) — changes what…"
+        "Critical rules",
+        "Copy-first typographic framing before visuals: draft the real H1, subhead,",
+        "proof, CTA, and key labels before choosing type/colour/imagery.",
+        "Existing brand tokens/doc win over skill defaults.",
+        "If project code exists, read",
+        "its tokens, fonts, spacing, motion stance, and framework before asking",
+        "anything; preserve what exists and state any introduction.",
+        "One clear primary action per screen; destructive actions are separate."
       ],
-      "text": "Distilled from a 127-source production-UI corpus (tool-independent mechanisms only; evaluative audit/polish mechanics live in `refactor-ui`, routed below). - Page inventory and each page's single business goal - Audience and primary device (mobile-first if unknown) - Brand tokens or brand doc (mandatory if the client has one) - Approved references/mood; existing stack and component library - Visitor lens: Persuade+Ex"
+      "text": "- Copy-first typographic framing before visuals: draft the real H1, subhead, proof, CTA, and key labels before choosing type/colour/imagery. No lorem in final output. - Existing brand tokens/doc win over skill defaults. If project code exists, read its tokens, fonts, spacing, motion stance, and framework before asking anything; preserve what exists and state any introduction. - One clear primary action per screen; de"
     },
     "uikit": {
       "heading": "uikit — Component libraries, headless primitives, Starwind UI / Tailwind kits, and design taste stitching.",
@@ -2254,32 +2268,46 @@
       "text": "- Brand tokens (`brand.md`, DTCG `design-tokens.json`, or style anchors) - Target framework and styling engine (Astro, Tailwind CSS v3/v4, React, Vue, Svelte, or native CSS) - Component scope: Atomic primitives (Buttons, Inputs, Badges), Molecules (Cards, Form Groups, Dialogs), or Organisms (Headers, Sidebars, Data Tables) - Visual taste & personality direction (Stitch Design Taste: minimal, technical, brutalist, lux"
     },
     "ux": {
-      "heading": "ux — User Experience Architecture, Research, Persona Walkthroughs & Onboarding",
+      "heading": "ux — UX architecture, research, cognitive walkthroughs, onboarding, and interaction flows",
       "anchors": [
-        "> Operating Principle: UX is the psychological and operational bridge between user intent…",
-        "A beautiful interface that confuses, exhausts, or delays the user is a failure.",
-        "Every flow, layout system, and micro-interaction must minimize cognitive friction,…",
-        "Consolidates all UX disciplines: UX Architecture & Systems Foundations, UX Research &…",
-        "Intake & Context Discovery",
-        "Before designing flows or auditing UX:",
-        "User Segments & Jobs-to-Be-Done (JTBD): Who are the primary personas?",
-        "What specific outcome did they arrive to achieve?"
+        "Frame the problem from the user's viewpoint before proposing screens or fixes.",
+        "Every persona, segment, and finding traces to evidence or is marked provisional.",
+        "Every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work.",
+        "Choose just-enough research by the riskiest assumption; do not run methods for show.",
+        "AI/variable surfaces name streaming, partial, refusal, retry, handoff, and uncertainty…",
+        "Do not default to a tour; choose onboarding from task complexity and required knowledge.",
+        "Read-only audits do not edit source; mark unrun checks NOT RUN using PASS / FAIL / NOT RUN…",
+        "One mode per invocation: deliver the UX flow/contract here; pair with ui/wireframe only…"
       ],
-      "text": "> **Operating Principle**: UX is the psychological and operational bridge between user intent and interface execution. A beautiful interface that confuses, exhausts, or delays the user is a failure. Every flow, layout system, and micro-interaction must minimize cognitive friction, eliminate ambiguity, and provide a clear, effortless path to value. Consolidates all UX disciplines: **UX Architecture & Systems Foundatio"
+      "text": "**Critical rules** - Frame the problem from the user's viewpoint before proposing screens or fixes. - Every persona, segment, and finding traces to evidence or is marked `provisional`. - Every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work. - Choose just-enough research by the riskiest assumption; do not run methods for show. - AI/variable surfaces name streaming, partial, refusal"
+    },
+    "ux-writing": {
+      "heading": "ux-writing — In-product interface copy: labels, errors, empty states, onboarding, notifications.",
+      "anchors": [
+        "Critical rules",
+        "Own in-product copy only: labels, buttons, forms/help/errors, dialogs,",
+        "empty/loading/success states, onboarding, notifications, permissions/consent,",
+        "and localization notes.",
+        "Marketing/landing/long-form copy belongs to",
+        "Voice and terminology come from branding or the client brand source.",
+        "invent a new voice over an existing brand; ask once if no voice source exists.",
+        "Copy-first: write the real message and next action before layout."
+      ],
+      "text": "- Own **in-product copy only**: labels, buttons, forms/help/errors, dialogs, empty/loading/success states, onboarding, notifications, permissions/consent, and localization notes. Marketing/landing/long-form copy belongs to `muse-content:copy`. - Voice and terminology come from `branding` or the client brand source. Never invent a new voice over an existing brand; ask once if no voice source exists. - Copy-first: writ"
     },
     "wireframe": {
-      "heading": "wireframe — Low-fidelity structure: grayscale blocks, content priorities, layout intent.",
+      "heading": "wireframe — Low-fidelity structure: copy-first typographic or grayscale blocks, states, annotations.",
       "anchors": [
-        "Intake",
-        "Approved UX flows / page inventory",
-        "Content inventory (what copy/assets exist vs TBD)",
-        "Priority per block (goal of the page)",
-        "Deliverable",
-        "Wireframe set (grayscale, no styling): annotated blocks with content priority, layout…",
-        "Explicit approval gate before hi-fi.",
-        "Procedure"
+        "Critical rules",
+        "Choose one explicit output variant: typographic wireframe (real copy at",
+        "true scale/proportion, no decoration, no final styling) or structural",
+        "grayscale wireframe (grayscale + one primary accent only, proportional",
+        "components, no detailed imagery, no final copy).",
+        "Never drift into visual polish, detailed illustration, or final colour work;",
+        "that is ui's job after structure/copy approval.",
+        "Every block names its job, content plan, priority, and next action."
       ],
-      "text": "- Approved UX flows / page inventory - Content inventory (what copy/assets exist vs TBD) - Priority per block (goal of the page) - Device targets Wireframe set (grayscale, no styling): annotated blocks with content priority, layout intent per section, responsive notes, and a content plan per block. Explicit approval gate before hi-fi. 1. One page at a time; restate its single goal. 2. Place blocks in grayscale: nav, "
+      "text": "- Choose one explicit output variant: **typographic wireframe** (real copy at true scale/proportion, no decoration, no final styling) or **structural grayscale wireframe** (grayscale + one primary accent only, proportional components, no detailed imagery, no final copy). - Never drift into visual polish, detailed illustration, or final colour work; that is `ui`'s job after structure/copy approval. - Every block names"
     }
   },
   "muse-paidads": {
@@ -2454,18 +2482,18 @@
   },
   "muse-seo": {
     "aeo": {
-      "heading": "aeo — AEO/GEO: entity clarity, extractable facts, and AI-citability testing.",
+      "heading": "aeo — AEO/GEO: entity clarity, calibrated AI visibility auditing, and commercial citation execution.",
       "anchors": [
         "Intake",
-        "Target prompts (what users ask AI engines in this niche)",
-        "Current AI visibility (prompt-set baseline run)",
-        "Content authority signals (author, sources, original data)",
-        "Default stack: OneGlance (or proprietary equivalent).",
-        "Deliverable",
-        "AEO plan: entity definition fixes (about/schema/sameAs), fact-extraction restructure…",
-        "Procedure"
+        "Brand profile: name, aliases, domain, notconfusedwith disambiguation terms, 3–6…",
+        "Target prompts: discovery prompt set split into category words vs.",
+        "buyer words, plus 5 separate branded prompts (excluded from visibility scoring).",
+        "Current AI visibility: clean-room prompt answers across real product UIs (or isolated…",
+        "Content authority & site readiness signals: author/E-E-A-T, JSON-LD schema, robots.txt,…",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable"
       ],
-      "text": "- Target prompts (what users ask AI engines in this niche) - Current AI visibility (prompt-set baseline run) - Content authority signals (author, sources, original data) - Schema maturity - Default stack: OneGlance (or proprietary equivalent). AEO plan: entity definition fixes (about/schema/sameAs), fact-extraction restructure (stat-blocks, Q&A blocks, definitions), author/E-E-A-T signals, and a before/after prompt-s"
+      "text": "- Brand profile: name, aliases, domain, `not_confused_with` disambiguation terms, 3–6 competitors (with `parent_brand` grouping when sub-products exist), target market/locale, and `devtool` flag. - Target prompts: discovery prompt set split into **category words** vs. **buyer words**, plus 5 separate **branded** prompts (excluded from visibility scoring). - Current AI visibility: clean-room prompt answers across real"
     },
     "audit": {
       "heading": "audit — seo audit mode",
@@ -2473,13 +2501,13 @@
         "When to Use",
         "SERP audit: On-page, off-page, technical SEO health",
         "Content freshness audit: Identify stale content needing update",
-        "Checklist",
-        "[ ] Title tags ≤60 chars, unique per page",
-        "[ ] Meta descriptions ≤160 chars, unique",
-        "[ ] Heading hierarchy logical (h1→h2→h3, no skips)",
-        "[ ] All images have alt text"
+        "Blunt Verdict, Triage Tiers & Master 10-Row Scorecard",
+        "Never open an audit with a vanity score out of 100.",
+        "Open with a two-sentence blunt verdict: first name the revenue bottleneck and the change…",
+        "Keep supporting figures in Facts or the plan.",
+        "Work strictly top-down (FATAL → REVENUE → COMPOUNDING → FLUFF)."
       ],
-      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update - [ ] Title tags ≤60 chars, unique per page - [ ] Meta descriptions ≤160 chars, unique - [ ] Heading hierarchy logical (h1→h2→h3, no skips) - [ ] All images have alt text - [ ] Canonical URLs set for duplicate content - [ ] Sitemap.xml present and valid - [ ] robots.txt not blocking indexable"
+      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update **Standing rules**: - **Never open an audit with a vanity score out of 100.** Open with a two-sentence blunt verdict: first name the revenue bottleneck and the change to make, then give the observation that decides it. Keep supporting figures in Facts or the plan. - **Work strictly top-down ("
     },
     "content": {
       "heading": "content — Content strategy: keyword universe, topic clusters, briefs handed to content.",
@@ -2494,6 +2522,62 @@
         "Content plan: keyword universe with intent and difficulty, topic clusters mapped to…"
       ],
       "text": "- Business queries (what do customers ask?) - Competitor content universe - Existing content inventory + performance - Capacity (how many pieces/month is realistic) - Default stack: AlsoAsked, Ahrefs free tier (or proprietary equivalent). Content plan: keyword universe with intent and difficulty, topic clusters mapped to hub/spoke pages, a prioritized publishing schedule, and per-piece briefs (target query, intent, o"
+    },
+    "drift": {
+      "heading": "drift — SEO drift monitoring, deploy regression diffs, algorithm attribution, and penalty recovery.",
+      "anchors": [
+        "Intake",
+        "Baseline snapshot (drift-baseline.json created by scripts/seo-drift.ts --snapshot) or…",
+        "Traffic/impression export (GSC date-series CSV or optional self-hosted open-seo).",
+        "Optional project-local playbook rules (e.g., .agents/seo-playbook/rules.json deny-list:…",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "A dated drift & attribution report showing exact deploy/SEO regressions (status, <title>,…",
+        "Procedure"
+      ],
+      "text": "- Baseline snapshot (`drift-baseline.json` created by `scripts/seo-drift.ts --snapshot`) or `site-check.json` from before a deploy/migration/core update. - Traffic/impression export (GSC date-series CSV or optional self-hosted `open-seo`). - Optional project-local playbook rules (e.g., `.agents/seo-playbook/rules.json` deny-list: *\"stop suggesting Reddit links\"*). - Default stack: follow the **4-Step Tool Selection L"
+    },
+    "ecommerce": {
+      "heading": "ecommerce — Universal ecommerce SEO & GEO: catalogs, product schema, feeds, and agentic commerce.",
+      "anchors": [
+        "Intake",
+        "Store platform & stack (Shopify, WooCommerce, Medusa, Saleor, Magento, BigCommerce, Stripe…",
+        "Primary markets, currencies ($, €, £, ₹, Rs.), and shipping/return policies.",
+        "Product/collection sitemap URLs and sample top-selling + underperforming product URLs.",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "An ecommerce SEO/GEO execution plan covering product/collection architecture,…",
+        "Procedure"
+      ],
+      "text": "- Store platform & stack (Shopify, WooCommerce, Medusa, Saleor, Magento, BigCommerce, Stripe Checkout, or custom SSR/MVC/headless storefront). - Primary markets, currencies (`$`, `€`, `£`, `₹`, `Rs.`), and shipping/return policies. - Product/collection sitemap URLs and sample top-selling + underperforming product URLs. - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`cur"
+    },
+    "gsc": {
+      "heading": "gsc — Free Google Search Console diagnostics: striking distance, CTR leaks, cannibalization, and breakouts.",
+      "anchors": [
+        "Intake",
+        "Google Search Console access or CSV exports (Performance → Pages & Queries, 28-day and…",
+        "Optional: Bing Webmaster Tools (imported directly from GSC) for Copilot/Bing AI…",
+        "Known priority money URLs (1–3 revenue-driving pages) and brand terms (excluded from…",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "A decision-ready GSC action queue sorted by revenue tier (FATAL → REVENUE → COMPOUNDING):…",
+        "Procedure"
+      ],
+      "text": "- Google Search Console access or CSV exports (`Performance` → `Pages` & `Queries`, 28-day and 90-day windows). - Optional: Bing Webmaster Tools (imported directly from GSC) for Copilot/Bing AI Performance telemetry. - Known priority money URLs (1–3 revenue-driving pages) and brand terms (excluded from non-brand filters). - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (G"
+    },
+    "international": {
+      "heading": "international — Multi-region & multi-language SEO: hreflang, URL architecture, localization, and regional engines.",
+      "anchors": [
+        "Intake",
+        "Target countries, languages, and currencies (primary market vs expansion markets).",
+        "Current URL strategy (ccTLD, subdomain, subfolder, query param, or single-locale).",
+        "Translation workflow (human/transcreation vs reviewed MT vs unreviewed MT).",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "An international SEO architecture & validation spec: URL topology decision matrix,…",
+        "Procedure"
+      ],
+      "text": "- Target countries, languages, and currencies (primary market vs expansion markets). - Current URL strategy (ccTLD, subdomain, subfolder, query param, or single-locale). - Translation workflow (human/transcreation vs reviewed MT vs unreviewed MT). - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`curl`/HTML `hreflang`) → Step 1 (`$0` `aeo-audit.ts --live`, GSC Internation"
     },
     "links": {
       "heading": "links — Links: profile analysis, earned-link acquisition, toxic-link triage.",
@@ -2517,11 +2601,25 @@
         "GBP access status (claimed, verified)",
         "Current citation set (Apple, Bing, Yelp, industry directories)",
         "Review state (count, rating, velocity)",
-        "Default stack: Whitespark/BrightLocal, Yext (or proprietary equivalent).",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
         "Deliverable",
         "Local plan: GBP optimization spec (categories, services, description, photos, posts), NAP…"
       ],
-      "text": "- Locations and service areas - GBP access status (claimed, verified) - Current citation set (Apple, Bing, Yelp, industry directories) - Review state (count, rating, velocity) - Default stack: Whitespark/BrightLocal, Yext (or proprietary equivalent). Local plan: GBP optimization spec (categories, services, description, photos, posts), NAP audit across the citation set with corrections, review-generation plan, and loc"
+      "text": "- Locations and service areas - GBP access status (claimed, verified) - Current citation set (Apple, Bing, Yelp, industry directories) - Review state (count, rating, velocity) - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (manual GBP/Maps/SERP checks) → Step 1 (`$0` GSC/Bing Places/Google Looker Studio + optional free-tier `SpeedyIndex`/`IndexChex` for stuck valid citat"
+    },
+    "migration": {
+      "heading": "migration — Domain migrations, URL moves, expired-domain due diligence, and penalty-transfer guards.",
+      "anchors": [
+        "Intake",
+        "Source domain/URL pattern(s) and destination domain/URL pattern(s) (rebrand, HTTP→HTTPS,…",
+        "Full URL inventory + top traffic/backlink URLs (GSC export + live crawl).",
+        "DNS/CDN/hosting access and rollback owner (explicit approval gate before cutover!).",
+        "Historical records (Wayback/archive snapshots, GSC Manual Actions, backlink history, prior…",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "A verified migration packet in .agents/artifacts/seo/migration-<slug>.md: due-diligence…"
+      ],
+      "text": "- Source domain/URL pattern(s) and destination domain/URL pattern(s) (rebrand, HTTP→HTTPS, subfolder consolidation, CMS swap, or expired-domain acquisition). - Full URL inventory + top traffic/backlink URLs (GSC export + live crawl). - DNS/CDN/hosting access and rollback owner (explicit approval gate before cutover!). - Historical records (Wayback/archive snapshots, GSC Manual Actions, backlink history, prior algorit"
     },
     "onpage": {
       "heading": "onpage — On-page: titles, meta, headings, internal links, structured data, snippet quality.",
@@ -2531,11 +2629,11 @@
         "Current rankings and snippet appearance",
         "SERP shape for each query (what's ranking and why)",
         "Content authority of the page (depth, uniqueness)",
-        "Default stack: open-seo tools (or proprietary equivalent).",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
         "Deliverable",
         "Per-page optimization spec: title (≤ 60 chars, front-loaded), meta description (≤ 155,…"
       ],
-      "text": "- Target page(s) and their target queries - Current rankings and snippet appearance - SERP shape for each query (what's ranking and why) - Content authority of the page (depth, uniqueness) - Default stack: open-seo tools (or proprietary equivalent). Per-page optimization spec: title (≤ 60 chars, front-loaded), meta description (≤ 155, CTA-shaped), H-structure, entity/keyword mapping, internal-link additions with anch"
+      "text": "- Target page(s) and their target queries - Current rankings and snippet appearance - SERP shape for each query (what's ranking and why) - Content authority of the page (depth, uniqueness) - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (local HTML / repo grep / `internal-link-graph.mjs`) → Step 1 (`$0` `open-seo`, GSC/Bing) → Step 2 (user's existing paid suite) → Step 3 "
     },
     "programmatic": {
       "heading": "programmatic — Programmatic SEO Engine: Dataset-driven Landing Pages, Dynamic Schema, and Indexation Scaling",
@@ -2551,6 +2649,20 @@
       ],
       "text": "Large-scale, dataset-driven search landing page generation, programmatic schema automation, and crawl budget preservation for directories, SaaS comparisons, location hubs, and integration catalogs. Enforces strict anti-thin content invariants, Google Search Quality Rater Guidelines (QRG) defense, and hub-and-spoke internal linking. --- - **Programmatic Page Archetypes**: - *Comparison & Alternatives*: `[Tool A] vs [T"
     },
+    "sprint": {
+      "heading": "sprint — 30-day Blitz sprint: focus execution on one high-revenue money page.",
+      "anchors": [
+        "Intake",
+        "Exactly 1 target money URL stuck at positions 5–20 on a domain search engines already…",
+        "Primary conversion action (purchase, signup, demo, phone call) and baseline 28-day GSC…",
+        "Existing indexed top-performing posts that can pass contextual internal links.",
+        "Optional: local agency offer config (<agency-name>, <booking-or-audit-url>) for…",
+        "Deliverable",
+        "A 30-day single-page execution log inside .agents/artifacts/seo/sprint-<slug>.md with:…",
+        "Procedure"
+      ],
+      "text": "- Exactly **1** target money URL stuck at positions `5–20` on a domain search engines already trust (do not scatter effort across 100 weak URLs). - Primary conversion action (purchase, signup, demo, phone call) and baseline 28-day GSC metrics (`impressions`, `clicks`, `avg_pos`, `ctr`). - Existing indexed top-performing posts that can pass contextual internal links. - Optional: local agency offer config (`<agency-nam"
+    },
     "technical": {
       "heading": "technical — Technical SEO: crawl, render, index, canonical, sitemap, robots, hreflang.",
       "anchors": [
@@ -2559,11 +2671,11 @@
         "Search Console (or equivalent) access/export",
         "Platform (server, CMS, framework) — determines fix path",
         "Known symptoms (pages not indexed, wrong URLs ranking)",
-        "Default stack: Screaming Frog, open-seo tools, RustySEO, PageSpeed Insights (or…",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
         "Deliverable",
         "Technical findings doc: crawl report, index-coverage issues with causes,…"
       ],
-      "text": "- Domain(s) and staging vs production URLs - Search Console (or equivalent) access/export - Platform (server, CMS, framework) — determines fix path - Known symptoms (pages not indexed, wrong URLs ranking) - Default stack: Screaming Frog, open-seo tools, RustySEO, PageSpeed Insights (or proprietary equivalent). Technical findings doc: crawl report, index-coverage issues with causes, canonical/robots/sitemap correction"
+      "text": "- Domain(s) and staging vs production URLs - Search Console (or equivalent) access/export - Platform (server, CMS, framework) — determines fix path - Known symptoms (pages not indexed, wrong URLs ranking) - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`curl`/local HTML), Step 1 (`$0` Screaming Frog free, `open-seo`, `openserp`, RustySEO, PageSpeed Insights, GSC/Bing), S"
     }
   },
   "muse-webdev": {
@@ -3472,7 +3584,7 @@
       "text": "- Audience (client, exec, team) and their questions - KPIs, targets, and prior-period baselines - Data sources and reporting cadence - Format (deck, doc, dashboard link) - Default stack: Looker Studio for the recurring view; else any scheduled report format on available sources. A performance report: headline result vs target, KPI scorecard with trend, wins and misses with causes, channel/pillar breakdown, and a prio"
     },
     "tracking": {
-      "heading": "tracking — Tracking: a decision-driven event plan, implemented and verified live.",
+      "heading": "tracking — Tracking: a decision-driven event plan, specced and verified live.",
       "anchors": [
         "Intake",
         "Questions the data must answer and their decisions",
@@ -4053,6 +4165,20 @@
       ],
       "text": "- **Experiment audit**: Verify growth experiments have clear hypotheses, end dates, and recorded results - **Channel audit**: Check each growth channel has documented strategy + ROI - [ ] Each active experiment has a documented hypothesis - [ ] Experiments have end dates (no open-ended \"let's see\") - [ ] Results recorded (win/loss/neutral) with data > [ ] Each growth channel has documented strategy and target metric "
     },
+    "cold": {
+      "heading": "cold — Cold outreach: one playbook from target list to booked conversation.",
+      "anchors": [
+        "> Scope: the single integrated playbook for growing a customer base through cold outreach:…",
+        "Generic craft stays in its owning skill and is referenced here at the step where it…",
+        "Intake",
+        "Ground truth: read ./.agents/context/product.md, ./.agents/context/roadmap.md, and the…",
+        "Offer, segment, and outbound goal (replies, meetings, pipeline) — default: infer the…",
+        "List or source material and current lifecycle stage — default: build a fresh segment list…",
+        "Sending identity, domains, and warm-up state — default: assume a separate cold domain with…",
+        "Sales owner / handover destination — default: unassigned sales queue, packet as a markdown…"
+      ],
+      "text": "> **Scope:** the single integrated playbook for growing a customer base through cold outreach: prospecting, list building and lead scoring, cold email and LinkedIn copy, follow-up sequences, deliverability and sending operations, reply handling, sales handover, and cold-outreach experiments. Generic craft stays in its owning skill and is referenced here at the step where it applies — this mode owns the sequence, the "
+    },
     "community": {
       "heading": "community — Community Architecture, Member Lifecycle & Engagement Loops",
       "anchors": [
@@ -4508,130 +4634,102 @@
   },
   "muse-gtm": {
     "audit": {
-      "heading": "audit — gtm audit mode",
+      "heading": "audit — GTM container audit: inventory, duplicate fires, consent, and hygiene",
       "anchors": [
-        "When to Use",
-        "Launch-readiness audit: Verify all GTM assets present, channels wired, pricing/payments…",
-        "Messaging & anti-puffery audit: Eliminate marketing fluff, enforce provable metrics, and…",
-        "Developer quickstart audit: Audit time-to-first-value (< 15 min), install ergonomics, and…",
-        "Evidence validation gate: Verify all claims in ./.agents/context/product.md are tagged…",
-        "Checklist",
-        "[ ] Landing page live, responsive, and matches approved design.",
-        "[ ] Pricing page and payment integration tested end-to-end."
-      ],
-      "text": "- **Launch-readiness audit**: Verify all GTM assets present, channels wired, pricing/payments flow works. - **Messaging & anti-puffery audit**: Eliminate marketing fluff, enforce provable metrics, and verify consistency across all surfaces. - **Developer quickstart audit**: Audit time-to-first-value (< 15 min), install ergonomics, and code snippets. - **Evidence validation gate**: Verify all claims in `./.agents/cont"
-    },
-    "dev-to-buyer": {
-      "heading": "dev-to-buyer — Developer champion enablement & enterprise conversion",
-      "anchors": [
-        "> Turn bottom-up developer love, open-source adoption, and free-tier usage into paid…",
-        "Arms the internal developer champion with executive ROI, compliance, and business packets…",
         "Intake",
-        "Target account with existing developer adoption (free-tier accounts, GitHub stars, active…",
-        "Identified Champion (staff engineer, tech lead, DevOps practitioner using the tool).",
-        "Identified Economic Buyer (VP Engineering, CTO, Head of Infrastructure, CISO).",
-        "Pricing tiers and enterprise governance differentiators (SSO, audit logs, SLAs, dedicated…",
-        "Deliverable"
-      ],
-      "text": "> Turn bottom-up developer love, open-source adoption, and free-tier usage into paid enterprise contracts. Arms the internal developer champion with executive ROI, compliance, and business packets to close the economic buyer. --- - Target account with existing developer adoption (free-tier accounts, GitHub stars, active CLI users, community members). - Identified Champion (staff engineer, tech lead, DevOps practition"
-    },
-    "discovery": {
-      "heading": "discovery — Developer customer discovery via Technical Advisory Board (TAB)",
-      "anchors": [
-        "> Validates ICP, core problem, and status quo through structured technical advisory…",
-        "Turns [assumption] tags into [validated] facts in .agents/context/product.md.",
-        "Intake",
-        "./.agents/context/product.md: Current ICP, core problem, status quo, and assumptions to…",
-        "Target technical roles to interview (e.g., Staff Engineers, DevOps Leads, Tech Leads,…",
-        "Minimum interview target: 5 non-affiliated technical practitioners (never friends or…",
-        "Default stack: Recorded transcripts, synthesis in…",
-        "Deliverable"
-      ],
-      "text": "> Validates ICP, core problem, and status quo through structured technical advisory interviews without pitching. Turns `[assumption]` tags into `[validated]` facts in `.agents/context/product.md`. --- - `./.agents/context/product.md`: Current ICP, core problem, status quo, and assumptions to test. - Target technical roles to interview (e.g., Staff Engineers, DevOps Leads, Tech Leads, Engineering Directors). - Minimum"
-    },
-    "founder-sales": {
-      "heading": "founder-sales — Founder-led technical sales & objection handling",
-      "anchors": [
-        "> Coach and execute technical sales conversations: discovery qualification, pain-specific…",
-        "Intake",
-        "Target lead / prospect attending a scheduled demo or discovery call.",
-        "./.agents/context/product.md: Pricing tiers, core problem, status quo, and strongest proof…",
-        "Call objective: Qualify fit, demonstrate solution to their specific bottleneck, agree on…",
+        "Container/workspace/version inventory, access list, environments, and publish history.",
+        "Measurement plan, event/conversion spec, and known discrepancies from analytics or…",
+        "Region/consent requirements and server-side architecture (if any).",
         "Deliverable",
-        "30-Minute Call Blueprint: Time-boxed agenda (Diagnosis → Solution Demo → Commercial…",
-        "Objection Response Battlecard: Concrete counters for top developer objections (\"We can…"
+        "A GTM audit report: tag/trigger/variable inventory, duplicate and dead-tag findings,…",
+        "Procedure",
+        "Snapshot the container export and current published version; record users, permissions,…"
       ],
-      "text": "> Coach and execute technical sales conversations: discovery qualification, pain-specific demos, overcoming \"we'll think about it,\" and closing the first 10 paying customers. --- - Target lead / prospect attending a scheduled demo or discovery call. - `./.agents/context/product.md`: Pricing tiers, core problem, status quo, and strongest proof point. - Call objective: Qualify fit, demonstrate solution to their specifi"
+      "text": "- Container/workspace/version inventory, access list, environments, and publish history. - Measurement plan, event/conversion spec, and known discrepancies from `analytics` or `paidads`. - Region/consent requirements and server-side architecture (if any). A GTM audit report: tag/trigger/variable inventory, duplicate and dead-tag findings, consent/PII risks, naming/governance gaps, severity-ranked remediation plan wit"
     },
-    "handover": {
-      "heading": "handover — Sales handover with a context packet, routed to ops.",
+    "consent": {
+      "heading": "consent — Consent Mode v2, regional gating, and privacy-safe tag firing",
       "anchors": [
         "Intake",
-        "Qualified lead or meeting-ready account with research, score, and outreach history —…",
-        "Sales owner and first-call date — default: unassigned; packet addressed to the sales…",
-        "CRM destination — default: Twenty CRM records where available, else a markdown packet.",
-        "Default stack: Twenty CRM records for the packet where available, else markdown; status…",
+        "Markets/regions served and applicable privacy/consent rules (GDPR/ePrivacy, UK PECR, US…",
+        "Consent management platform (CMP), banner categories, and current default/update signals.",
+        "Tags by category (analytics, ads, personalization) and any server-side endpoints.",
         "Deliverable",
-        "A sales context packet: account summary, contact history, research highlights, score…",
+        "A consent implementation spec: default consent state, region overrides, CMP-to-GTM update…",
+        "Procedure",
+        "Confirm the legal basis and regions with ops:legal; do not infer consent requirements from…"
+      ],
+      "text": "- Markets/regions served and applicable privacy/consent rules (GDPR/ePrivacy, UK PECR, US state laws). - Consent management platform (CMP), banner categories, and current default/update signals. - Tags by category (analytics, ads, personalization) and any server-side endpoints. A consent implementation spec: default consent state, region overrides, CMP-to-GTM update contract, category-to-tag map, verification results"
+    },
+    "conversions": {
+      "heading": "conversions — conversion tags, click-ID capture, and attribution plumbing",
+      "anchors": [
+        "Intake",
+        "Conversion actions and values from analytics / paidads, plus destination accounts (GA4,…",
+        "Current tags, triggers, click-ID variables, deduplication rules, and offline upload…",
+        "Consent and PII constraints.",
+        "Deliverable",
+        "A conversion tracking plan: action → trigger → tag/vendor mapping, click-ID capture and…",
+        "Procedure",
+        "Name each conversion action, its value/currency, counting method (once vs every), and…"
+      ],
+      "text": "- Conversion actions and values from `analytics` / `paidads`, plus destination accounts (GA4, Google Ads, Meta, LinkedIn, CRM). - Current tags, triggers, click-ID variables, deduplication rules, and offline upload process. - Consent and PII constraints. A conversion tracking plan: action → trigger → tag/vendor mapping, click-ID capture and storage contract, deduplication keys, enhanced-conversion rules, offline uploa"
+    },
+    "debug": {
+      "heading": "debug — GTM Preview, Tag Assistant, and firing QA",
+      "anchors": [
+        "Intake",
+        "Container/workspace, environment/preview link, target URL(s), and test plan.",
+        "Expected events/tags and their triggers, parameters, consent state, and conversion…",
+        "Access to browser devtools/network logs and any server container debug output.",
+        "Deliverable",
+        "A QA report: test matrix (action → expected tag → actual result → evidence), defects with…",
+        "Procedure",
+        "Build a test matrix from the event/conversion spec: page views, key CTA clicks, forms,…"
+      ],
+      "text": "- Container/workspace, environment/preview link, target URL(s), and test plan. - Expected events/tags and their triggers, parameters, consent state, and conversion actions. - Access to browser devtools/network logs and any server container debug output. A QA report: test matrix (action → expected tag → actual result → evidence), defects with reproduction, parameter/consent/network checks, and a pass/fail sign-off bef"
+    },
+    "events": {
+      "heading": "events — dataLayer event schema, triggers, variables, and front-end contract",
+      "anchors": [
+        "Intake",
+        "Measurement question and event taxonomy from analytics (event names, required parameters,…",
+        "Site/app stack, framework, and route model (SPA, SSR, checkout, forms, auth).",
+        "Existing dataLayer pushes, GTM variables/triggers, and known missing/duplicate events.",
+        "Deliverable",
+        "A dataLayer specification: event table (name, trigger condition, required/optional…",
+        "Procedure",
+        "Start from the decision each event serves; remove events with no owner or action."
+      ],
+      "text": "- Measurement question and event taxonomy from `analytics` (event names, required parameters, owners). - Site/app stack, framework, and route model (SPA, SSR, checkout, forms, auth). - Existing dataLayer pushes, GTM variables/triggers, and known missing/duplicate events. A dataLayer specification: event table (name, trigger condition, required/optional parameters, PII posture), sample pushes, GTM trigger/variable mat"
+    },
+    "server": {
+      "heading": "server — Server-side tagging architecture, first-party domain, and data hygiene",
+      "anchors": [
+        "Intake",
+        "Existing web container, GA4 property, ad accounts, and conversion endpoints.",
+        "Hosting/DNS access, custom subdomain plan, and server-container provisioning status.",
+        "Privacy/consent requirements and data residency constraints.",
+        "Deliverable",
+        "A server-side tagging design: container architecture, custom domain/DNS plan, client and…",
+        "Procedure",
+        "Confirm the need for server-side tagging: privacy control, first-party measurement,…"
+      ],
+      "text": "- Existing web container, GA4 property, ad accounts, and conversion endpoints. - Hosting/DNS access, custom subdomain plan, and server-container provisioning status. - Privacy/consent requirements and data residency constraints. A server-side tagging design: container architecture, custom domain/DNS plan, client and tag map, transformation rules, data minimization checklist, and validation plan. 1. Confirm the need f"
+    },
+    "setup": {
+      "heading": "setup — GTM container, workspace, environment, and access governance",
+      "anchors": [
+        "Intake",
+        "Organization, client/brand, and properties/ad accounts the container serves.",
+        "Current GTM account/container/workspace, environments, users, and publish state.",
+        "Measurement plan or conversion list from muse-analytics — default: flag missing plan and…",
+        "Change owner and approval path.",
+        "Deliverable",
+        "A container governance blueprint: account/container structure, workspace/environment map,…",
         "Procedure"
       ],
-      "text": "- Qualified lead or meeting-ready account with research, score, and outreach history — default: compile from whatever exists, mark gaps, proceed. - Sales owner and first-call date — default: unassigned; packet addressed to the sales queue. - CRM destination — default: Twenty CRM records where available, else a markdown packet. - Default stack: Twenty CRM records for the packet where available, else markdown; status t"
-    },
-    "list": {
-      "heading": "list — List building with CSV hygiene and enrichment verification.",
-      "anchors": [
-        "Intake",
-        "ICP and target count — default: 100 accounts from the ICP, state the number, proceed.",
-        "Source for net-new records — default: manual research plus existing CRM exports; no…",
-        "Enrichment fields required (title, email, company size) — default: name, title, verified…",
-        "Default stack: spreadsheet log plus CSV export where available, else a markdown table…",
-        "Deliverable",
-        "A clean prospect CSV: deduplicated, de-role-based, email-verified, enrichment-checked,…",
-        "Procedure"
-      ],
-      "text": "- ICP and target count — default: 100 accounts from the ICP, state the number, proceed. - Source for net-new records — default: manual research plus existing CRM exports; no scraped data without consent basis. - Enrichment fields required (title, email, company size) — default: name, title, verified email, company, size. - Default stack: spreadsheet log plus CSV export where available, else a markdown table convertib"
-    },
-    "outreach": {
-      "heading": "outreach — Email sequences with deliverability, caps, and breakup.",
-      "anchors": [
-        "Intake",
-        "A-tier lead list from score mode — default: use the list as given, state the assumption it…",
-        "Offer, one proof point, and the ask (reply, meeting link) — default: one low-friction ask;…",
-        "Sending identity and warm-up state — default: assume cold domain, cap 30 sends per day per…",
-        "Default stack: listmonk/Mailgun sending with Kutt links for tracking where available, else…",
-        "Deliverable",
-        "A sequenced outbound campaign: touches with spacing, subject angles, interest CTAs, caps,…",
-        "Procedure"
-      ],
-      "text": "- A-tier lead list from score mode — default: use the list as given, state the assumption it is scored, proceed. - Offer, one proof point, and the ask (reply, meeting link) — default: one low-friction ask; interest CTAs only, never hard-close. - Sending identity and warm-up state — default: assume cold domain, cap 30 sends per day per inbox, proceed. - Default stack: listmonk/Mailgun sending with Kutt links for track"
-    },
-    "research": {
-      "heading": "research — Account and lead research with spine-always depth.",
-      "anchors": [
-        "Intake",
-        "Ideal customer profile (industry, size, geography, titles) — default: infer from the offer…",
-        "Target account or lead list, or permission to build one from the ICP.",
-        "Offer and the outbound goal (meetings, replies, pipeline).",
-        "Default stack: Twenty CRM records for account notes where available, else a markdown brief…",
-        "Deliverable",
-        "Sourced account and lead briefs: firmographics, key people, trigger events, fit notes, and…",
-        "Procedure"
-      ],
-      "text": "- Ideal customer profile (industry, size, geography, titles) — default: infer from the offer and state it inline, proceed. - Target account or lead list, or permission to build one from the ICP. - Offer and the outbound goal (meetings, replies, pipeline). - Default stack: Twenty CRM records for account notes where available, else a markdown brief per account. Sourced account and lead briefs: firmographics, key people"
-    },
-    "score": {
-      "heading": "score — Lead scoring, TAM/SAM sizing, and signal ladders.",
-      "anchors": [
-        "Intake",
-        "Lead or account list with available fields — default: score on fit signals present, mark…",
-        "ICP and the conversion event being optimized (reply, meeting, close).",
-        "Any historical conversion data — default: none; use equal-weighted fit plus intent, state…",
-        "Default stack: spreadsheet log for the scored list where available, else a markdown table.",
-        "Deliverable",
-        "A ranked lead list with scores, the scoring rubric, TAM/SAM sizing, and signal ladders…",
-        "Procedure"
-      ],
-      "text": "- Lead or account list with available fields — default: score on fit signals present, mark missing fields as unscored, proceed. - ICP and the conversion event being optimized (reply, meeting, close). - Any historical conversion data — default: none; use equal-weighted fit plus intent, state it. - Default stack: spreadsheet log for the scored list where available, else a markdown table. A ranked lead list with scores,"
+      "text": "- Organization, client/brand, and properties/ad accounts the container serves. - Current GTM account/container/workspace, environments, users, and publish state. - Measurement plan or conversion list from `muse-analytics` — default: flag missing plan and proceed with inventory only. - Change owner and approval path. A container governance blueprint: account/container structure, workspace/environment map, naming conve"
     }
   },
   "muse-incident-response": {
@@ -5587,7 +5685,7 @@
         "M[\"Master Brand Dossier: brand.md\"] --> B1[\"Design Brief: design\"]",
         "M --> B2[\"Engineering Brief: webdev\"]"
       ],
-      "text": "> **Operating Principle**: Raw client onboarding notes and sprawling questionnaires are useless to execution engineers and designers. The `brief` mode acts as the authoritative synthesizer, translating discovery data into crisp, highly structured departmental sub-briefs tailored specifically for `design`, `webdev`, `content`, `growth` & `gtm`, `paidads`, and `qa-launch`. --- Upon completion of `intake`, `research`, a"
+      "text": "> **Operating Principle**: Raw client onboarding notes and sprawling questionnaires are useless to execution engineers and designers. The `brief` mode acts as the authoritative synthesizer, translating discovery data into crisp, highly structured departmental sub-briefs tailored specifically for `design`, `webdev`, `content`, `growth` & `gtm`, `paidads`, and `qa-launch` (with `gtm` scoped to tag management and attrib"
     },
     "ecommerce": {
       "heading": "brand:ecommerce — Cross-Border E-Commerce & Global Marketplace Operations Reference",

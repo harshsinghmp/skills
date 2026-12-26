@@ -415,7 +415,7 @@ export async function runOnboardingFlow(isGlobal: boolean, targetDir: string): P
     console.log("\nStep 4: Machine Invariants & Toolchain (rules.md)");
     const toolchain = await prompt(
       "  ⚙️ Toolchain Invariants",
-      "Pinned to Bun runtime; modern CLI primacy (rg, fd, bat, eza)",
+      "Pinned to Bun runtime; modern CLI primacy (rga, rg, fd, bat, eza, lsd)",
     );
     const security = await prompt(
       "  🛡️ Security Baseline",
@@ -430,7 +430,7 @@ export async function runOnboardingFlow(isGlobal: boolean, targetDir: string): P
     const rulesMd = `# 🛡️ Global Machine Invariants & Toolchain Standards\n\n- **Toolchain**: ${toolchain}\n- **Security**: ${security}\n- **Git Protocol**: Follow each repository's documented workflow; keep changes focused and reviewable.\n`;
 
     // Auto-detect host machine toolchain
-    const detectTools = ["rg", "fd", "bat", "eza", "sd", "zoxide", "delta", "jq"];
+    const detectTools = ["rga", "rg", "fd", "bat", "eza", "lsd", "sd", "zoxide", "delta", "jq"];
     const detectedModern = detectTools.filter((t) => {
       const res = spawnSync("which", [t]);
       return res.status === 0;
@@ -442,7 +442,7 @@ export async function runOnboardingFlow(isGlobal: boolean, targetDir: string): P
       return res.status === 0;
     });
 
-    const stackMd = `# 🛠️ Host Machine Toolchain & Installed Tools — ~/.agents/identity/stack.md\n\n- **Operating System**: ${process.platform} (${process.arch})\n- **Default Package Manager**: bun\n- **Detected Runtimes**: ${detectedRuntimes.join(", ") || "bun, node"}\n- **Installed Modern CLI Set**: ${detectedModern.join(", ") || "rg, fd, bat, eza"}\n`;
+    const stackMd = `# 🛠️ Host Machine Toolchain & Installed Tools — ~/.agents/identity/stack.md\n\n- **Operating System**: ${process.platform} (${process.arch})\n- **Default Package Manager**: bun\n- **Detected Runtimes**: ${detectedRuntimes.join(", ") || "bun, node"}\n- **Installed Modern CLI Set**: ${detectedModern.join(", ") || "rga, rg, fd, bat, eza, lsd"}\n`;
 
     writeFileSync(join(destDir, "user.md"), userMd, "utf8");
     writeFileSync(join(destDir, "assistant.md"), assistantMd, "utf8");
@@ -1932,7 +1932,7 @@ alwaysApply: ${config.alwaysApply}
 ## Core Guardrails
 - **Negative Constraints**: Strictly follow anti-patterns in \`.agents/standards/anti-patterns.md\` (no speculative architecture, no silent mocks).
 - **Stack Fence**: All dependencies must match allowlist in \`.agents/context/stack.md\`.
-- **Modern Tool Primacy**: Use installed CLI tools explicitly by binary name (\`rg\`, \`fd\`, \`bat\`, \`eza\`).
+- **Modern Tool Primacy**: Use installed CLI tools explicitly by binary name (\`rga\`, \`rg\`, \`fd\`, \`bat\`, \`eza\`, \`lsd\`).
 - **Autonomous Orchestration**: On session start, follow Secretary Protocol in root \`AGENTS.md\`.
 `;
   writeFileSync(copilotFile, copilotContent, "utf8");
@@ -2784,7 +2784,17 @@ export function scanForSyntheticArtifacts(
   options: { followNestedRepos?: boolean } = {},
 ): { file: string; count: number }[] {
   const contaminated: { file: string; count: number }[] = [];
-  const orcaPattern = /\[\[ORCA_RICH_MD:[a-f0-9]+:[a-z-]+:[^\]]+\]\]|<antArtifact|\[cursor:|<<<windsurf/i;
+  // Require real wrapper payloads rather than documentation placeholders
+  // (`<antArtifact...>`, `[cursor:...]`, `<<<windsurf...>>>`) or regex fragments.
+  // Construct marker tokens at runtime so scanning this file never self-matches.
+  const orcaPrefix = ["\\[\\[ORCA", "RICH_MD:"].join("_");
+  const claudeTag = ["<ant", "Artifact"].join("");
+  const cursorTag = ["\\[cur", "sor:"].join("");
+  const windsurfTag = ["<<<wind", "surf"].join("");
+  const orcaPattern = new RegExp(
+    `${orcaPrefix}[a-f0-9]+:[a-z-]+:[^\\]]+\\]\\]|${claudeTag}\\s+(?!identifier="\\.\\.\\.")[^>]*>|${cursorTag}(?!\\.\\.\\.\\])[^\\s\\]|<>\\n]+\\]|${windsurfTag}(?!\\.\\.\\.>>>)[^\\s|<>\\n]*>>>`,
+    "i",
+  );
 
   if (!existsSync(target)) return contaminated;
 
@@ -2810,6 +2820,7 @@ export function scanForSyntheticArtifacts(
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
         const fullPath = join(dir, entry.name);
         if (entry.isDirectory()) {
+          const relDir = relative(target, fullPath).replace(/\\/g, "/");
           if (
             entry.name === ".git" ||
             entry.name === ".hg" ||
@@ -2818,7 +2829,8 @@ export function scanForSyntheticArtifacts(
             entry.name === "node_modules" ||
             entry.name === "dist" ||
             entry.name === ".worktrees" ||
-            entry.name === ".memory"
+            entry.name === ".memory" ||
+            relDir === ".agents/archive"
           )
             continue;
           if (!options.followNestedRepos && isRepositoryRoot(fullPath)) continue;

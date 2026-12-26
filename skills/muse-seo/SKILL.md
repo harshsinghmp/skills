@@ -1,12 +1,12 @@
 ---
 name: muse-seo
 aliases: ["search-engine-optimization", "seo-department", "aeo", "geo", "organic-search", "link-building", "local-seo", "seo"]
-description: "Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, answer-engine optimization (AEO/GEO for AI search), programmatic SEO landing page scaling, and full audits — routed through eight modes. Use when asked to improve organic search visibility, generate programmatic comparison or directory pages, fix crawlability or indexing issues, optimize pages or content for search, build or disavow links, optimize for local/maps visibility, or make a site citable by AI answer engines (ChatGPT, Perplexity, AI Overviews). Not for paid ads (paidads) or analytics setup (analytics)."
-argument-hint: "[technical|onpage|content|local|links|aeo|programmatic|audit]"
+description: "Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, answer-engine optimization (AEO/GEO for AI search), programmatic SEO, ecommerce SEO/GEO, international hreflang SEO, SEO drift & algorithm attribution, GSC diagnostics, 30-day money-page sprints, domain migrations, and full audits — routed through fourteen modes. Use when asked to improve organic search visibility, run GSC striking-distance or CTR-leak diagnostics, execute a 30-day ranking sprint, plan a domain migration, optimize ecommerce catalogs or product feeds, configure multi-region hreflang SEO, diff SEO regressions across releases, generate programmatic comparison or directory pages, fix crawlability or indexing issues, optimize pages or content for search, build or disavow links, optimize for local/maps visibility, or make a site citable by AI answer engines (ChatGPT, Perplexity, AI Overviews). Not for paid ads (paidads) or analytics setup (analytics)."
+argument-hint: "[technical|onpage|content|local|links|aeo|programmatic|ecommerce|international|drift|gsc|sprint|migration|audit]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: agency-delivery
 metadata:
@@ -44,8 +44,14 @@ Every invocation resolves to exactly **one** mode. Match the request, then load 
 | **content** | "seo content strategy", "keyword research", "topic clusters", "content brief" | Keyword/topic universe → clusters → briefs (content writes them) | [references/content.md](references/content.md) |
 | **local** | "local seo", "google business profile", "maps ranking", "nap consistency" | GBP, local citations, NAP, local landing pages | [references/local.md](references/local.md) |
 | **links** | "link building", "backlinks", "disavow", "digital pr" | Link profile analysis, acquisition (earned), toxic-link handling | [references/links.md](references/links.md) |
-| **aeo** | "aeo", "geo", "ai overviews", "chatgpt visibility", "perplexity citations", "llm seo" | Answer-engine citability: entities, extractable facts, schema, prompt-set testing | [references/aeo.md](references/aeo.md) |
+| **aeo** | "aeo", "geo", "ai overviews", "chatgpt visibility", "perplexity citations", "llm seo" | Answer-engine citability: OpenAEO + OneGlanse calibrated audits, live crawler/CDN checks, clean-room prompt scoring | [references/aeo.md](references/aeo.md) |
 | **programmatic** | "programmatic seo", "pseo", "dataset landing pages", "scale comparison pages", "directory seo", "sitemap splitting" | Large-scale dataset-driven landing pages, anti-thin content invariants, dynamic schema, and hub-and-spoke clusters | [references/programmatic.md](references/programmatic.md) |
+| **ecommerce** | "ecommerce seo", "shopify seo", "woocommerce seo", "product schema", "product feed", "variant canonicals", "merchant center" | Universal ecommerce SEO/GEO: handles, facets, raw-HTML prices, verified review schema, UCP & 9-field product feeds | [references/ecommerce.md](references/ecommerce.md) |
+| **international** | "international seo", "hreflang", "multilingual seo", "multi-region seo", "x-default", "regional search" | Multi-region/multi-language SEO: subfolder vs ccTLD, 7-check hreflang, localization, regional search & AI engines | [references/international.md](references/international.md) |
+| **drift** | "seo drift", "release regression", "algorithm update", "core update drop", "spam update", "penalty recovery" | Baseline snapshots, post-release regression diffs, Dec 2026 Core/Spam attribution, and project-local deny-list rules | [references/drift.md](references/drift.md) |
+| **gsc** | "gsc diagnostics", "search console audit", "striking distance", "ctr leak", "cannibalization audit", "breakout queries" | 4 free GSC diagnostic workflows (pos 5-30 + AI fan-out, pos 1-8 CTR floors, 90d cannibalization, 28d breakouts) and index triage | [references/gsc.md](references/gsc.md) |
+| **sprint** | "30-day blitz", "money page sprint", "push page 2 to top 3", "ranking sprint" | Focused 30-day single-money-page execution plan, daily white-hat ritual, day 14-20 UX-hold check, and GSC rank log | [references/sprint.md](references/sprint.md) |
+| **migration** | "domain migration", "301 redirect map", "expired domain dd", "rebrand seo", "penalty transfer check" | 1-hop 301/308 redirect mapping, expired-domain due diligence, penalty-transfer guard, cutover snapshots, and 12-month monitoring | [references/migration.md](references/migration.md) |
 | **audit** | "full seo audit", "site audit", "why did traffic drop", "search health check" | Full search-health audit: all modes synthesized | [references/audit.md](references/audit.md) |
 
 Only the resolved mode's reference is loaded — the rest stay on disk, saving tokens on every run.
@@ -86,13 +92,29 @@ Every mode starts from measured state, not assumed state:
 
 No baseline → gather it first. Proposing changes without one is guessing.
 
+### Revenue-first ranking & triage doctrine
+
+Never open an audit with a vanity score out of 100. Open with a blunt two-sentence verdict: first name the revenue bottleneck and the change to make, then give the deciding observation separately (keep supporting figures in Facts or the plan). Then work strictly top-down: **`FATAL → REVENUE → COMPOUNDING → FLUFF`** (details and 10-row pass/fail scorecard in [references/audit.md](references/audit.md)). Never spend cycles on alt text, meta-description character policing, or `<30`-word wording tweaks while a `FATAL` or `REVENUE` blocker remains.
+
+### Asset-type routing
+
+| Target asset | Primary mode(s) |
+|:---|:---|
+| Local business / service area / Google Maps 3-pack / GBP | `local` + `technical`, `onpage`, `links`, `aeo` |
+| Online store / collections / PDPs / product feeds / AI Shopping | `ecommerce` + `technical`, `onpage`, `links`, `aeo` |
+| Hybrid (physical locations + online catalog) | `local` (per location) + `ecommerce` (catalog) |
+| SaaS, B2B, publisher, directory, migration, or drop recovery | `technical`, `onpage`, `content`, `programmatic`, `links`, `aeo`, `gsc`, `sprint`, `migration`, `drift`, `audit` |
+
 ### Priority order (multi-problem sites)
 
-1. Indexability (can it be crawled and indexed at all?) — nothing else matters until this is true.
-2. Rendering & speed (Core Web Vitals as threshold, not trophy).
-3. Relevance (on-page, internal links, titles).
-4. Authority (links, local).
-5. AEO/answer-engine citability.
+1. `FATAL` — indexability, SSR HTML, AI/search crawler access, active penalties, or toxic link/scaled-content blockers.
+2. `REVENUE` — wrong SERP format, missing title/H1/lead terms, striking-distance money pages (pos 5–30), orphan/cannibalized URLs, CTR leaks (pos 1–8), weak above-the-fold CTA/demo walls.
+3. `COMPOUNDING` — monthly refreshes, reverse internal linking, clean earned authority, third-party AI consensus.
+4. `FLUFF` — one closing line only; do not touch while `FATAL` or `REVENUE` items exist.
+
+### Optional agency execution slot (zero third-party upsells)
+
+Never embed third-party paid service upsells in audits or reports. When configured in local project context (`.agents/context/brand.md` or user request), append one optional closing line offering your own agency's execution using placeholders only: `<agency-name> — <offer-summary> (<booking-or-audit-url>)`. Omit it in internal, open-source, or technical-only runs.
 
 ### Entity-first AEO principle
 
@@ -112,6 +134,11 @@ AI engines cite what they can parse as entities and facts: clear entity definiti
 
 - **Audit Content Citability**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --audit <file|dir> [--extract-quotables] [--json]`
 - **Audit Robots.txt for AI Search Retrieval**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --robots-check <robots.txt> [--json]`
+- **Audit Live Domain AEO Readiness**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --live <domain|url> [--pricing /pricing] [--crawl 20] [--fast] [--json]`
+- **Sync Upstream OpenAEO & Score Clean-Room Answers**: `bun skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts [--sync-upstream | --init | --paste-pack <dir> | --score <dir>]`
+- **Check Upstream SEO/AEO Lockfile Drift**: `bun skills/agency-delivery/muse-seo/scripts/seo-upstream-sync.ts --check-only [--source all|open-seo|...] [--json]`
+- **SEO Drift Snapshots & Deploy Diffs**: `bun skills/agency-delivery/muse-seo/scripts/seo-drift.ts --snapshot <site-check.json> --out <baseline.json> | --diff <baseline.json> <current.json>`
+- **Offline HTML Client Report**: `bun skills/agency-delivery/muse-seo/scripts/seo-report.ts --site <site-check.json> [--aeo <results.json>] --out <report.html>`
 
 ---
 

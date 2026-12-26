@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft-07/schema#",
   "version": "1.0.0",
   "description": "Downstream Curated Agent Skills Hub for Harsh Singh (harshsinghmp)",
-  "lastUpdated": "2026-12-15T11:51:50.827Z",
+  "lastUpdated": "2026-12-26T10:48:07.975Z",
   "skills": [
     {
       "name": "60fps-animation",
@@ -40,6 +40,45 @@
       },
       "autoAdded": true,
       "approved": true
+    },
+    {
+      "name": "agent-message",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "agent-message",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "agent-web-search-setup",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/agent-web-search-setup",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "ai-quota-calibrator",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "ai-quota-calibrator",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "ai-second-brain",
@@ -124,6 +163,32 @@
       "version": "1.0.0"
     },
     {
+      "name": "api-provider-topup",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "api-provider-topup",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "app-evolver",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "app-evolver",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "apple-design",
       "category": "creative",
       "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
@@ -136,6 +201,19 @@
       "autoAdded": true
     },
     {
+      "name": "apply-graphics",
+      "category": "general",
+      "description": "Synced from blotato/contentskills",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/apply-graphics",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "ascii-animation",
       "category": "general",
       "description": "This skill should be used when the user asks to \"make an ASCII animation\", \"build a terminal/CLI intro or loader\", \"convert an image or video to ASCII art\", \"add an ASCII shader/post-effect to a canvas or Three.js scene\", \"create retro/hacker text-character motion\", or \"animate text characters with a brightness ramp\". Covers generative ASCII fields, image/video/3D-to-ASCII, and animated character art for both web and terminal.",
@@ -146,6 +224,19 @@
         "host": "github"
       },
       "autoAdded": true
+    },
+    {
+      "name": "ashare-news-fetcher",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-financial/ashare-news-fetcher",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "ask-emil",
@@ -171,6 +262,58 @@
         "host": "github"
       },
       "autoAdded": true
+    },
+    {
+      "name": "asr-transcribe-to-text",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-audio/asr-transcribe-to-text",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "audio-router",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-audio/audio-router",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "auto-repo-setup",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "auto-repo-setup",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "benchmark-due-diligence",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-financial/benchmark-due-diligence",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "better-accessibility",
@@ -268,6 +411,32 @@
         "host": "github"
       },
       "autoAdded": true
+    },
+    {
+      "name": "bigdata-skill",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-financial/bigdata-skill",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "bilibili-source",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "bilibili-source",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "blotato-automate-facebook",
@@ -534,6 +703,32 @@
       "approved": true
     },
     {
+      "name": "capture-broll",
+      "category": "general",
+      "description": "Synced from blotato/contentskills",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/capture-broll",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "capture-screen",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-macos/capture-screen",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "choreograph",
       "category": "general",
       "description": "Synced from emilkowalski/skills",
@@ -547,6 +742,149 @@
       "approved": true
     },
     {
+      "name": "claude-code-hooks",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-code-hooks",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "claude-code-ops-router",
+      "category": "delivery",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-code-ops-router",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "claude-code-permission-triage",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-code-permission-triage",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "claude-code-ping-start-5h-quota",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-code-ping-start-5h-quota",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "claude-export-txt-better",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-export-txt-better",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "claude-md-progressive-disclosurer",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-md-progressive-disclosurer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "claude-migrate-memory-to-doc",
+      "category": "cognitive",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-migrate-memory-to-doc",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "claude-skills-troubleshooting",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-skills-troubleshooting",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "claude-switch-models-setup",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-switch-models-setup",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "claude-usage-analyst",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/claude-usage-analyst",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "cli-demo-generator",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "cli-demo-generator",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "close",
       "category": "delivery",
       "description": "Close a session out properly — find every loose end the session created and either finish it or hand it back as a single named decision. Use whenever the user says \"close\", \"/close\", \"close out\", \"close this out\", \"close this session\", \"close this chat\", \"close off here\", \"are we good to close?\", \"can I close this?\", \"shall we close?\", \"just fix it and then we close\", \"wrap this up\", \"tie off the loose ends\", \"anything left?\", \"is anything left to wrap up here?\", \"what's still open?\", \"make sure nothing's left\", \"did we miss anything\", \"is that everything\", or otherwise signals a session is ending and wants the residue dealt with rather than listed back to him. Runs AFTER save-progress: save-progress banks the LEARNINGS into canon, close executes the remaining ACTIONS. Reach for it even when he does not say \"close\" — any time a session is ending and you are about to leave work undone, close it out first. Not for handing work to a teammate (that is `handover`), and not for banking lessons on its own (that is `save-progress`).",
@@ -556,6 +894,45 @@
         "sourcePath": "skills/close"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "cloudflare-troubleshooting",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "cloudflare-troubleshooting",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "codex-1m-context-window-setup",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-codex/codex-1m-context-window-setup",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "codex-image-gallery",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-codex/codex-image-gallery",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "company-setup",
@@ -569,6 +946,19 @@
       "version": "1.0.0"
     },
     {
+      "name": "competitors-analysis",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "competitors-analysis",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "content-matrix",
       "category": "marketing",
       "description": "Generate 32+ LinkedIn post ideas in a single table by pairing the user's content pillars with 8 proven content formats. Based on the Justin Welsh content matrix. Use this skill whenever the user says \"give me post ideas\", \"content matrix\", \"what should I post about\", \"generate post ideas\", \"content ideation\", or \"map out my content for the month\". Pulls from about-me.md and voice.md if they exist, otherwise asks for pillars and context.",
@@ -578,6 +968,45 @@
         "sourcePath": "skills/content-matrix"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "continue-claude-code-work",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/continue-claude-code-work",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "continue-codex-work",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/continue-codex-work",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "cookie-copy",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "cookie-copy",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "crm-hygiene",
@@ -591,10 +1020,62 @@
       "version": "1.0.0"
     },
     {
+      "name": "data-analysis-discipline",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "data-analysis-discipline",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "data-visualization-discipline",
+      "category": "creative",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "data-visualization-discipline",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "database-optimizer",
       "category": "engineering",
       "description": "Optimizes database queries and improves performance across PostgreSQL and MySQL systems. Use when investigating slow queries, analyzing execution plans, or optimizing database performance. Invoke for index design, query rewrites, configuration tuning, partitioning strategies, lock contention resolution.",
       "version": "1.0.0"
+    },
+    {
+      "name": "daymade-sector-research",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-financial/daymade-sector-research",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "debugging-network-issues",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "debugging-network-issues",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "deep-research",
@@ -607,6 +1088,45 @@
         "host": "github"
       },
       "autoAdded": true
+    },
+    {
+      "name": "design-style-picker",
+      "category": "creative",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-codex/design-style-picker",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "developing-ios-apps",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-macos/developing-ios-apps",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "devils-advocate",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-financial/devils-advocate",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "diagnosing-superpowers",
@@ -646,6 +1166,97 @@
       "version": "1.0.0"
     },
     {
+      "name": "doc-to-markdown",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/doc-to-markdown",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "docs-cleaner",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/docs-cleaner",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "docs-router",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/docs-router",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "docx-creator",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/docx-creator",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "douban-skill",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "douban-skill",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "download-gemini-images",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "download-gemini-images",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "edit-first-draft",
+      "category": "general",
+      "description": "Synced from blotato/contentskills",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/edit-first-draft",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "emil-design-eng",
       "category": "creative",
       "description": "This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.",
@@ -656,6 +1267,32 @@
         "host": "github"
       },
       "autoAdded": true
+    },
+    {
+      "name": "excalidraw-use",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "excalidraw-use",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "excel-automation",
+      "category": "delivery",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/excel-automation",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "executing-plans",
@@ -702,6 +1339,32 @@
       "version": "1.0.0"
     },
     {
+      "name": "fact-checker",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "fact-checker",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "feishu-doc-scraper",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "feishu-doc-scraper",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "fframes-video",
       "category": "creative",
       "description": "Create, animate, review and render videos in code with fframes (Rust, SVG scenes, ffmpeg encoding, Skia GPU rendering). Use whenever the user wants a video, animation, motion graphic, explainer, promo, social clip, title card, podcast visual, lyric/caption video or any rendered .mp4/.webm made programmatically, or asks to change, fix, speed up or check an fframes video. Covers installing fframes, creating a project, designing good-looking motion, 3D shots (fframes::three_d, three.js style scenes), sound (music, voice, SFX, loudness), watching it in a real-time preview window, and checking the result without watching it: frames and contact sheets as PNG, automatic problem detection, loudness numbers, fast draft and range renders.",
@@ -712,6 +1375,32 @@
         "host": "github"
       },
       "autoAdded": true
+    },
+    {
+      "name": "financial-data-collector",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-financial/financial-data-collector",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "financial-router",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-financial/financial-router",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "find-animation-opportunities",
@@ -752,6 +1441,19 @@
       "approved": true
     },
     {
+      "name": "floorplan-finder",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "floorplan-finder",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "follow-up-chaser",
       "category": "delivery",
       "description": "Finds the email threads where you are waiting on someone else, then drafts the nudge for you to send. Claude should use this skill whenever the user asks \"who owes me a reply\", \"what am I waiting on\", \"chase my follow-ups\", \"nudge them\", \"chase that up\", \"which of my emails went unanswered\", or wants to sweep sent mail for stalled threads and get polite chase drafts. Reads email (Gmail or Microsoft 365, including sent mail) and Google Calendar for context. Draft-only. The user always sends.",
@@ -769,6 +1471,32 @@
       "version": "1.0.0"
     },
     {
+      "name": "frontend-visual-qa",
+      "category": "creative",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "frontend-visual-qa",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "gangtise-copilot",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-financial/gangtise-copilot",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "gemini-carousel",
       "category": "creative",
       "description": "Generate a branded slide-by-slide LinkedIn carousel using Gemini. Takes source content, builds a design brief, waits for approval, then outputs per-slide image generation prompts. 1080x1350 vertical format. Use this skill whenever the user says \"carousel\", \"build a carousel\", \"turn this into a carousel\", \"gemini carousel\", or wants multi-slide LinkedIn content. Always includes an approval gate between brief and image generation.",
@@ -778,6 +1506,19 @@
         "sourcePath": "skills/gemini-carousel"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "gemini-history-analyzer",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "gemini-history-analyzer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "gemini-infographic",
@@ -802,6 +1543,97 @@
       },
       "autoAdded": true,
       "approved": true
+    },
+    {
+      "name": "ghostty-use",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "ghostty-use",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "git-safety-net",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "git-safety-net",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "github-contributor",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "github-contributor",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "github-ops",
+      "category": "delivery",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "github-ops",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "github-repo-rescue",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "github-repo-rescue",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "github-review-pr",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "github-review-pr",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "github-sensitive-data-cleanup",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "github-sensitive-data-cleanup",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "glassmorphism",
@@ -850,6 +1682,45 @@
       "version": "1.0.0"
     },
     {
+      "name": "i18n-expert",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "i18n-expert",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "ima-copilot",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "ima-copilot",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "image-editor",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "image-editor",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "impeccable",
       "category": "creative",
       "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
@@ -883,6 +1754,19 @@
         "sourcePath": "skills/inbox-executive-assistant"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "interaction-design-board",
+      "category": "creative",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-codex/interaction-design-board",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "interface-review",
@@ -927,6 +1811,32 @@
       "version": "1.0.0"
     },
     {
+      "name": "kimi-use",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "kimi-use",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "lark-cli-router",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "lark-cli-router",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "learn-taste",
       "category": "general",
       "description": "Synced from emilkowalski/skills",
@@ -938,6 +1848,71 @@
       },
       "autoAdded": true,
       "approved": true
+    },
+    {
+      "name": "llm-eval-harness",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "llm-eval-harness",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "llm-icon-finder",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "llm-icon-finder",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "llm-wiki-setup",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "llm-wiki-setup",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "local-codex",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-codex/local-codex",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "local-conversation-history",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/local-conversation-history",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "lottie-animation",
@@ -952,10 +1927,127 @@
       "autoAdded": true
     },
     {
+      "name": "macos-cleaner",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-macos/macos-cleaner",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "macos-load-doctor",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-macos/macos-load-doctor",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "macos-permissions",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-macos/macos-permissions",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "macos-remote-ime-guard",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-macos/macos-remote-ime-guard",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "macos-troubleshooting",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-macos/macos-troubleshooting",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "macos-watchdog",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-macos/macos-watchdog",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "marketplace-dev",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/marketplace-dev",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "marketplace-health-check",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "marketplace-health-check",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "mcp-builder",
       "category": "engineering",
       "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
       "version": "1.0.0"
+    },
+    {
+      "name": "meeting-minutes-taker",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-audio/meeting-minutes-taker",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "meeting-notes",
@@ -978,6 +2070,32 @@
         "sourcePath": "skills/meeting-scheduler"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "meme-creator",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "meme-creator",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "mermaid-tools",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/mermaid-tools",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "micro-interaction",
@@ -1728,6 +2846,19 @@
       "version": "1.0.0"
     },
     {
+      "name": "newroaster",
+      "category": "general",
+      "description": "Synced from nateherkai/roast-room",
+      "upstream": {
+        "repo": "nateherkai/roast-room",
+        "branch": "main",
+        "sourcePath": ".claude/skills/newroaster",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "newsletter-voice",
       "category": "marketing",
       "description": "Build newsletter writing instructions inside a Cowork project. Runs after voice-builder. Produces newsletter-voice.md, a single file Claude references when drafting newsletters in the user's voice. Works with or without existing newsletter samples: if the user has past issues, the skill analyses them; if not, the skill offers 6 archetypes tuned to the user's voice. Trigger whenever the user says \"build my newsletter voice\", \"learn my newsletter style\", \"set up my newsletter system\", \"train on my newsletters\", \"newsletter onboarding\", or drops newsletter samples into chat asking for an analysis. Requires voice-builder to have run first: the skill needs voice.md and about-me.md in the project to work.",
@@ -1748,6 +2879,45 @@
         "sourcePath": "skills/niche-research"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "notify-wecom",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "notify-wecom",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "openclaw",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "openclaw",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "openclaw-model-switch",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "openclaw-model-switch",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "page-transition-animation",
@@ -1772,6 +2942,58 @@
         "host": "github"
       },
       "autoAdded": true
+    },
+    {
+      "name": "pdf-to-html",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/pdf-to-html",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "peer-message",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "peer-message",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "pharma-daily-report",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-financial/pharma-daily-report",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "photo-to-scanned-pdf",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/photo-to-scanned-pdf",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "pick-ui-library",
@@ -1830,6 +3052,58 @@
       "version": "1.0.0"
     },
     {
+      "name": "ppt-creator",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/ppt-creator",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "prior-work-retrieval",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/prior-work-retrieval",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "product-analysis",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "product-analysis",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "product-growth",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "product-growth",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "profile-optimizer",
       "category": "marketing",
       "description": "Rebuild a LinkedIn profile for maximum conversions. Produces new headline options, about section, experience section, featured section strategy, and 4 image generation prompts (banner, profile picture, 2 featured tiles). Use this skill whenever the user says \"optimize my profile\", \"fix my LinkedIn\", \"rewrite my headline\", \"profile review\", \"LinkedIn audit\", \"rebuild my profile\", or wants help with any part of their LinkedIn profile. Also trigger when the user uploads a LinkedIn profile PDF or screenshot for review.",
@@ -1839,6 +3113,32 @@
         "sourcePath": "skills/profile-optimizer"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "prompt-optimizer",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "prompt-optimizer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "promptfoo-evaluation",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "promptfoo-evaluation",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "prototype",
@@ -1853,6 +3153,19 @@
       "autoAdded": true
     },
     {
+      "name": "qa-expert",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "qa-expert",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "quote-post",
       "category": "marketing",
       "description": "Two-step workflow for creating quote posts on LinkedIn. Claude generates viral motivational quotes to accompany a caption, then produces a Gemini prompt that recreates a reference image with the chosen quote baked in. Use this skill whenever the user says \"quote post\", \"quote graphic\", \"motivational post\", \"build me a quote\", or wants a low-effort high-engagement LinkedIn graphic. Optimised for LinkedIn's employee and early-career audience, which skews toward motivational content.",
@@ -1862,6 +3175,71 @@
         "sourcePath": "skills/quote-post"
       },
       "version": "1.0.0"
+    },
+    {
+      "name": "reaction-video",
+      "category": "general",
+      "description": "Synced from blotato/contentskills",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/reaction-video",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "read-claude-code-history",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/read-claude-code-history",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "read-claude-web-conversation",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/read-claude-web-conversation",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "read-codex-history",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/read-codex-history",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "read-docx-review",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-docs/read-docx-review",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "receiving-code-review",
@@ -1899,6 +3277,45 @@
       },
       "autoAdded": true,
       "approved": true
+    },
+    {
+      "name": "repomix-safe-mixer",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "repomix-safe-mixer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "repomix-unmixer",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "repomix-unmixer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "report-with-html",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "report-with-html",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "requesting-code-review",
@@ -1957,6 +3374,19 @@
       "version": "1.0.0"
     },
     {
+      "name": "scrapling-skill",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "scrapling-skill",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "secure-code-guardian",
       "category": "governance",
       "description": "Use when implementing authentication/authorization, securing user input, or preventing OWASP Top 10 vulnerabilities — including custom security implementations such as hashing passwords with bcrypt/argon2, sanitizing SQL queries with parameterized statements, configuring CORS/CSP headers, validating input with Zod, and setting up JWT tokens. Invoke for authentication, authorization, input validation, encryption, OWASP Top 10 prevention, secure session management, and security hardening. For pre-built OAuth/SSO integrations or standalone security audits, consider a more specialized skill.",
@@ -1967,6 +3397,32 @@
       "category": "governance",
       "description": "Identifies security vulnerabilities, generates structured audit reports with severity ratings, and provides actionable remediation guidance. Use when conducting security audits, reviewing code for vulnerabilities, or analyzing infrastructure security. Invoke for SAST scans, penetration testing, DevSecOps practices, cloud security reviews, dependency audits, secrets scanning, or compliance checks. Produces vulnerability reports, prioritized recommendations, and compliance checklists.",
       "version": "1.0.0"
+    },
+    {
+      "name": "seo-agent",
+      "category": "marketing",
+      "description": "Synced from blotato/contentskills",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/seo-agent",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "setup-notifications-via-wecom",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "setup-notifications-via-wecom",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "show-me",
@@ -1986,6 +3442,19 @@
       "version": "1.0.0"
     },
     {
+      "name": "skill-creator-2",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-skill/skill-creator",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "skill-evolver",
       "category": "general",
       "description": "Researches and improves a specified existing Skill using successful/failed work and competitor evidence. Use for 优化这个Skill, 从成功和失败经验改进Skill, or 研究竞品后优化指定技能. Routine creation and editing use skill-creator.",
@@ -1996,6 +3465,97 @@
         "host": "github"
       },
       "autoAdded": true
+    },
+    {
+      "name": "skill-governance",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-skill/skill-governance",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "skill-reviewer",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-skill/skill-reviewer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "skills-search",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-skill/skills-search",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "slides-creator",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "slides-creator",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "sol-orchestrator",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "sol-orchestrator",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "sound-design",
+      "category": "creative",
+      "description": "Synced from blotato/contentskills",
+      "upstream": {
+        "repo": "blotato/contentskills",
+        "branch": "main",
+        "sourcePath": "skills/sound-design",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "spa-to-edge-ssr",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "spa-to-edge-ssr",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "spec-miner",
@@ -2032,6 +3592,45 @@
       },
       "autoAdded": true,
       "approved": true
+    },
+    {
+      "name": "statusline-generator",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/statusline-generator",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "stepfun-asr",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-audio/stepfun-asr",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "stepfun-tts",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-audio/stepfun-tts",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "subagent-driven-development",
@@ -2077,6 +3676,58 @@
       "version": "1.0.0"
     },
     {
+      "name": "teams-channel-post-writer",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "teams-channel-post-writer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "tech-selection",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/tech-selection",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "terminal-screenshot",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-claude-code/terminal-screenshot",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "terraform-skill",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "terraform-skill",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "test-driven-development",
       "category": "engineering",
       "description": "Use when implementing any feature or bugfix, before writing implementation code",
@@ -2099,10 +3750,88 @@
       "autoAdded": true
     },
     {
+      "name": "tibo-reset-codex",
+      "category": "engineering",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "tibo-reset-codex",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "transcript-fixer",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "daymade-audio/transcript-fixer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "tunnel-doctor",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "tunnel-doctor",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "twitter-reader",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "twitter-reader",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "typescript-pro",
       "category": "engineering",
       "description": "Implements advanced TypeScript type systems, creates custom type guards, utility types, and branded types, and configures tRPC for end-to-end type safety. Use when building TypeScript applications requiring advanced generics, conditional or mapped types, discriminated unions, monorepo setup, or full-stack type safety with tRPC.",
       "version": "1.0.0"
+    },
+    {
+      "name": "ui-designer",
+      "category": "creative",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "ui-designer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "ui-research",
+      "category": "creative",
+      "description": "Synced from emilkowalski/skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "branch": "main",
+        "sourcePath": "skills/ui-research",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "upskill",
@@ -2156,6 +3885,19 @@
       "autoAdded": true
     },
     {
+      "name": "varun-reset-antigravity",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "varun-reset-antigravity",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "verification-before-completion",
       "category": "general",
       "description": "Synced from obra/superpowers",
@@ -2167,6 +3909,19 @@
       },
       "autoAdded": true,
       "approved": true
+    },
+    {
+      "name": "video-comparer",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "video-comparer",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "viewport-audit",
@@ -2210,6 +3965,32 @@
       "version": "1.0.0"
     },
     {
+      "name": "windows-remote-desktop-connection-doctor",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "windows-remote-desktop-connection-doctor",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
+      "name": "wps-doc-scraper",
+      "category": "general",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "wps-doc-scraper",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
+    },
+    {
       "name": "write-swift",
       "category": "general",
       "description": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing.",
@@ -2243,6 +4024,19 @@
       },
       "autoAdded": true,
       "approved": true
+    },
+    {
+      "name": "youtube-downloader",
+      "category": "marketing",
+      "description": "Synced from daymade/claude-code-skills",
+      "upstream": {
+        "repo": "daymade/claude-code-skills",
+        "branch": "main",
+        "sourcePath": "youtube-downloader",
+        "host": "github"
+      },
+      "autoAdded": true,
+      "approved": false
     },
     {
       "name": "youtube-thumbnail",
