@@ -6,11 +6,11 @@ argument-hint: "task failed, blocked task, retry or escalate"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: quality-review
+category: quality
 metadata:
-  category: quality-review
+  category: quality
   priority: 15
   aliases: ["failure-triage","blocked-task","dead-letter-queue","dead-letter"]
   suggested_skills: ["muse-relay","muse-pua","muse-context-anchor","muse-secretary"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: [muse-relay, muse-pua, muse-context-anchor, muse-secretary]
     requires_tools: [bash, view_file, write_to_file]
   openclaw:
-    category: quality-review
+    category: quality
     suggested_skills: [muse-relay, muse-pua, muse-context-anchor, muse-secretary]
     primary_triggers: ["task failed","blocked on error","dead letter capture","escalate failure","retry failed task","dead letter status","repro pack","reproduction steps for the bug","triage open failures","nightly failure triage"]
     requires_tools: [bash, view_file, write_to_file]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 📮 dead-letter — Failed Task Triage & Capture
+# 📮 muse-dead-letter — Failed Task Triage & Capture
 
 Capture a failed or blocked task before context clears. Categorizes failure modes into a 9-part taxonomy, distinguishes transient from permanent failures, verifies actual state before any retry, preserves partial work and orphaned resources, and generates either a bounded autonomous retry prompt or an escalation decision point. Recovery follows a strict ordered sequence — classify → decide → precondition → fix → verify-against-baseline → close — tracked step-by-step in the record so a retry resumes exactly where recovery stopped. At close-out, deterministic failures can be converted into a repro test pack: the capture that documents a failure becomes the regression test that prevents its recurrence. The status sweep clusters open records by root cause — repeated failures across different tasks surface as one systemic finding with one fix, not a storm of individual retries.
 

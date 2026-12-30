@@ -6,12 +6,12 @@ argument-hint: "[notify|approve|hook|route|setup|webhook|audit]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
-  priority: 41
+  category: agency
+  priority: 49
   aliases: ["tg", "telegram-bot", "telegram-skill", "telegram-notify", "telegram"]
   suggested_skills: ["muse-automation", "muse-coupling-router", "email-notification", "user-onboarding", "sentry"]
   hermes:
@@ -22,7 +22,7 @@ metadata:
     requires_plugins: []
     requires_toolsets: []
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-automation", "muse-coupling-router", "sentry"]
     primary_triggers: ["telegram alert", "notify telegram", "telegram bot", "approval button", "confirm deploy", "telegram config", "bot token", "claude code hooks telegram"]
     requires_tools: ["bash", "write_file", "read_file", "replace_file_content"]
@@ -31,7 +31,7 @@ metadata:
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 📱 telegram — Telegram Messaging Department
+# 📱 muse-telegram — Telegram Messaging Department
 
 Zero-pip Telegram department: pure-bash alerts, approval buttons, hooks, and event routing with config-file token management. Defaults are stated inline, assumptions recorded in the deliverable, zero questions asked.
 

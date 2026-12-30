@@ -1,4 +1,4 @@
-# 🤝 sales-enablement — Pre-Sale Sales Enablement Department
+# 🤝 muse-sales-enablement — Pre-Sale Sales Enablement Department
 
 Sales assets that help a client's team win deals: outcome-led demo scripts, honest objection handbooks, scannable one-pagers, and sales playbooks — all grounded in real buyer objections and consistent with growth positioning.
 

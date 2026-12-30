@@ -1,4 +1,4 @@
-# accounts
+# 💰 muse-accounts — Agency & Client Financial Operations Engine
 
 Agency and client financial operations engine: milestone invoicing, value-based pricing models, recurring retainer billing, Chart of Accounts bookkeeping, client profitability and P&L modeling, cash flow runway forecasting, automated dunning escalation ladders, and cross-border digital tax compliance — routed through nine modes.
 
@@ -21,7 +21,7 @@ Agency and client financial operations engine: milestone invoicing, value-based 
 
 ```bash
 # Run multi-gateway transaction reconciliation
-bun skills/agency-delivery/muse-accounts/scripts/reconcile-gateways.ts
+bun skills/agency/muse-accounts/scripts/reconcile-gateways.ts
 ```
 
 ## Installation & Usage

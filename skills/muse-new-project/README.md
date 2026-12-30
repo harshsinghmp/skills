@@ -1,4 +1,4 @@
-# 🚀 `new-project` Skill
+# 🚀 muse-new-project — Purpose-First Project OS & DOX Scaffolder
 
 > Intent-First Autonomous Project Operating System & Progressive Disclosure DOX Scaffolder.  
 > **Aliases**: `Agent Engine` | `DOX Engine`
@@ -14,7 +14,7 @@
 - **📁 Complete 9-Folder `.agents/` Containment**:
   - `archive/` — Retired plans & completed scratchpads (`[title]-[timestamp].md`)
   - `artifacts/` — Active walkthroughs, specifications & diffs
-  - `brand/` — Design tokens (DTCG OKLCH color palettes, typography, motion, radii) + BEM conventions + A11y checklist
+  - `brand/` — Design tokens (DTCG OKLCH color palettes, typography, motion, radii) + `design-contract.json` starter system of record + BEM conventions + A11y checklist
   - `context/` — 7 durable context files (`index`, `product`, `architecture`, `brand`, `current`, `decisions`, `roadmap`)
   - `goals/` — Session goals & sprint verification checklists
   - `research/` — Deep research briefs & benchmark logs
@@ -39,16 +39,16 @@ Run via Bun:
 
 ```bash
 # Interactive Mode (Prompts for Intent -> Framework -> Companions)
-bun skills/core-engine/muse-new-project/scripts/new-project.ts
+bun skills/core/muse-new-project/scripts/new-project.ts
 
 # 1-Click Agency Preset
-bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> --preset=powerhouse
+bun skills/core/muse-new-project/scripts/new-project.ts <targetPath> --preset=powerhouse
 
 # Convert Astro Web App to Native iOS/APK
-bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> --preset=astro-mobile
+bun skills/core/muse-new-project/scripts/new-project.ts <targetPath> --preset=astro-mobile
 
 # Granular Non-Interactive Mode
-bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> \
+bun skills/core/muse-new-project/scripts/new-project.ts <targetPath> \
   --intent=ecommerce \
   --type=nextjs \
   --styling=hybrid \
@@ -62,13 +62,13 @@ bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> \
   --auth=better-auth
 
 # Full client onboarding (interactive, generates every intake doc)
-bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> --onboard-client
+bun skills/core/muse-new-project/scripts/new-project.ts <targetPath> --onboard-client
 
 # Client onboarding from a JSON/Markdown intake file
-bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> --intake=./client-answers.json --non-interactive
+bun skills/core/muse-new-project/scripts/new-project.ts <targetPath> --intake=./client-answers.json --non-interactive
 
 # Granular client flags
-bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> \
+bun skills/core/muse-new-project/scripts/new-project.ts <targetPath> \
   --client-name="Acme Health LLC" --client-brand="Acme Health" \
   --client-contact="Dana Lee" --client-email="dana@acme.health" \
   --business-model=b2b-saas --company-stage=seed --revenue-band=1m-10m \
@@ -196,9 +196,18 @@ All gathered answers dynamically populate:
 - `AGENTS.md` (project identity, mission, and agent personas)
 - `.agents/context/` (`product.md`, `brand.md`, `roadmap.md`, `architecture.md`, `decisions.md`, `current.md`)
 - `.agents/brand/tokens/` (`colors.json` and `base.css` with chosen OKLCH palette)
+- `.agents/brand/design-contract.json` (validated starter design contract seeded from `muse-design/templates/design-contract.json`; name/date personalized, re-runs preserve local edits unless `--force`)
 - `Client-Intake/` (4-pillar client intake and brand foundation, single canonical folder)
 
 ---
+
+## 🎨 Seeded Design Contract
+
+Every project created by the engine receives `.agents/brand/design-contract.json`, seeded from `skills/design/muse-design/templates/design-contract.json`:
+
+- The contract keeps the starter schema (`muse-design-contract/1`), seven canonical sections, typed tokens, contrast pairs, and component bindings, with `name` set to `<Project Name> Design Contract` and `updated` set to the scaffold date.
+- Validate before styling with `bun skills/design/muse-design/scripts/design-contract.ts validate .agents/brand/design-contract.json`; `muse-webdev` consumes it through `templates/design-contract-usage.md`, and `muse-qa-launch` verifies the usage receipt at the gate.
+- Re-runs keep existing contract edits unless `--force` is passed; `--dry-run` writes nothing. Upstream `muse-updateagents/templates/.agents/brand/` stays untouched — seeding lives in the project engine.
 
 ## ⚡ Continuous Self-Improvement (Skill Extraction)
 

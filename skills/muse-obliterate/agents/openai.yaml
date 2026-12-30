@@ -14,7 +14,7 @@ tools:
     function:
       name: write_to_file
 instructions: |
-  You are the obliterate agent specialist (Category: reflection-maintenance, Priority: #21).
+  You are the obliterate agent specialist (Category: reflection, Priority: #21).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-clean-system-cache, muse-audit, muse-devops, muse-periodic-retreat.
 

@@ -1,4 +1,4 @@
-# 🤖 automation
+# 🤖 muse-automation — Automation & AI Services Department
 
 The automation and AI services department head: one skill across eleven modes — workflow, chatbot, agents, rag, integrations, prompt, voice, realtime, alerts, audit, browser-relay browser-relay. Deterministic where possible, AI where it earns its place.
 
@@ -53,4 +53,4 @@ Stream real-time AI agent telemetry over WebSockets with exponential reconnect b
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

@@ -58,9 +58,9 @@ or app, so the first week of work is chosen from facts instead of impressions.
 9. Hand off without re-auditing. Execution of the fixes belongs to `audit.md`,
    `performance.md`, `accessibility.md`, `security-headers.md` and `cms.md`. Structural
    debt that explains a cluster of findings goes to
-   `../../../quality-review/code-review/references/coupling-audit.md`. Any fix that
+   `../../../quality/code-review/references/coupling-audit.md`. Any fix that
    changes a vendor or product choice goes to
-   `../../../core-engine/updatedocs/references/decision-record.md`.
+   `../../../core/updatedocs/references/decision-record.md`.
 
 ## Verification
 

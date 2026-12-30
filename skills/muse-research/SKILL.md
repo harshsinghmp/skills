@@ -6,11 +6,11 @@ argument-hint: "[user-research|market-pulse|entity-dossier|audit|competitor-anal
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 41
   aliases: ["user-research", "market-pulse", "entity-dossier", "client-research", "research"]
   suggested_skills: ["muse-evidence-ledger", "muse-content", "muse-growth", "muse-analytics", "muse-client-comms"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-evidence-ledger", "muse-content", "muse-growth", "muse-analytics", "muse-client-comms"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-evidence-ledger", "muse-content", "muse-growth", "muse-analytics", "muse-client-comms"]
     primary_triggers: ["run user research", "interview users", "size a market", "competitor teardown", "market pulse", "due diligence", "investigate a company"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🔬 research — Client Research Department
+# 🔬 muse-research — Client Research Department
 
 One head skill for client-serving research: understand a client's users, market, and risk with method-matched rigor. Every mode ends with a cited, decision-ready artifact the agency can hand to the client or use to brief its own delivery. Research without a decision behind it is a report; this department makes the recommendation explicit.
 
@@ -68,7 +68,7 @@ Loadable by topic; also routable as `/research-<file>` commands (not separate ro
 - Publishing findings as blog/social copy → `content` / `smm`.
 - Measuring live results / dashboards → `analytics`.
 - Competitive positioning strategy execution → `growth` (research informs it here).
-- Cold outreach target research → `gtm`.
+- Cold outreach target list, scoring, and sequencing → `growth:cold` (account/person facts may use `entity-dossier` here).
 
 ---
 

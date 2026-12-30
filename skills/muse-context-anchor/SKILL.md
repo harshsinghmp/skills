@@ -6,14 +6,14 @@ argument-hint: "[anchor|park|switch|pin|verify|mask|partition|rollback|stash|uns
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: context-orchestration
+category: context
 metadata:
   skill_orchestration:
     post: ["muse-relay"]
     optional: ["muse-audit"]
-  category: context-orchestration
+  category: context
   priority: 8
   aliases: ["anchor","session-anchor","working-reference","park","switch-task","context-anchor"]
   suggested_skills: ["muse-relay","muse-updateagents","muse-dead-letter","muse-audit"]
@@ -23,14 +23,14 @@ metadata:
     suggested_skills: [muse-relay, muse-updateagents, muse-dead-letter, muse-audit]
     requires_tools: [view_file, write_to_file]
   openclaw:
-    category: context-orchestration
+    category: context
     suggested_skills: [muse-relay, muse-updateagents, muse-dead-letter, muse-audit]
     primary_triggers: ["drop anchor","save working reference","checkpoint context","prevent context drift","park this workstream","switch workstream","list anchors","pin attention context","verify task","mask tool output","partition anchor","check deadlock","rollback anchor","stash task","unstash task","context health check"]
     requires_tools: [view_file, write_to_file]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# ⚓ context-anchor — Working Reference Snapshots & Workstream Parking
+# ⚓ muse-context-anchor — Working Reference Snapshots & Workstream Parking
 
 Drop a compact working reference in `<project-root>/.agents/` to prevent cascading context drift, and park parallel client workstreams under named anchors so an agency can switch lanes mid-session and resume instantly.
 
@@ -72,7 +72,7 @@ Every invocation resolves to exactly one mode. Load **only** the matched referen
 ### Anti-Triggers
 
 - **Cross-session continuity**: the always-current boundary file is `handoff`'s `.agents/artifacts/HANDOFF.md` — do not duplicate it here. Anchor → fold → flush happens at session close (Step 6).
-- Long-term quarterly reviews: use [`periodic-retreat`](../../reflection-maintenance/periodic-retreat/SKILL.md).
+- Long-term quarterly reviews: use [`periodic-retreat`](../../reflection/periodic-retreat/SKILL.md).
 
 ---
 
@@ -197,7 +197,7 @@ On session close, the active anchor's surviving content folds into `handoff`'s `
 
 ### Step 7: AST Attention Pinning (Combating Orientation Burn)
 When working with complex services or large interfaces, pin the exact type contract to avoid re-reading massive files:
-- Run `bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --pin <file:symbol>`.
+- Run `bun skills/context/muse-context-anchor/scripts/anchor.ts --pin <file:symbol>`.
 - Enforces the 3 Invariants of AST Pinning ([references/ast-pinning-guide.md](references/ast-pinning-guide.md)):
   1. Strict Line Cap: $\le 30$ lines total for the pinned block.
   2. Source Grounding: Comment header `// [PIN: path/to/file.ts#L10-L25]`.
@@ -205,7 +205,7 @@ When working with complex services or large interfaces, pin the exact type contr
 
 ### Step 8: Ghost Task Verification (Eliminating ContextEcho)
 Before declaring a task complete or resuming a session, verify physical ground truth rather than conversational memory:
-- Run `bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --verify`.
+- Run `bun skills/context/muse-context-anchor/scripts/anchor.ts --verify`.
 - Validates the 3 Empirical Invariants ([references/attention-hygiene.md](references/attention-hygiene.md)):
   1. Target File Exists on disk.
   2. Target File Modification Time (`mtime`) post-dates the anchor timestamp.
@@ -215,19 +215,19 @@ Before declaring a task complete or resuming a session, verify physical ground t
 ### Step 9: Observation Masking (Combating Context Drowning)
 When running verbose test, lint, or build commands:
 - Never flood the prompt with $>15$ lines of raw tool output.
-- Run `bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --mask-output --cmd "<command>" --raw "<output>" --exit <code>` ([references/observation-masking.md](references/observation-masking.md)).
+- Run `bun skills/context/muse-context-anchor/scripts/anchor.ts --mask-output --cmd "<command>" --raw "<output>" --exit <code>` ([references/observation-masking.md](references/observation-masking.md)).
 - Full logs are offloaded to `.agents/artifacts/.logs/<cmd>-<hash>.log` and replaced in context with a 2-line structured receipt.
 
 ### Step 10: Prompt-Cache-Aware Partitioning (Prefix Hit Maximization)
 To avoid busting prompt caches across consecutive turns:
-- Run `bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --partition` ([references/prompt-cache-partitioning.md](references/prompt-cache-partitioning.md)).
+- Run `bun skills/context/muse-context-anchor/scripts/anchor.ts --partition` ([references/prompt-cache-partitioning.md](references/prompt-cache-partitioning.md)).
 - Isolates immutable rules and AST pins to `.agents/anchor-static.md` (deterministic prefix) while routing timestamps, next actions, and receipts to `.agents/anchor-dynamic.md` (ephemeral tail), achieving 90%+ prompt cache hit rates.
 
 ### Step 11: Deadlock Breaker & Toxic Retry Rollback (Breaking Failure Loops)
 When encountering persistent test or build failures:
-- Record outcomes via `bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --record-outcome --cmd "<command>" --success <bool>` ([references/deadlock-breaker.md](references/deadlock-breaker.md)).
+- Record outcomes via `bun skills/context/muse-context-anchor/scripts/anchor.ts --record-outcome --cmd "<command>" --success <bool>` ([references/deadlock-breaker.md](references/deadlock-breaker.md)).
 - If $\ge 3$ consecutive failures occur, `anchor.ts --deadlock-check` flags `DEADLOCK DETECTED`.
-- Execute `bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --rollback --yes` to snapshot the current tracked diff to `.agents/artifacts/rollbacks/<timestamp>.patch`, revert those files to `HEAD`, discard toxic retry memory, and restart from the last verified anchor state. Pass `--scope <comma-separated-paths>` to limit the revert; a rollback without `--yes` is refused.
+- Execute `bun skills/context/muse-context-anchor/scripts/anchor.ts --rollback --yes` to snapshot the current tracked diff to `.agents/artifacts/rollbacks/<timestamp>.patch`, revert those files to `HEAD`, discard toxic retry memory, and restart from the last verified anchor state. Pass `--scope <comma-separated-paths>` to limit the revert; a rollback without `--yes` is refused.
 
 ---
 
@@ -237,7 +237,7 @@ Anchors capture raw working context and may be committed, synced, or read by con
 
 1. **Codename rule**: when an NDA applies, `Client:` carries a codename — never legal names, never contract terms, never pricing.
 2. **No secrets**: tokens, credentials, and `.env` values never enter an anchor (same rule as every suite artifact).
-3. **Close-out hygiene**: archive client anchors to `.agents/archive/` or delete them at project end; stale client anchors left behind are knowledge-hygiene defects the [`audit`](../../quality-review/audit/SKILL.md) skill will flag as orphans.
+3. **Close-out hygiene**: archive client anchors to `.agents/archive/` or delete them at project end; stale client anchors left behind are knowledge-hygiene defects the [`audit`](../../quality/audit/SKILL.md) skill will flag as orphans.
 
 ---
 
@@ -246,9 +246,9 @@ Anchors capture raw working context and may be committed, synced, or read by con
 ## 🧠 Memory Engine Dual-Scope Interop
 
 Context anchor operations strictly adhere to Muse Memory's dual-scope architecture:
-- **Global User Truth**: Read from `~/.memory/USER.md` via `get_context(query=...)`. Anchors must never contradict global user guidelines.
+- **Global User Truth**: Read from `~/.memory/USER.md` via `memory_context(action="session", query=...)`. Anchors must never contradict global user guidelines.
 - **Local Project Constraints**: Read and write local project state to `./.memory/` and `CURRENT.md` (or `.agents/context/current.md`).
-- **No Direct YAML Mutation**: Strictly prohibits modifying internal raw YAML or memory database files directly. Always invoke MCP tools (`memory_capture`, `search`, `get_context`) or sovereign CLI commands.
+- **No Direct YAML Mutation**: Strictly prohibits modifying internal raw YAML or memory database files directly. Always invoke MCP tools (`memory_capture`, `memory_context` with `action="search"` / `action="session"`) or sovereign CLI commands.
 
 ## Pitfalls
 

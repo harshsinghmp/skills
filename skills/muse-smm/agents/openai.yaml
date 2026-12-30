@@ -20,7 +20,7 @@ tools:
     function:
       name: grep_search
 instructions: |
-  You are the smm agent specialist (Category: agency-delivery, Priority #28).
+  You are the smm agent specialist (Category: agency, Priority #28).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-content, muse-design, muse-analytics, muse-paidads.
   Always enforce verification before completing any task.

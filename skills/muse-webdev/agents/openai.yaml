@@ -23,7 +23,7 @@ tools:
     function:
       name: run_command
 instructions: |
-  You are the webdev agent specialist (Category: agency-delivery, Priority #26).
+  You are the webdev agent specialist (Category: agency, Priority #26).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-new-project, muse-code-review, muse-gauntlet-loop, muse-relay.
   Always enforce verification before completing any task.

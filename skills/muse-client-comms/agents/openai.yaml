@@ -20,7 +20,7 @@ tools:
     function:
       name: grep_search
 instructions: |
-  You are the client-comms agent specialist (Category: agency-delivery, Priority #36).
+  You are the client-comms agent specialist (Category: agency, Priority #36).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-ops, muse-growth, muse-analytics.
   Always enforce verification before completing any task.

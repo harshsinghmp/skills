@@ -6,11 +6,11 @@ argument-hint: "[workflow|chatbot|agents|rag|integrations|prompt|voice|realtime|
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 31
   aliases: ["ai-services", "ai-automation", "workflow-automation", "chatbots", "agents", "rag", "prompt-engineering", "voice-ai", "voice-agent", "telephony", "webhook-guard", "automation"]
   suggested_skills: ["muse-webdev", "muse-analytics", "muse-devops", "muse-new-project"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-webdev", "muse-analytics", "muse-devops", "muse-new-project"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-webdev", "muse-analytics", "muse-devops", "muse-new-project"]
     primary_triggers: ["automate this process", "build a chatbot", "ai agent", "rag pipeline", "connect two apps", "webhook", "write a prompt", "ai assistant", "voice agent", "phone bot", "retell ai", "voice assistant", "webhook payload limiter", "payload size guard", "http 413 guard"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🤖 automation — Automation & AI Services Department
+# 🤖 muse-automation — Automation & AI Services Department
 
 One head skill for automation and AI. Automate the boring, keep humans on judgment. Every automation must have a trigger, a clear owner, failure handling, and an off-switch. Every AI system must be grounded, evaluated, and bounded — a demo that works once is not a product.
 

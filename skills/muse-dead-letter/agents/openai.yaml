@@ -11,7 +11,7 @@ tools:
     function:
       name: write_to_file
 instructions: |
-  You are the dead-letter agent specialist (Category: quality-review, Priority: #15).
+  You are the dead-letter agent specialist (Category: quality, Priority: #15).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-relay, muse-pua, muse-context-anchor, muse-secretary.
   Always enforce verification before completing any task.

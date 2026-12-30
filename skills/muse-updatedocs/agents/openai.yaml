@@ -20,7 +20,7 @@ tools:
     function:
       name: find_by_name
 instructions: |
-  You are the updatedocs agent specialist (Category: core-engine, Priority: #1).
+  You are the updatedocs agent specialist (Category: core, Priority: #1).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-updateagents, muse-git, muse-code-review, muse-audit.
   Always enforce verification before completing any task.

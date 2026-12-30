@@ -18,7 +18,7 @@ Every funnel implementation resolves to one primary technical pattern:
 
 ---
 
-## 2. The 5 Core Engineering Modules
+## 2. The 5 Coreering Modules
 
 ### Module 1: Multi-Step Form & Interactive Wizard State Machine
 

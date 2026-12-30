@@ -6,28 +6,28 @@ argument-hint: "[invoicing|pricing|dunning|bookkeeping|client-pnl|cashflow|tax-c
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 45
   aliases: ["finance", "invoicing", "billing", "bookkeeping", "cfo", "agency-accounts", "accounts"]
-  suggested_skills: ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-gtm", "muse-webdev"]
+  suggested_skills: ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-webdev"]
   hermes:
     tags: ["finance", "invoicing", "billing", "bookkeeping", "cashflow", "runway", "pnl", "client-profitability", "tax-compliance", "gst", "vat", "financial-audit"]
-    related_skills: ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-gtm", "muse-webdev"]
-    suggested_skills: ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-gtm", "muse-webdev"]
+    related_skills: ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-webdev"]
+    suggested_skills: ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-webdev"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
-    suggested_skills: ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-gtm", "muse-webdev"]
+    category: agency
+    suggested_skills: ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-webdev"]
     primary_triggers: ["send invoice", "retainer billing", "bookkeeping", "client profitability", "cash runway", "gst vat digital services", "financial audit"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 💰 accounts — Agency & Client Financial Operations Engine
+# 💰 muse-accounts — Agency & Client Financial Operations Engine
 
 The single source of truth for financial management, billing workflows, profitability modeling, cash runway preservation, and tax readiness across the agency and its clients.
 

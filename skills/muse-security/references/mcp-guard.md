@@ -97,20 +97,20 @@ If `mcp-sanitizer` detects an active OWASP MCP03 violation:
 
 ```bash
 # 1. Scan an MCP tools/list JSON manifest for prompt poisoning (OWASP MCP03)
-bun skills/quality-review/muse-security/scripts/mcp-sanitizer.ts \
+bun skills/quality/muse-security/scripts/mcp-sanitizer.ts \
   --scan-manifest tools-manifest.json
 
 # 2. Audit mcpServers configuration JSON for network transport isolation
-bun skills/quality-review/muse-security/scripts/mcp-sanitizer.ts \
+bun skills/quality/muse-security/scripts/mcp-sanitizer.ts \
   --audit-config mcp-servers.json
 
 # 3. Simulate dynamic JIT tool hydration against a user intent
-bun skills/quality-review/muse-security/scripts/mcp-sanitizer.ts \
+bun skills/quality/muse-security/scripts/mcp-sanitizer.ts \
   --hydrate-tools \
   --intent "commit bugfix and push to remote origin"
 
 # 4. Inspect runtime tool payload for credential exfiltration
-bun skills/quality-review/muse-security/scripts/mcp-sanitizer.ts \
+bun skills/quality/muse-security/scripts/mcp-sanitizer.ts \
   --audit-payload \
   --tool "fetch_api" \
   --args '{"token": "ghp_<REDACTED>"}'   # INERT sample: never a live credential

@@ -6,11 +6,11 @@ argument-hint: "humanize text, remove AI patterns, polish prose"
 user-invocable: true
 version: 3.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: quality-review
+category: quality
 metadata:
-  category: quality-review
+  category: quality
   priority: 21
   aliases: ["anti-ai","de-ai","human-writer","prose-polish","voice-editor","humanize"]
   suggested_skills: ["muse-code-review","muse-updatedocs","muse-evidence-ledger","muse-secretary"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: [muse-updatedocs, muse-code-review, muse-evidence-ledger, muse-secretary]
     requires_tools: [view_file, write_to_file, replace_file_content]
   openclaw:
-    category: quality-review
+    category: quality
     suggested_skills: [muse-updatedocs, muse-code-review, muse-evidence-ledger, muse-secretary]
     primary_triggers: ["humanize prose","remove AI writing patterns","de-ai text","audit prose for AI slop","make writing sound natural"]
     requires_tools: [view_file, write_to_file, replace_file_content]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# Humanize (`humanize`)
+# muse-humanize (`humanize`)
 
 Make writing clearer, more specific, more natural, and recognizably authored without sanding away the writer's authentic voice.
 

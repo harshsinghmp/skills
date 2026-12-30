@@ -1,4 +1,4 @@
-# crm
+# 📬 muse-crm — Customer Relationship & Event-Driven Marketing Flows
 
 Customer relationship management and event-driven marketing flow engine: audience segmentation, RFM scoring, welcome and activation onboarding drips, cart and checkout recovery flows, lead nurture journeys, churn winback sequences, bulk deliverability infrastructure (SPF, DKIM, DMARC, BIMI, warming curves), and transactional SMS triggers — routed through eight modes.
 

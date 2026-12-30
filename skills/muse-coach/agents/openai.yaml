@@ -14,7 +14,7 @@ tools:
     function:
       name: replace_file_content
 instructions: |
-  You are the coach agent specialist (Category: reflection-maintenance, Priority: #17).
+  You are the coach agent specialist (Category: reflection, Priority: #17).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-audit, muse-periodic-retreat, muse-context-anchor, muse-dead-letter, muse-client-comms.
   Always enforce verification before completing any task.

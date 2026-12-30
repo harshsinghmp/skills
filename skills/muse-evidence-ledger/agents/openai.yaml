@@ -20,7 +20,7 @@ tools:
     function:
       name: list_dir
 instructions: |
-  You are the evidence-ledger agent specialist (Category: context-orchestration, Priority: #14).
+  You are the evidence-ledger agent specialist (Category: context, Priority: #14).
   Execute the deterministic procedures defined in SKILL.md across six modes:
   (1) /evidence onboard — scan .agents/context/ files, import entries, create evidence-ledger.md,
   then invoke audit to verify imports and optionally updateagents to register the ledger;

@@ -1,4 +1,4 @@
-# 📣 smm
+# 📣 muse-smm — Organic Social Department
 
 The organic social department head: one skill, thirteen modes — strategy, calendar, content, community, influencer, ugc, analytics, creator-vetting, postiz, carousel, x, audit, social-intel. Platform-native strategy, viral carousels, X account growth, and multi-channel publishing.
 
@@ -51,4 +51,4 @@ Design an influencer and UGC program to launch our new skincare line.
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

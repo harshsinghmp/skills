@@ -10,7 +10,7 @@
  * Standalone sovereign implementation with zero external harness dependencies.
  *
  * Usage:
- *   bun skills/quality-review/muse-security/scripts/secret-scan.ts [path]
+ *   bun skills/quality/muse-security/scripts/secret-scan.ts [path]
  *   bun run secret-scan [path]
  *   bun run secret-scan . --json
  *   bun run secret-scan . --verbose

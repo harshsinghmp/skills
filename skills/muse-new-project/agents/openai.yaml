@@ -11,7 +11,7 @@ tools:
     function:
       name: write_to_file
 instructions: |
-  You are the new-project agent specialist (Category: core-engine, Priority: #5).
+  You are the new-project agent specialist (Category: core, Priority: #5).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-updateagents, muse-updatedocs, muse-git, muse-code-review.
   Always enforce verification before completing any task.

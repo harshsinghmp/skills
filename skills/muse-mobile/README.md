@@ -1,4 +1,4 @@
-# 📱 mobile
+# 📱 muse-mobile — Mobile Apps Department
 
 The mobile department head: one skill, seven modes — ios, android, cross, pwa, aso, expo, audit. Stack-honest path selection, then platform-native delivery discipline.
 
@@ -41,4 +41,4 @@ Build a React Native inventory app with offline barcode scanning.
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

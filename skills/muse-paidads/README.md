@@ -1,4 +1,4 @@
-# 📣 paidads
+# 📣 muse-paidads — Paid Advertising Department
 
 The paid advertising department head: one skill, twelve channel, ops, and attribution modes. Shared campaign doctrine first, then the per-platform playbook — Google, Meta, LinkedIn, Reddit, TikTok, Snapchat, YouTube, programmatic, retargeting, ROAS attribution, and account audit.
 
@@ -46,4 +46,4 @@ Audit our Meta ads account — CPMs doubled this quarter.
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

@@ -20,6 +20,7 @@ All notable changes to this hub are documented here, following [Keep a Changelog
 
 ### Fixed
 
+- Resynced all 46 Muse Skills (`muse-*`) to upstream's semantic category paths (`skills/agency/...`, `skills/core/...`, `skills/context/...`, `skills/quality/...`, `skills/design/...`, `skills/reflection/...`) and refreshed their synced copies, including `muse-design` now under `skills/design/muse-design`.
 - Single-skill ingest now suffixes taken names (`-2`, `-3`) instead of erroring, matching whole-repo and `--discover` behavior.
 - GitHub release/archive URLs rejected with an actionable resend-as-tree/blob error instead of surprise whole-repo ingest.
 - `bun run add --category` validates against the seven manifest categories.

@@ -1,4 +1,4 @@
-# Telegram — for the humans who run this skill.
+# 📱 muse-telegram — Telegram Messaging Department
 
 This directory is the Telegram department for the agency: bot alerts, approval boards, hooks, event routing, and token setup — all pure bash + curl + jq, no pip installs.
 

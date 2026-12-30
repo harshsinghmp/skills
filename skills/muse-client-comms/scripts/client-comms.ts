@@ -237,7 +237,7 @@ export function scaffoldProposal(options?: {
       paymentPercentage: 35,
     },
     {
-      name: "Milestone 2: Core Engineering & CMS",
+      name: "Milestone 2: Coreering & CMS",
       duration: "Week 3-4",
       proofReceipt: "Staging deployment preview URL + clean bun test suite run",
       paymentPercentage: 35,

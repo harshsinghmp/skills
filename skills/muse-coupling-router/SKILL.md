@@ -6,14 +6,14 @@ argument-hint: "[coupling-matrix|skill-compatibility-matrix|worktree-lease-proto
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: context-orchestration
+category: context
 metadata:
   skill_orchestration:
     post: ["muse-relay"]
     optional: ["muse-secretary", "muse-gauntlet-loop"]
-  category: context-orchestration
+  category: context
   priority: 12
   aliases: ["task-router","skill-router","coupling-analysis","worktree-lease","coupling-router"]
   suggested_skills: ["muse-relay","muse-context-anchor","muse-secretary","muse-gauntlet-loop","muse-updateagents"]
@@ -23,14 +23,14 @@ metadata:
     suggested_skills: [muse-relay, muse-context-anchor, muse-secretary, muse-gauntlet-loop, muse-updateagents]
     requires_tools: [bash, view_file, grep, glob]
   openclaw:
-    category: context-orchestration
+    category: context
     suggested_skills: [muse-relay, muse-context-anchor, muse-secretary, muse-gauntlet-loop, muse-updateagents]
     primary_triggers: ["route tasks","analyze task coupling","audit skill compatibility","optimize token budget","shared worktree","two sessions one checkout","worktree lease"]
     requires_tools: [bash, view_file, grep, glob]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🔀 Coupling Router — Architectural Delegation, Skill-Stack & Concurrency Router
+# 🔀 muse-coupling-router — Architectural Delegation, Skill-Stack & Concurrency Router
 
 > Evaluates the topological coupling of a task breakdown and audits active skill stacks before dispatching subagents. Deterministically routes tightly coupled tasks (shared types, schema migrations, rendering pipelines) to a single sequential builder, dispatches truly orthogonal tasks (isolated test suites, independent docs, separate microservices) to parallel fan-out subagents, and audits installed skills to enforce a Minimal Viable Skill Set (MVSS) that eliminates prompt contradictions and token bloat.
 

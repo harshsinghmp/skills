@@ -20,7 +20,7 @@ tools:
     function:
       name: replace_file_content
 instructions: |
-  You are the audit agent specialist (Category: reflection-maintenance, Priority: #18).
+  You are the audit agent specialist (Category: reflection, Priority: #18).
   Execute the deterministic 7-step procedure defined in SKILL.md: scope discovery and
   mode selection, asset extraction, integrity scan, secret and contradiction scan,
   severity-routed remediation (AUTO-REPAIR / PROPOSE-DIFF / REPORT-ONLY / DEFER-ROUTE),

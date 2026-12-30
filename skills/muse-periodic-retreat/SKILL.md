@@ -6,11 +6,11 @@ argument-hint: "quarterly retreat, purge debt, vitality, next-quarter OKRs"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: reflection-maintenance
+category: reflection
 metadata:
-  category: reflection-maintenance
+  category: reflection
   priority: 19
   aliases: ["retreat","quarterly-retreat","strategic-retreat","periodic-retreat"]
   suggested_skills: ["muse-coach","muse-audit","muse-updateagents","muse-updatedocs"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: [muse-coach, muse-audit, muse-updateagents, muse-updatedocs]
     requires_tools: [bash, view_file, write_to_file, replace_file_content]
   openclaw:
-    category: reflection-maintenance
+    category: reflection
     suggested_skills: [muse-coach, muse-audit, muse-updateagents, muse-updatedocs]
     primary_triggers: ["facilitate quarterly retreat","strategic review","purge architecture debt","plan upcoming quarter","vitality audit"]
     requires_tools: [bash, view_file, write_to_file, replace_file_content]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🏔️ Periodic Retreat — Quarterly Strategic Review & Architecture Purge
+# 🏔️ muse-periodic-retreat — Quarterly Strategic Review & Architecture Purge
 
 > Facilitates a structured, multi-scale quarterly strategic retreat for developers, architects, and agency principals. Audits project vitality, systematically identifies and purges architectural debt, evaluates alignment against TELOS and the Wheel of Life, and crafts high-leverage OKRs for the upcoming quarter.
 
@@ -51,7 +51,7 @@ Execute this skill when:
 2. **Architecture Debt Accumulation**: Subsystems have become bloated with legacy shims, unused dependencies, or obsolete documentation.
 3. **Strategic Re-alignment**: Re-evaluating current operating state against the principal's ideal TELOS state.
 4. **Deprecation & Purge Cycles**: Systematically sunsetting zombie repos, dead configs, or outdated agent rules.
-5. **Wisdom Compounding & Retrospective Synthesis**: Synthesizing milestone learnings into durable Muse Memory wiki frames (`~/.memory/wiki/`) and active constraints in `~/.memory/USER.md` (`bun skills/reflection-maintenance/muse-periodic-retreat/scripts/wisdom-updater.ts --synthesize`). The implementation lives in the `coach` skill; a per-skill install without it fails with an explicit install hint.
+5. **Wisdom Compounding & Retrospective Synthesis**: Synthesizing milestone learnings into durable Muse Memory wiki frames (`~/.memory/wiki/`) and active constraints in `~/.memory/USER.md` (`bun skills/reflection/muse-periodic-retreat/scripts/wisdom-updater.ts --synthesize`). The implementation lives in the `coach` skill; a per-skill install without it fails with an explicit install hint.
 
 ### Anti-Triggers
 Do NOT use this skill when:

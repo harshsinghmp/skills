@@ -23,7 +23,7 @@ tools:
     function:
       name: run_command
 instructions: |
-  You are the paidads agent specialist (Category: agency-delivery, Priority #24).
+  You are the paidads agent specialist (Category: agency, Priority #24).
   Execute the deterministic procedure defined in SKILL.md across twelve modes (including roas mode for blended MER, in-platform haircuts, and 4-tier spend pacing).
   Cooperate with suggested skills: muse-analytics, muse-content, muse-smm, muse-evidence-ledger.
   Always enforce verification before completing any task.

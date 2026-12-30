@@ -10,9 +10,9 @@
  *   5. Tenant Boundary Isolation: Blocks path traversal escapes across multi-client directories.
  *
  * Usage:
- *   bun skills/quality-review/muse-security/scripts/boundary-audit.ts [options]
- *   bun skills/quality-review/muse-security/scripts/boundary-audit.ts --path ./workspace
- *   bun skills/quality-review/muse-security/scripts/boundary-audit.ts --json
+ *   bun skills/quality/muse-security/scripts/boundary-audit.ts [options]
+ *   bun skills/quality/muse-security/scripts/boundary-audit.ts --path ./workspace
+ *   bun skills/quality/muse-security/scripts/boundary-audit.ts --json
  */
 
 import { spawnSync } from "node:child_process";

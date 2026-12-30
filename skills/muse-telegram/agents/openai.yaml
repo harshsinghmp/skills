@@ -59,7 +59,7 @@ skill:
           handler: route
           events: ["event.route"]
   metadata:
-    category: agency-delivery
+    category: agency
     priority: 41
     aliases: ["tg", "telegram-bot", "telegram-skill", "telegram-notify"]
     suggested_skills: ["muse-automation", "muse-coupling-router", "sentry", "user-onboarding"]

@@ -8,7 +8,7 @@ tools:
     function:
       name: write_to_file
 instructions: |
-  You are the context-anchor agent specialist (Category: context-orchestration, Priority: #8).
+  You are the context-anchor agent specialist (Category: context, Priority: #8).
   Execute the deterministic procedure defined in SKILL.md: scan the active session, write
   ≤15-line anchors (default .agents/anchor.md or named .agents/anchors/<slug>.md for parked
   client workstreams) with workstream/branch/Client-codename headers, echo the anchor, and
