@@ -6,14 +6,14 @@ argument-hint: "[Quick|Change|Release|Sprint|audit|Ledger]"
 user-invocable: true
 version: 3.0.0
 author: Agency Council
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: core-engine
+category: core
 metadata:
   skill_orchestration:
     post: ["muse-git"]
     optional: ["muse-updateagents"]
-  category: core-engine
+  category: core
   priority: 1
   aliases: ["sync-docs","doc-sync","docs-audit","updatedocs"]
   suggested_skills: ["muse-updateagents","muse-git","muse-code-review","muse-audit"]
@@ -23,14 +23,14 @@ metadata:
     suggested_skills: [muse-updateagents, muse-git, muse-code-review, muse-audit]
     requires_tools: [bash, view_file, write_to_file, replace_file_content, grep_search, find_by_name]
   openclaw:
-    category: core-engine
+    category: core
     suggested_skills: [muse-updateagents, muse-git, muse-code-review, muse-audit]
     primary_triggers: ["update docs","sync documentation","audit documentation drift","verify readme"]
     requires_tools: [bash, view_file, write_to_file, replace_file_content, grep_search, find_by_name]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 📚 updatedocs — Project-Wide Documentation Synchronization, Drift Detection & Governance Engine
+# 📚 muse-updatedocs — Project-Wide Documentation Synchronization, Drift Detection & Governance Engine
 
 `updatedocs` is a change-driven, evidence-backed documentation synchronization, impact-analysis, drift-detection, and documentation-quality skill.
 
@@ -329,7 +329,7 @@ Avoid these high-risk failure modes:
 7. **Exposing Secrets**: Never copy actual credentials or `.env` values into docs or commit messages. Mask as `[REDACTED]`.
 8. **Destructive Commands**: Never execute `rm -rf`, `git reset --hard`, or overwriting redirection during documentation synchronization.
 9. **Trusting Bulk Edits Blindly**: `sd`/`sed`/scripted sweeps fail silently on regex metacharacters and can reformat whole files on an indent mismatch. Every bulk pass passes Step 21's diff audit + mechanical re-check before anything else touches the files.
-10. **Frozen historical snapshots must be excluded from live link-lint.** An archived README/changelog snapshot (e.g. `docs/README-v5.0.0.md`) is a frozen record of a past state; its relative links were correct when shipped and must not be "fixed" to today's layout. Exclude snapshot/archive paths from `--link-lint` rather than rewriting released sections — rewriting released changelog sections is forbidden by the HISTORICAL permission class.
+10. **Frozen historical snapshots must be excluded from live link-lint.** An archived README/changelog snapshot is a frozen record of a past state; its relative links were correct when shipped and must not be "fixed" to today's layout. Exclude snapshot/archive paths from `--link-lint` rather than rewriting released sections — rewriting released changelog sections is forbidden by the HISTORICAL permission class.
 11. **Tooling binaries can shadow each other by name.** `bunx biome` resolves to the unrelated `biome@0.3.3` npm package (env-var manager), not `@biomejs/biome`; the npm `ruff` package is `coderaiser/ruff`, not Astral's ruff. Always invoke the scoped package (`bunx @biomejs/biome`, `uvx ruff`) or a locally installed binary, and never trust a bare `bunx <tool>` in CI without verifying it resolves to the intended package. A silent no-op linter is worse than a failing one.
 12. **Documentation counts must be derived from code, never hand-copied.** README/llms.txt "across N modes" tallies and slash-command totals drift from the shipped tree within one release. Derive them from the canonical source (`scripts/export-commands.ts`, frontmatter `argument-hint` token lists) and gate them with a test so drift fails CI instead of shipping.
 

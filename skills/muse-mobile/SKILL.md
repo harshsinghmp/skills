@@ -1,16 +1,16 @@
 ---
 name: muse-mobile
 aliases: ["mobile-apps", "app-development", "ios-development", "android-development", "react-native", "expo", "flutter", "mobile"]
-description: "Full mobile app department: iOS (SwiftUI), Android (Compose), cross-platform (React Native/Expo, Flutter), Universal Expo, progressive web apps, and app store optimization — routed through seven modes. Use when asked to build, refactor, or ship mobile apps, build universal Expo apps with New Architecture and NativeWind, convert web apps to native/PWA, implement native features (camera, push, offline), or improve app store visibility. Not for websites (webdev) or UI motion (animate mobile refs)."
+description: "Full mobile app department: iOS (SwiftUI), Android (Compose), cross-platform (React Native/Expo, Flutter), Universal Expo, progressive web apps, and app store optimization — routed through seven modes. Use when asked to build, refactor, or ship mobile apps, build universal Expo apps with New Architecture and NativeWind, convert web apps to native/PWA, implement native features (camera, push, offline), or improve app store visibility. Not for websites (muse-webdev) or UI motion (muse-animate)."
 argument-hint: "[ios|android|cross|pwa|aso|expo|audit]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 27
   aliases: ["mobile-apps", "app-development", "ios-development", "android-development", "react-native", "expo", "flutter", "mobile"]
   suggested_skills: ["muse-new-project", "muse-webdev", "muse-design", "muse-code-review"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-new-project", "muse-webdev", "muse-design", "muse-code-review"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-new-project", "muse-webdev", "muse-design", "muse-code-review"]
     primary_triggers: ["mobile app", "ios app", "android app", "react native", "expo app", "expo sdk", "nativewind", "flutter app", "pwa", "app store optimization", "push notifications", "offline app"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 📱 mobile — Mobile Apps Department
+# 📱 muse-mobile — Mobile Apps Department
 
 One head skill for mobile. Choose the honest path: web already exists → wrap (Capacitor/PWA); React team → Expo; fresh + performance-critical or platform-deep → native. Never pick a stack by hype. Every mode ends with the platform's build running on a device or emulator, not just compiled.
 

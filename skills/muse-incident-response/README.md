@@ -1,4 +1,4 @@
-# 🚨 incident-response
+# 🚨 muse-incident-response — Live Incident Command
 
 Live incident command: one skill, five modes — triage, mitigate, communicate, retro, audit. Classify the severity, stop the bleeding, tell the truth on a cadence, then learn without blame. Mitigates first, diagnoses second.
 
@@ -39,4 +39,4 @@ Draft the status page update for this SEV-1 outage.
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

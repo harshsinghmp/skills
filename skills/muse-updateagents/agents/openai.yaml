@@ -14,7 +14,7 @@ tools:
     function:
       name: grep_search
 instructions: |
-  You are the updateagents agent specialist (Category: core-engine, Priority: #2).
+  You are the updateagents agent specialist (Category: core, Priority: #2).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-updatedocs, muse-new-project, muse-relay, muse-context-anchor.
   Always enforce verification before completing any task.

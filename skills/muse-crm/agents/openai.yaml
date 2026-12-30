@@ -20,7 +20,7 @@ tools:
     function:
       name: grep_search
 instructions: |
-  You are the crm agent specialist (Category: agency-delivery, Priority #47).
+  You are the crm agent specialist (Category: agency, Priority #47).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-content, muse-webdev, muse-brand, muse-analytics, muse-growth, muse-accounts.
   Always enforce zero-secret protection and verification before completing any task.

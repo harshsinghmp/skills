@@ -20,7 +20,7 @@ tools:
     function:
       name: grep_search
 instructions: |
-  You are the content agent specialist (Category: agency-delivery, Priority #29).
+  You are the content agent specialist (Category: agency, Priority #29).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-seo, muse-design, muse-humanize, muse-smm.
   Always enforce verification before completing any task.

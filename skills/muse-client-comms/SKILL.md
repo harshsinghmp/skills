@@ -6,11 +6,11 @@ argument-hint: "[status|change|handover|feedback|proposal|intake|executive-pulse
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 36
   aliases: ["client-communication", "status-update", "change-request", "project-handover", "client-feedback", "handover-docs", "client-comms"]
   suggested_skills: ["muse-ops", "muse-growth", "muse-analytics"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-ops", "muse-growth", "muse-analytics"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-ops", "muse-growth", "muse-analytics"]
     primary_triggers: ["client status update", "scope change request", "project handover", "client feedback", "change-request triage", "handover docs", "weekly client report", "collect client feedback"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 💬 client-comms — Client Communication Department
+# 💬 muse-client-comms — Client Communication Department
 
 One head skill for client-facing communication. Keep the client informed, price the change before you build it, hand over so they never need to call you, and hear feedback before it becomes churn. Outward voice to the client; internal machinery routes to `ops`.
 

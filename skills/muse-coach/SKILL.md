@@ -6,11 +6,11 @@ argument-hint: "[team|client|founder|audit|effort-rubric]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: reflection-maintenance
+category: reflection
 metadata:
-  category: reflection-maintenance
+  category: reflection
   priority: 17
   aliases: ["daily-standup-coach","standup-coach","daily-standup","agency-coach","executive-coach","delivery-coach","coach"]
   suggested_skills: ["muse-audit","muse-periodic-retreat","muse-context-anchor","muse-dead-letter","muse-client-comms"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: [muse-audit, muse-periodic-retreat, muse-context-anchor, muse-dead-letter, muse-client-comms]
     requires_tools: [bash, view_file, write_to_file, replace_file_content]
   openclaw:
-    category: reflection-maintenance
+    category: reflection
     suggested_skills: [muse-audit, muse-periodic-retreat, muse-context-anchor, muse-dead-letter, muse-client-comms]
     primary_triggers: ["run daily standup","evaluate effort scorecard","end of day reflection","daily standup coach","agency coach","intercept scope creep","audit founder leverage"]
     requires_tools: [bash, view_file, write_to_file, replace_file_content]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# ☀️ Autonomous Agency Coach — Tri-Vector Delivery & Leverage Engine
+# ☀️ muse-coach — Tri-Vector Delivery & Leverage Engine
 
 > Tri-vector accountability and coaching engine for high-output digital agencies, dev squads, and principals. Operates across three vectors: **Team & Delivery** (TDD compliance, atomic diffs, 60m blocker escalation), **Client Boundaries** (scope-creep interception, 48h stop-the-clock memos, anxiety-reducing commit digests), and **Founder Leverage** (the 70/30 leverage rule, feast-or-famine pipeline preservation, delegation matrix). Evaluates controllable inputs on a 1–10 effort rubric to eliminate performative status theater.
 
@@ -60,13 +60,13 @@ Execute this skill when:
 2. **Client Scope-Creep or Anxiety Flare (`coach:client`)**: A client asks for "just one small change", becomes anxious about progress, delays critical assets, or requires an executive progress digest.
 3. **Founder Burnout & Bottleneck Review (`coach:founder`)**: The agency principal is overwhelmed with tactical code fires, revenue feast-or-famine cycles occur, or deals require founder presence to close.
 4. **Hygiene & Verification Audit (`coach:audit`)**: Verifying that standup artifacts, evidence links, and effort logs remain pristine and secret-free.
-5. **Weekly Wisdom Compounding & Retrospective Synthesis**: Compounding durable insights across engineering and agency domains directly into Muse Memory's `~/.memory/wiki/` and `~/.memory/USER.md` (`bun skills/reflection-maintenance/muse-coach/scripts/wisdom-updater.ts --weekly-retrospective`).
+5. **Weekly Wisdom Compounding & Retrospective Synthesis**: Compounding durable insights across engineering and agency domains directly into Muse Memory's `~/.memory/wiki/` and `~/.memory/USER.md` (`bun skills/reflection/muse-coach/scripts/wisdom-updater.ts --weekly-retrospective`).
 
 ### Anti-Triggers
 Do NOT use this skill when:
 - Conducting long-term quarterly strategy retreats (use [`muse-periodic-retreat`](../muse-periodic-retreat/SKILL.md)).
-- Triaging an active P0 production incident or system breach (use [`incident-response`](../../agency-delivery/incident-response/SKILL.md)).
-- Executing routine pull-request code reviews (use [`code-review`](../../quality-review/code-review/SKILL.md)).
+- Triaging an active P0 production incident or system breach (use [`incident-response`](../../agency/incident-response/SKILL.md)).
+- Executing routine pull-request code reviews (use [`code-review`](../../quality/code-review/SKILL.md)).
 
 ---
 
@@ -90,10 +90,10 @@ Do NOT use this skill when:
 
 | Vector | Mode Flag | Core CLI Command |
 | :--- | :--- | :--- |
-| **Team Mode** | `coach:team` | `bun skills/reflection-maintenance/muse-coach/scripts/coach.ts --standup` |
-| **Client Mode** | `coach:client` | `bun skills/reflection-maintenance/muse-coach/scripts/coach.ts --scope-check "<request>" --client-digest` |
-| **Founder Mode**| `coach:founder`| `bun skills/reflection-maintenance/muse-coach/scripts/coach.ts --founder-audit` |
-| **Audit Mode**  | `coach:audit`  | `bun skills/reflection-maintenance/muse-coach/scripts/coach.ts --audit` |
+| **Team Mode** | `coach:team` | `bun skills/reflection/muse-coach/scripts/coach.ts --standup` |
+| **Client Mode** | `coach:client` | `bun skills/reflection/muse-coach/scripts/coach.ts --scope-check "<request>" --client-digest` |
+| **Founder Mode**| `coach:founder`| `bun skills/reflection/muse-coach/scripts/coach.ts --founder-audit` |
+| **Audit Mode**  | `coach:audit`  | `bun skills/reflection/muse-coach/scripts/coach.ts --audit` |
 
 ---
 

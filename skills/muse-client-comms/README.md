@@ -1,4 +1,4 @@
-# 💬 client-comms
+# 💬 muse-client-comms — Client Communication Department
 
 The client communication department head: one skill across ten modes — status, change, handover, feedback, proposal, intake, executive-pulse, audit, inbox-triage, factual-reporting factual-reporting. Pitch proposals, report progress, control scope, ingest client onboarding questionnaires, hand over cleanly, and listen well. Outward voice to the client, in plain language.
 
@@ -52,4 +52,4 @@ Scaffold a high-converting B2B proposal for Acme Global with 48h stop-the-clock 
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

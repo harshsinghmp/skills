@@ -6,11 +6,11 @@ argument-hint: "[sync|audit|sanitize|scaffold|promote|docs-backlog|hygiene]"
 user-invocable: true
 version: 3.0.0
 author: Agency Council
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: core-engine
+category: core
 metadata:
-  category: core-engine
+  category: core
   priority: 2
   aliases: ["sync-agents","update-memory","agent-sync","ai-ready","repo-ai-ready","ai-audit","updateagents"]
   suggested_skills: ["muse-updatedocs","muse-new-project","muse-relay","muse-context-anchor"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: [muse-updatedocs, muse-new-project, muse-relay, muse-context-anchor]
     requires_tools: [bash, view_file, write_to_file, grep_search]
   openclaw:
-    category: core-engine
+    category: core
     suggested_skills: [muse-updatedocs, muse-new-project, muse-relay, muse-context-anchor]
     primary_triggers: ["update agents","sync project context","update memory","sync AGENTS.md","make repo AI-ready","audit AI readiness"]
     requires_tools: [bash, view_file, write_to_file, grep_search]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🧠 updateagents — Project Agent Context Synchronization
+# 🧠 muse-updateagents — Project Agent Context Synchronization
 
 Synchronize AI-agent instructions and project context with the **actual current state of the workspace**.
 
@@ -185,7 +185,7 @@ a mutation failure with `|| true` or `2>/dev/null`.
 Execute the synchronization workflow via the automation CLI:
 
 ```bash
-bun skills/core-engine/muse-updateagents/scripts/updateagents.ts [options]
+bun skills/core/muse-updateagents/scripts/updateagents.ts [options]
 ```
 
 Instruction-adaptation safety options:

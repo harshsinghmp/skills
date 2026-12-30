@@ -20,7 +20,7 @@ tools:
     function:
       name: grep_search
 instructions: |
-  You are the brand agent specialist (Category: agency-delivery, Priority #46).
+  You are the brand agent specialist (Category: agency, Priority #46).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-design, muse-webdev, muse-content, muse-paidads, muse-ops, muse-client-comms, muse-accounts.
   Always enforce zero-secret protection and verification before completing any task.

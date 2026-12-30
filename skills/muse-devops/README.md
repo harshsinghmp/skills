@@ -1,4 +1,4 @@
-# 🛠️ devops
+# 🛠️ muse-devops — Infrastructure & Reliability Department
 
 The infrastructure and reliability department head: one skill, eleven modes — hosting, cicd, domains, cloudflare, security, monitoring, incident, preview, edge-mesh, audit, ci-diagnosis. Reproducible deploys, edge compute, and Zero Trust security.
 
@@ -45,4 +45,4 @@ Deploy our API to Cloudflare Workers with Pages frontend, strict SSL, and Zero T
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

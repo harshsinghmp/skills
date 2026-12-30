@@ -6,11 +6,11 @@ argument-hint: "[onboard|abandon|nurture|winback|deliverability|sms|contacts|aud
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 47
   aliases: ["flows", "customer-flows", "lifecycle-flows", "email-flows", "retention-flows", "customer-journeys", "crm"]
   suggested_skills: ["muse-content", "muse-webdev", "muse-brand", "muse-analytics", "muse-growth", "muse-accounts"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-content", "muse-webdev", "muse-brand", "muse-analytics", "muse-growth", "muse-accounts"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-content", "muse-webdev", "muse-brand", "muse-analytics", "muse-growth", "muse-accounts"]
     primary_triggers: ["manage crm", "build flow", "welcome sequence", "abandoned cart flow", "email flows", "customer journeys", "deliverability audit", "spf dkim setup", "sms triggers", "audience segmentation"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 📬 crm — Customer Relationship & Event-Driven Marketing Flows
+# 📬 muse-crm — Customer Relationship & Event-Driven Marketing Flows
 
 One unified department for client customer management and automated behavioral flows. Unifies the customer database (contacts, properties, RFM tiers, segments) with automated event-driven journeys (welcome onboarding, abandoned cart rescue, educational nurture, churn win-back, DNS deliverability infrastructure, and SMS notifications). Governed jointly by **Sol** (event triggers, webhook payloads, deliverability DNS) and **Jasper** (journey pacing, sequence psychology, high-converting copy).
 

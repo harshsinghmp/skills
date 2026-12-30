@@ -1,4 +1,4 @@
-# 🗂️ ops
+# 🗂️ muse-ops — Agency Operations Department
 
 The agency operations department head: one skill, sixteen modes — onboarding, proposal, sow, sku, milestone, shape, retro, multi-client, vault, contracts, vendor, obsidian, legal, audit, meeting-notes, product-marketing-template. Clean intake, written scope, productized SKU packaging, shaped asks, tracked delivery, honest retrospectives, client context vault isolation, and Obsidian PKM vault automation.
 
@@ -54,4 +54,4 @@ Structure our Obsidian client vault with wikilinks, callouts, and frontmatter pr
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

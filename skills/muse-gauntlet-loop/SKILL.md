@@ -6,15 +6,15 @@ argument-hint: "[gauntlet|quality-loop|refine]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: quality-review
+category: quality
 metadata:
   skill_orchestration:
     pre: ["muse-code-review"]
     post: ["muse-git"]
     optional: ["muse-secretary"]
-  category: quality-review
+  category: quality
   priority: 9
   aliases: ["gauntlet","quality-loop","verification-loop","gauntlet-loop"]
   suggested_skills: ["muse-code-review","refactor-ui","muse-secretary","muse-git"]
@@ -24,14 +24,14 @@ metadata:
     suggested_skills: [muse-code-review, refactor-ui, muse-secretary, muse-git]
     requires_tools: [bash, view_file, write_to_file, replace_file_content, run_command]
   openclaw:
-    category: quality-review
+    category: quality
     suggested_skills: [muse-code-review, refactor-ui, muse-secretary, muse-git]
     primary_triggers: ["run gauntlet","start quality loop","adversarial refinement","bounded iteration loop"]
     requires_tools: [bash, view_file, write_to_file, replace_file_content, run_command]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🛡️ Gauntlet Loop — Bounded Multi-Agent Quality Improvement Loop
+# 🛡️ muse-gauntlet-loop — Bounded Multi-Agent Quality Improvement Loop
 
 > A deterministic, bounded quality improvement loop that eliminates infinite token burns, self-grading delusions, and regression churn. Deploys an unyielding, 4-role protocol (Freeze → Build → Fresh Critic → Automated Gate → Integrator) with hard mathematically enforced termination boundaries, OWASP security header verification, and multi-viewport visual regression gates.
 
@@ -61,7 +61,7 @@ Execute this skill when:
 Do NOT use this skill when:
 - The task is a trivial one-liner fix or typo correction (use direct editing).
 - The task is exploratory research without a concrete deliverable (use research subagent).
-- Task dependencies are heavily coupled and unsplit (run [`coupling-router`](../../context-orchestration/coupling-router/SKILL.md) first).
+- Task dependencies are heavily coupled and unsplit (run [`coupling-router`](../../context/coupling-router/SKILL.md) first).
 
 ---
 

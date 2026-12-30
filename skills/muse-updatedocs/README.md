@@ -1,4 +1,4 @@
-# 📚 `updatedocs` Skill
+# 📚 muse-updatedocs — Project-Wide Documentation Synchronization, Drift Detection & Governance Engine
 
 > Project-Wide Documentation Synchronization, Drift Detection & Governance Engine.
 

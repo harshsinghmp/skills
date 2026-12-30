@@ -54,7 +54,7 @@ const REPO_ROOT = resolve(SCRIPT_DIR, "../../..");
 function resolveTemplatesDir(): string {
   const sibling = join(SCRIPT_DIR, "../muse-updateagents/templates");
   if (existsSync(sibling)) return sibling;
-  const fromRepo = join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates");
+  const fromRepo = join(REPO_ROOT, "skills/core/muse-updateagents/templates");
   if (existsSync(fromRepo)) return fromRepo;
   const legacy = join(REPO_ROOT, "muse-updateagents/templates");
   if (existsSync(legacy)) return legacy;
@@ -63,7 +63,7 @@ function resolveTemplatesDir(): string {
 const TEMPLATES_DIR = resolveTemplatesDir();
 
 function installAgentExcludes(targetDir: string): boolean {
-  const script = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
+  const script = join(REPO_ROOT, "skills/core/muse-updateagents/scripts/updateagents.ts");
   if (!existsSync(script)) return false;
   const result = spawnSync("bun", [script, targetDir, "--install-excludes"], { encoding: "utf8" });
   return result.status === 0;
@@ -991,7 +991,7 @@ function provisionClientOnboardingDocs(
 async function compileClientBrandDocs(targetDir: string, briefPath: string, dryRun: boolean): Promise<string[]> {
   if (dryRun) return [];
   try {
-    const { compileIntake } = await import("../../../agency-delivery/brand/scripts/intake-compiler");
+    const { compileIntake } = await import("../../../agency/brand/scripts/intake-compiler");
     const result = await compileIntake(targetDir, { briefPath, dryRun: false, force: true });
     return result.filesWritten.map((file) => relative(targetDir, file));
   } catch (error) {
@@ -3579,6 +3579,27 @@ async function main() {
         }
       }
     }
+  }
+
+  // 1.5a Seed Design Contract from muse-design starter (upstream brand templates stay untouched)
+  const designContractSrc = join(REPO_ROOT, "skills/design/muse-design/templates/design-contract.json");
+  const designContractDest = join(brandDest, "design-contract.json");
+  if (existsSync(designContractSrc) && (!existsSync(designContractDest) || isForce)) {
+    if (!isDryRun) {
+      let starter: Record<string, unknown>;
+      try {
+        starter = JSON.parse(readFileSync(designContractSrc, "utf8")) as Record<string, unknown>;
+      } catch (error) {
+        throw new Error(
+          `Invalid muse-design starter contract at ${designContractSrc}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+      const today = new Date().toISOString().split("T")[0];
+      starter.name = `${projectName} Design Contract`;
+      starter.updated = today;
+      writeFileSync(designContractDest, `${JSON.stringify(starter, null, 2)}\n`, "utf8");
+    }
+    console.log("  ✅ Provisioned: `./.agents/brand/design-contract.json` starter contract");
   }
 
   // 1.5b Copy Project-Scoped Skills (.agents/skills/oklch-skill)
@@ -6725,7 +6746,7 @@ set -e
 echo "🛡️ Vibeguard: Inspecting staged files for secrets..."
 
 # 1. Block staged .env files
-STAGED_ENV=$(git diff --cached --name-only 2>/dev/null | (rg -E '^(\\.env|\\.env\\.local|\\.env\\.production)$' 2>/dev/null || grep -E '^(\\.env|\\.env\\.local|\\.env\\.production)$') || true)
+STAGED_ENV=$(git diff --cached --name-only 2>/dev/null | (rga '^(\\.env|\\.env\\.local|\\.env\\.production)$' 2>/dev/null || rg '^(\\.env|\\.env\\.local|\\.env\\.production)$' 2>/dev/null || grep -E '^(\\.env|\\.env\\.local|\\.env\\.production)$') || true)
 if [ -n "$STAGED_ENV" ]; then
   echo "❌ FATAL: Attempted to commit real environment file: $STAGED_ENV"
   echo "💡 Rule: Only .env.example should be committed. Keep .env in .gitignore."
@@ -7573,7 +7594,7 @@ input, button, textarea, select {
 - **Type Safety**: Pinned compiler checks with \`noEmit\` (\`${typecheckCmd}\`).
 
 ## 4. Modern Tool Primacy
-- Call installed modern CLI tools explicitly: \`rg\` > \`grep\`, \`fd\` > \`find\`, \`bat\` > \`cat\`, \`eza\` > \`ls\`, \`sd\` > \`sed\`.
+- Call installed modern CLI tools explicitly: \`rga\` > \`rg\` > \`grep\`, \`fd\` > \`find\`, \`bat\` > \`cat\`, \`eza\` > \`lsd\` > \`ls\`, \`sd\` > \`sed\`.
 - Agent subshells contain no shell aliases; always use exact binary names with legacy fallbacks.
 `;
 
@@ -7845,6 +7866,7 @@ input, button, textarea, select {
 - Progressive Disclosure DOX container active with 13 modular standards, brand token baseline, and cognitive memory.
 - Client intake brief provisioned at \`./Client-Intake/00-Intake-Brief.md\`.
 - Client content map provisioned at \`./.agents/brand/CONTENT_MAP.md\` (zero-hardcoded-strings contract).
+- Starter design contract provisioned at \`./.agents/brand/design-contract.json\` (validate before styling with \`skills/design/muse-design/scripts/design-contract.ts\`; revise it against the chosen palette before the first UI build).
 ${clientOnboardingEnabled ? `- Client onboarding captured for **${clientOnboarding.brandName || clientOnboarding.clientLegalName}** (${clientOnboarding.status}), engagement \`${clientOnboarding.engagement || "n/a"}\`, SLA \`${clientOnboarding.slaTier || "n/a"}\`; docs in \`./Client-Intake/\` and \`./start-here.md\` were generated from those answers.` : "- Intake docs are produced by the AI agent from the brief after employee answers."}
 
 ## 2. Live Deliverables & Key Artifacts

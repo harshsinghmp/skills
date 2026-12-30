@@ -114,7 +114,7 @@ Core Capabilities:
       --check-points        Read-only CI gate: exit 1 when points are pending or HEAD moved past the watermark
       --whats-new           Print shipped/complete points grouped for developer, user, or agent (--audience)
       --mark <id|sha>       Mark a point's audience coverage as documented (pair with --audience/--docs)
-      --audience <name>     developer | user | agent | all (default: all)
+      --audience <name>     developer | user | agent | all (comma-separated allowed; default: all)
       --docs <list>         Comma-separated doc paths that document the point (used with --mark)
       --evidence <phrase>   Quote a phrase that must appear in a --docs file (required with --mark)
       --release <tag>       Mark every complete point as shipped in the given release tag
@@ -158,12 +158,9 @@ export function findFiles(
     ".agents/archive",
     ".agents/artifacts",
     ".agents/reports",
-    // Historical snapshots are frozen artifacts, not live documentation: their
-    // relative links were correct against the tree as it stood at capture
-    // time (e.g. the pre-v6 flat skill layout) and must not be "repaired"
-    // against today's paths. Classified HISTORICAL under the updatedocs
-    // ownership model — audited, never rewritten.
-    "docs/README-v5.0.0.md",
+    // Historical snapshots/archives, when present, are frozen artifacts, not
+    // live documentation; their relative links must not be "repaired" against
+    // today's paths.
   ],
 ): string[] {
   const results: string[] = [];
@@ -688,12 +685,26 @@ export function syncDocumentationPoints(targetDir: string, options: LedgerSyncOp
     user: buildDocCorpus(targetDir, "user"),
     agent: buildDocCorpus(targetDir, "agent"),
   };
+  const agentContextDir = join(targetDir, ".agents", "context");
+  const hasLocalAgentContext =
+    existsSync(agentContextDir) && readdirSync(agentContextDir).some((entry) => /\.(md|mdx|txt)$/i.test(entry));
 
   for (const point of ledger.points) {
     for (const audience of Object.keys(point.audiences) as AudienceName[]) {
       const coverage = point.audiences[audience];
       if (!coverage.required || coverage.manual) continue;
       const detected = detectAudienceCoverage(corpora[audience], point, audience);
+      // Preserve recorded agent coverage whose evidence lives solely in local-only
+      // .agents/context/ files when this checkout lacks local .agents/context/ docs
+      // (absent directory, empty directory, or non-doc files only).
+      const backedByAbsentLocalContext =
+        detected.status === "pending" &&
+        audience === "agent" &&
+        !hasLocalAgentContext &&
+        (coverage.status === "documented" || coverage.status === "verified") &&
+        coverage.docs.length > 0 &&
+        coverage.docs.every((doc) => doc.replaceAll("\\", "/").startsWith(".agents/context/"));
+      if (backedByAbsentLocalContext) continue;
       point.audiences[audience] = detected;
     }
   }
@@ -788,10 +799,36 @@ export function checkDocumentationPoints(targetDir: string): {
   };
 }
 
+const VALID_AUDIENCES = new Set<AudienceName>(["developer", "user", "agent"]);
+
+function parseMarkAudiences(raw: string): { ok: true; audiences: AudienceName[] } | { ok: false; message: string } {
+  const tokens = raw
+    .split(",")
+    .map((entry) => entry.trim().toLowerCase())
+    .filter(Boolean);
+  if (tokens.length === 0) {
+    return {
+      ok: false,
+      message: "Invalid --audience value: empty. Valid options: developer, user, agent, all (comma-separated allowed).",
+    };
+  }
+  const invalid = tokens.filter((token) => token !== "all" && !VALID_AUDIENCES.has(token as AudienceName));
+  if (invalid.length > 0) {
+    return {
+      ok: false,
+      message: `Invalid --audience value(s): ${invalid.join(", ")}. Valid options: developer, user, agent, all (comma-separated allowed).`,
+    };
+  }
+  if (tokens.includes("all")) {
+    return { ok: true, audiences: ["developer", "user", "agent"] };
+  }
+  return { ok: true, audiences: [...new Set(tokens as AudienceName[])] };
+}
+
 export function markDocumentationPoint(
   targetDir: string,
   idOrCommit: string,
-  audience: AudienceName | "all" = "all",
+  audience: AudienceName | "all" | string = "all",
   docs: string[] = [],
   evidence = "",
 ): { ok: boolean; message: string } {
@@ -802,6 +839,10 @@ export function markDocumentationPoint(
     (candidate) => candidate.id.toLowerCase() === key || candidate.commit.startsWith(key),
   );
   if (!point) return { ok: false, message: `No documentation point matches "${idOrCommit}".` };
+
+  const parsedAudiences = parseMarkAudiences(audience);
+  if (!parsedAudiences.ok) return parsedAudiences;
+  const audiences = parsedAudiences.audiences;
 
   const phrase = evidence.trim();
   if (docs.length === 0 || phrase === "") {
@@ -819,7 +860,6 @@ export function markDocumentationPoint(
     return { ok: false, message: `--evidence "${phrase}" was not found in ${docs.join(", ")}.` };
   }
 
-  const audiences: AudienceName[] = audience === "all" ? ["developer", "user", "agent"] : [audience];
   for (const name of audiences) {
     const coverage = point.audiences[name];
     if (!coverage.required) continue;
@@ -946,7 +986,7 @@ export function installLedgerHook(targetDir: string): { ok: boolean; hookPath: s
   const end = "# <<< updatedocs ledger <<<";
   const block = `${start}
 if command -v bun >/dev/null 2>&1; then
-  for p in "skills/core-engine/muse-updatedocs/scripts/updatedocs.ts" ".agents/skills/muse-updatedocs/scripts/updatedocs.ts" "$HOME/.agents/skills/muse-updatedocs/scripts/updatedocs.ts"; do
+  for p in "skills/core/muse-updatedocs/scripts/updatedocs.ts" ".agents/skills/muse-updatedocs/scripts/updatedocs.ts" "$HOME/.agents/skills/muse-updatedocs/scripts/updatedocs.ts"; do
     if [ -f "$p" ]; then bun "$p" . --ledger >/dev/null 2>&1 || true; break; fi
   done
 fi
@@ -1388,22 +1428,40 @@ export function verifyCodeSnippets(targetDir: string): { tested: number; valid: 
           });
         }
       } else {
-        // Basic syntax check for JS/TS: ensure braces & parentheses balance
-        const openBraces = (code.match(/\{/g) || []).length;
-        const closeBraces = (code.match(/\}/g) || []).length;
-        const openParens = (code.match(/\(/g) || []).length;
-        const closeParens = (code.match(/\)/g) || []).length;
-
-        if (openBraces !== closeBraces || openParens !== closeParens) {
-          errors.push({
-            file: relative(targetDir, file),
-            language: lang,
-            code: code.slice(0, 80),
-            valid: false,
-            error: `Unbalanced syntax: braces ({: ${openBraces}, }: ${closeBraces}), parens ((: ${openParens}, ): ${closeParens})`,
-          });
-        } else {
+        // Parse real JS/TS syntax with Bun.Transpiler first so regex literals,
+        // template strings, and comments never cause false-positive imbalances.
+        const loader = lang === "ts" || lang === "typescript" ? "tsx" : "jsx";
+        let parsed = false;
+        try {
+          new Bun.Transpiler({ loader }).transformSync(code.trimStart());
+          parsed = true;
+        } catch {
+          // Incomplete doc fragments (e.g., ellipses) fall back to balance check.
+        }
+        if (parsed) {
           valid++;
+        } else {
+          // Strip comments and quoted strings before fallback balance counting.
+          const stripped = code
+            .replace(/\/\*[\s\S]*?\*\//g, "")
+            .replace(/\/\/[^\n]*/g, "")
+            .replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g, "");
+          const openBraces = (stripped.match(/\{/g) || []).length;
+          const closeBraces = (stripped.match(/\}/g) || []).length;
+          const openParens = (stripped.match(/\(/g) || []).length;
+          const closeParens = (stripped.match(/\)/g) || []).length;
+
+          if (openBraces !== closeBraces || openParens !== closeParens) {
+            errors.push({
+              file: relative(targetDir, file),
+              language: lang,
+              code: code.slice(0, 80),
+              valid: false,
+              error: `Unbalanced syntax: braces ({: ${openBraces}, }: ${closeBraces}), parens ((: ${openParens}, ): ${closeParens})`,
+            });
+          } else {
+            valid++;
+          }
         }
       }
       match = codeBlockRegex.exec(content);
@@ -2052,7 +2110,7 @@ export function generateHtmlWorkReport(
     <header>
       <div>
         <h1>Executive Delivery Report</h1>
-        <p>Project: <strong>${escapeHtml(pName)}</strong> | Agency Delivery Lead</p>
+        <p>Project: <strong>${escapeHtml(pName)}</strong> | Agency Lead</p>
       </div>
       <div>
         <span class="badge">${badge}</span>

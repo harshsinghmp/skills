@@ -6,11 +6,11 @@ argument-hint: "[hosting|cicd|domains|cloudflare|security|monitoring|incident|pr
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 32
   aliases: ["infrastructure", "reliability", "sre", "deployment", "hosting", "cicd", "platform", "cloudflare", "devops-engineer", "wrangler", "living-deliverables", "devops"]
   suggested_skills: ["muse-git", "muse-webdev", "muse-automation", "muse-code-review"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-git", "muse-webdev", "muse-automation", "muse-code-review"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-git", "muse-webdev", "muse-automation", "muse-code-review"]
     primary_triggers: ["deploy this", "set up hosting", "ci/cd pipeline", "configure domain", "dns", "cloudflare", "cloudflare workers", "devops engineer", "harden security", "add monitoring", "incident postmortem", "wrangler", "living deliverable", "workerd preview", "client review link"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🛠️ devops — Infrastructure & Reliability Department
+# 🛠️ muse-devops — Infrastructure & Reliability Department
 
 One head skill for infrastructure. Make deploys boring: reproducible, reversible, observable. Every environment is code, every change is reviewable, every outage teaches. Reliability is a budget, not a slogan — measure it, spend it deliberately, and protect the user's trust above all.
 
@@ -102,8 +102,8 @@ Rule: the simplest target that meets the SLA. Cargo-culting Kubernetes for a bro
 
 ### Dockerfile & Container Optimization Tooling
 
-- **Audit Dockerfile**: `bun skills/agency-delivery/muse-devops/scripts/docker-audit.ts --audit [Dockerfile|dir] [--json]`
-- **Scaffold Hardened Dockerfile**: `bun skills/agency-delivery/muse-devops/scripts/docker-audit.ts --scaffold <nextjs|node|bun>`
+- **Audit Dockerfile**: `bun skills/agency/muse-devops/scripts/docker-audit.ts --audit [Dockerfile|dir] [--json]`
+- **Scaffold Hardened Dockerfile**: `bun skills/agency/muse-devops/scripts/docker-audit.ts --scaffold <nextjs|node|bun>`
 
 
 ---

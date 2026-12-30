@@ -6,11 +6,11 @@ argument-hint: "[dispatch|orchestration|onboard|socratic-adversarial-gate|staff-
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: context-orchestration
+category: context
 metadata:
-  category: context-orchestration
+  category: context
   priority: 13
   aliases: ["secretary-controller","staff-controller","approval-gate","agency-dispatcher","chief-of-staff","session-router","secretary"]
   suggested_skills: ["muse-evidence-ledger","muse-coupling-router","muse-gauntlet-loop","muse-code-review"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: [muse-evidence-ledger, muse-coupling-router, muse-gauntlet-loop, muse-code-review]
     requires_tools: [bash, view_file, write_to_file, replace_file_content]
   openclaw:
-    category: context-orchestration
+    category: context
     suggested_skills: [muse-evidence-ledger, muse-coupling-router, muse-gauntlet-loop, muse-code-review]
     primary_triggers: ["prepare staff packet","executive memo","request approval hash","socratic review","dispatch subagent with teachback","review delegated work","replan invalidated plan","orient briefing","session handover","dispatch wave","task ledger status","agency dispatch","session launch","triage request","onboard identity","setup agent profile","morning briefing"]
     requires_tools: [bash, view_file, write_to_file, replace_file_content]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 📑 Secretary Controller — Evidence-Grounded Staff-Work Controller & Agency Dispatcher
+# 📑 muse-secretary — Evidence-Grounded Staff-Work Controller & Agency Dispatcher
 
 > Controls high-stakes staff work and universal agency dispatch. On session launch or intake, triages requests against 46 canonical departments, maps the governing Council Lead (**Sol**, **Jasper**, **Crew**, **Nexus**), and loads only the required mode playbook. Enforces the iron doctrine of *Judgment, not authority*: agents synthesize evidence, stress-test proposals through a mandatory Socratic adversarial challenge (3-prong devil's advocate), preserve contradictions and uncertainties, and halt at an unyielding cryptographic single-use SHA-256 hash approval gate before committing any real-world changes.
 
@@ -117,7 +117,7 @@ The directory in `references/dispatch.md` is the router; the agent is the one ap
 5. **Nothing fits** → ask one question instead of guessing.
 6. **State the route** as `department:mode` before starting.
 
-`bun skills/context-orchestration/muse-secretary/scripts/secretary.ts --triage "<request>"` remains available as a deterministic fallback for scripts, CI, and non-agent callers — it is not the preferred path when an agent is present.
+`bun skills/context/muse-secretary/scripts/secretary.ts --triage "<request>"` remains available as a deterministic fallback for scripts, CI, and non-agent callers — it is not the preferred path when an agent is present.
 
 ### Delegation Control Gates (subagent dispatch)
 
@@ -250,9 +250,9 @@ On resume, load this file first and restore minimum awareness before accepting n
 ## 🧠 Memory Engine Dual-Scope Interop
 
 Secretary orchestration operates under Muse Memory's dual-scope architecture:
-- **Global User Truth**: Loaded on session start from `~/.memory/USER.md` via `get_context(query=...)` to ground agency council leads (Sol, Jasper, Crew, Nexus).
+- **Global User Truth**: Loaded on session start from `~/.memory/USER.md` via `memory_context(action="session", query=...)` to ground agency council leads (Sol, Jasper, Crew, Nexus).
 - **Local Project Constraints**: Read and write local project invariants to `./.memory/` and `CURRENT.md` (or `.agents/context/current.md`).
-- **No Direct YAML Mutation**: Strictly prohibits modifying internal raw YAML or cognitive memory files directly. Always invokes MCP tools (`memory_capture`, `search`, `get_context`) or sovereign CLI commands.
+- **No Direct YAML Mutation**: Strictly prohibits modifying internal raw YAML or cognitive memory files directly. Always invokes MCP tools (`memory_capture`, `memory_context` with `action="search"` / `action="session"`) or sovereign CLI commands.
 
 ## Pitfalls
 

@@ -1,16 +1,16 @@
 ---
 name: muse-brand
 aliases: ["brand-onboarding", "client-intake", "brand-research", "brand-dossier", "sales-pipeline", "brand-lifecycle", "client-offboarding", "cross-border-ecommerce", "amazon-operations", "marketplace-operations", "brand"]
-description: "Client and brand lifecycle engine: comprehensive brand intake, autonomous web research, sales pipeline qualification, ad and payment account access, cross-department brief synthesis, cross-border e-commerce operations, offboarding, brand asset fencing/font auditing, and multimodal story engine genesis — routed through eleven modes. Use when onboarding a new client or brand, scraping brand assets and web signals, qualifying sales leads, gathering ad account and payment credentials, synthesizing cross-department briefs, scaling cross-border e-commerce, generating brand narrative archetypes and OKLCH story matrices, auditing brand asset fencing and font licenses, offboarding an account, or auditing brand readiness checklists. Not for designing brand marks (design) or negotiating contracts (ops)."
+description: "Client and brand lifecycle engine: comprehensive brand intake, autonomous web research, sales pipeline qualification, ad and payment account access, cross-department brief synthesis, cross-border e-commerce operations, offboarding, brand asset fencing/font auditing, and multimodal story engine genesis — routed through eleven modes. Use when onboarding a new client or brand, scraping brand assets and web signals, qualifying sales leads, gathering ad account and payment credentials, synthesizing cross-department briefs, scaling cross-border e-commerce, generating brand narrative archetypes and OKLCH story matrices, auditing brand asset fencing and font licenses, offboarding an account, or auditing brand readiness checklists. Not for designing brand marks (muse-design) or negotiating contracts (muse-ops)."
 argument-hint: "[intake|research|pipeline|accounts-access|brief|ecommerce|offboard|assets|story-engine|audit|persona]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 46
   aliases: ["brand-onboarding", "client-intake", "brand-research", "brand-dossier", "sales-pipeline", "brand-lifecycle", "client-offboarding", "cross-border-ecommerce", "amazon-operations", "marketplace-operations", "brand"]
   suggested_skills: ["muse-design", "muse-webdev", "muse-content", "muse-paidads", "muse-ops", "muse-client-comms", "muse-accounts"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-design", "muse-webdev", "muse-content", "muse-paidads", "muse-ops", "muse-client-comms", "muse-accounts"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-design", "muse-webdev", "muse-content", "muse-paidads", "muse-ops", "muse-client-comms", "muse-accounts"]
     primary_triggers: ["onboard new client", "brand intake", "scrape brand", "sales pipeline", "lead qualification", "ad account access", "client offboarding", "brand brief", "brand audit", "cross-border ecommerce", "amazon operations", "tiktok shop"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🏷️ brand — Client & Brand Lifecycle Department
+# 🏷️ muse-brand — Client & Brand Lifecycle Department
 
 One unified department for client and brand lifecycle management. Every agency engagement begins and ends here. It drives end-to-end sales pipeline progression, conducts comprehensive brand discovery and autonomous web intelligence, audits ad account and payment access, translates raw brand truth into tailored cross-department briefs (`design`, `webdev`, `content`, `paidads`, `qa-launch`), audits brand readiness with interactive clarification questions, and governs graceful offboarding.
 

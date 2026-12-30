@@ -3,7 +3,7 @@
 > **Operating Role**: Nexus (Technical Director) & Sol (Product Architect)  
 > **Direct Triggers**: "zero trust", "spiffe", "spire", "subagent attestation", "mtls", "capability scope", "least privilege", "tamper evident audit"  
 > **Core Directives**: ZTR-001 through ZTR-004  
-> **Primary Tooling**: `skills/quality-review/muse-security/scripts/zero-trust.ts`
+> **Primary Tooling**: `skills/quality/muse-security/scripts/zero-trust.ts`
 
 The `zero-trust` mode establishes cryptographic identity attestation, fine-grained capability isolation, and mutual TLS (mTLS) for all autonomous AI subagents operating within the agency ecosystem. Under zero-trust architecture, no subagent or process is trusted by default—every invocation requires a verifiable SPIFFE Verifiable Identity Document (SVID), scoped permission limits, and cryptographic audit logging.
 
@@ -63,13 +63,13 @@ flowchart TD
 
 1. **Issue SVID Token**:
    ```bash
-   bun skills/quality-review/muse-security/scripts/zero-trust.ts --attest --role sol
+   bun skills/quality/muse-security/scripts/zero-trust.ts --attest --role sol
    ```
 2. **Execute Capability Check**: Pass requested tool or file path through `ZeroTrustEngine.validateCapability()`.
 3. **Verify Inter-Agent mTLS**: Authenticate client and server SVIDs prior to executing RPC requests.
 4. **Audit Chain Verification**:
    ```bash
-   bun skills/quality-review/muse-security/scripts/zero-trust.ts --audit-chain
+   bun skills/quality/muse-security/scripts/zero-trust.ts --audit-chain
    ```
 
 All commands accept `--json` for machine-readable output. `--verify-mtls --role sol --peer-role nexus` runs the mutual-TLS handshake check, and `--demo` replays the built-in walkthrough. `--attest` and `--verify-mtls` exit non-zero when the role is missing; `--ttl` is capped at 60 minutes.

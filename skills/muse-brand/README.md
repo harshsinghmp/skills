@@ -1,4 +1,4 @@
-# brand
+# 🏷️ muse-brand — Client & Brand Lifecycle Department
 
 Client and brand lifecycle engine: comprehensive brand intake, autonomous web research, sales pipeline qualification, ad and payment account access, cross-department brief synthesis, cross-border e-commerce operations, offboarding, brand asset fencing/font auditing, and multimodal story engine genesis — routed through eleven modes.
 

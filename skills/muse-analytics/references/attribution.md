@@ -26,6 +26,11 @@ An attribution analysis: channel/touchpoint contribution under the chosen model(
 10. Triangulate with self-reported attribution ("How did you hear about us?" at conversion) — the out-of-model check for dark social and word-of-mouth tracking cannot see.
 11. Fix one system as the conversion count of record (usually CRM/backend); never sum platform-reported numbers — de-dupe claimants against the record. Split branded vs non-branded search before judging top-of-funnel.
 12. Harden the first-party build track (source: marketingskills `attribution` Pillar B SKILL.md; Pillar A models/MTA/MMM/incrementality already covered above): audit the identify() gap first; stitch third-party-domain journeys with a capture-phase link decorator that smuggles the anon distinct_id via metadata passthrough, then fires a $identify merge plus the conversion event on webhook; fail closed on anonymity (reject @-style IDs); hold a referrer-exclusion list (OAuth/checkout/self/localhost); keep one single-project cookie across subdomains; write source + confidence + basis back to the CRM with Paid-vs-Organic split and account roll-up.
+13. **AI-Search Referral & ROI Attribution** (zero-cost track shared with `muse-seo:aeo`):
+    - **GA4 / Plausible / PostHog regex**: match AI referrers (`chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai`) and `utm_source` (`chatgpt.com|openai`) tied to signups, demos, or checkout conversions.
+    - **Server-log live fetches**: grep `ChatGPT-User|Perplexity-User|Claude-User|MistralAI-User` to see which pages live user prompts fetch (separate from passive indexing bots).
+    - **Self-reported field for dark/zero-referrer AI traffic**: add `"ChatGPT / AI assistant"` + free-text input to signup/demo forms to capture Google AI Mode and zero-referrer assistant clicks.
+    - **Real-ROI realism**: AIO-cited CTR averages `~1.3%–2.4%`, so judge AI-search channels by prompt share, branded search lift, and conversion value — never raw impression counts (see `muse-seo:gsc` for post-`num=100` GSC impression shifts).
 
 ## Quality gate
 
@@ -39,9 +44,16 @@ An attribution analysis: channel/touchpoint contribution under the chosen model(
  - [ ] Self-reported input collected at conversion; one count-of-record fixed, platforms de-duped against it; branded/non-branded split.
  - [ ] First-party track hardened (identify-gap audited, cross-domain stitch via decorator+$identify merge, anonymity fail-closed, exclusions + single cookie, CRM write-back with confidence).
 
+## Growth pipeline attribution defaults
+
+- Match lookback to sales cycle: 90 days SMB, 180 days mid-market, 365 days enterprise; keep click and view windows separate.
+- Model by stage: first-touch pre-revenue, U-shaped at $1–5M, W-shaped at $5–20M; revisit quarterly.
+- Tag agent/AI-SDR touches with `source=AI-SDR` so agent-led pipeline remains visible; pair with self-reported attribution and one system-of-record count.
+- Click-ID/UTM capture and conversion tag plumbing belong in `gtm:conversions`; this mode owns the model choice, limits, and budget recommendation.
+
 ## Routing
 
-- Event-definition or UTM/tagging fixes → tracking mode; spend shifts → paidads audit mode.
+- Event-definition or UTM/tagging fixes → tracking mode; click-ID/conversion tag plumbing → `gtm:conversions`; spend shifts → paidads audit mode; AI visibility prompt scoring & rerun diffs → `muse-seo` (`aeo` mode); GSC impression diagnostics → `muse-seo` (`gsc` mode).
 
 ## Sources
 

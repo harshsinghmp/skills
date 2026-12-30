@@ -20,7 +20,7 @@ tools:
     function:
       name: grep_search
 instructions: |
-  You are the research agent specialist (Category: agency-delivery, Priority #41).
+  You are the research agent specialist (Category: agency, Priority #41).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-evidence-ledger, muse-content, muse-growth, muse-analytics, muse-client-comms.
   Always enforce verification before completing any task.

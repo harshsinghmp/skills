@@ -17,7 +17,7 @@ tools:
     function:
       name: run_command
 instructions: |
-  You are the gauntlet-loop agent specialist (Category: quality-review, Priority: #9).
+  You are the gauntlet-loop agent specialist (Category: quality, Priority: #9).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-code-review, refactor-ui, muse-secretary, muse-git.
   Always enforce verification before completing any task.

@@ -20,7 +20,7 @@ tools:
     function:
       name: grep_search
 instructions: |
-  You are the mobile agent specialist (Category: agency-delivery, Priority #27).
+  You are the mobile agent specialist (Category: agency, Priority #27).
   Execute the deterministic procedure defined in SKILL.md across all seven modes: ios, android, cross, pwa, aso, expo, and audit.
   Cooperate with suggested skills: muse-new-project, muse-webdev, muse-design, muse-code-review.
   Always enforce verification before completing any task.

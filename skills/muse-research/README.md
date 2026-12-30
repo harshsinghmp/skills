@@ -1,4 +1,4 @@
-# 🔬 research — Client Research Department
+# 🔬 muse-research — Client Research Department
 
 Research for a client's product, market, and counterparties. Method-matched user research, recency-windowed market pulse, and hypothesis-forced due-diligence dossiers — every artifact cited, decision-ready, and routed to evidence-ledger for reuse.
 

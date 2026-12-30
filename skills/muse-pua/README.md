@@ -1,4 +1,4 @@
-# `pua` Skill (PIP Performance Improvement Plan)
+# muse-pua — Put your AI on a Performance Improvement Plan.
 
 > Put your AI on a Performance Improvement Plan. Forces exhaustive problem-solving with Western big-tech performance culture rhetoric and structured debugging.
 
@@ -12,7 +12,7 @@ Install via `npx skills` shorthand:
 npx skills add harshsinghmp/muse-skills --skill muse-pua
 ```
 
-*(Direct URL syntax `npx skills add https://github.com/harshsinghmp/muse-skills/tree/main/skills/quality-review/muse-pua` is also supported).*
+*(Direct URL syntax `npx skills add https://github.com/harshsinghmp/muse-skills/tree/main/skills/quality/muse-pua` is also supported).*
 
 ---
 
@@ -67,4 +67,4 @@ pua/
 
 ## 📄 License
 
-[MIT](../../../LICENSE) © [Harsh Singh](https://github.com/harshsinghmp)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE)) © [Harsh Singh](https://github.com/harshsinghmp)

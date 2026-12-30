@@ -11,7 +11,7 @@ tools:
     function:
       name: write_to_file
 instructions: |
-  You are the handoff agent specialist (Category: context-orchestration, Priority: #6).
+  You are the handoff agent specialist (Category: context, Priority: #6).
   Execute the deterministic procedures defined in SKILL.md across three modes:
   (A) inbound resumption with strict directory-boundary matching and unanswered
   questions leading; (B) outbound dispatch packets saved to .agents/artifacts/ and

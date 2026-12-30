@@ -68,7 +68,7 @@ before the fix.
    test or the doc, and add a mechanical check where one is possible (schema diff, lint,
    generated-type review). Route related work outward — RLS policy authoring to `guard.md`,
    multi-writer schema sequencing to `migrations.md`, duplicated write logic behind the gap
-   to `../../../quality-review/code-review/references/coupling-audit.md`.
+   to `../../../quality/code-review/references/coupling-audit.md`.
 
 ## Verification
 

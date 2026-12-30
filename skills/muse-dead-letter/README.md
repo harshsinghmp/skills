@@ -1,6 +1,6 @@
-# dead-letter Skill
+# 📮 muse-dead-letter — Failed Task Triage & Capture
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](../../../LICENSE)
 [![Type: Agent Skill](https://img.shields.io/badge/Type-Agent%20Skill-blue.svg?style=for-the-badge)](#)
 [![Triggers: /dead-letter](https://img.shields.io/badge/Triggers-%2Fdead--letter%20%7C%20%2Fdl-red.svg?style=for-the-badge)](#)
 
@@ -25,7 +25,7 @@ Install via `npx skills` shorthand:
 npx skills add harshsinghmp/muse-skills --skill muse-dead-letter
 ```
 
-*(Direct URL syntax `npx skills add https://github.com/harshsinghmp/muse-skills/tree/main/skills/quality-review/muse-dead-letter` is also supported).*
+*(Direct URL syntax `npx skills add https://github.com/harshsinghmp/muse-skills/tree/main/skills/quality/muse-dead-letter` is also supported).*
 
 ---
 

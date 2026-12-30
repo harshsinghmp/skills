@@ -85,7 +85,7 @@ Proposals must define how milestone completion is objectively proven so clients 
 | Milestone | Deliverables | Objective Verification Receipt (DoD) | Payment Tranche |
 | :--- | :--- | :--- | :--- |
 | **Milestone 1: Discovery & Architecture** | - Technical specification & data schema<br>- Interactive Figma UI design tokens<br>- Project OS repository scaffolding | - Approved Figma sign-off link<br>- Clean `bun test` repository build<br>- Signed Architecture Brief | 35% Deposit |
-| **Milestone 2: Core Engineering & CMS** | - Fully responsive page layouts<br>- Dynamic Payload CMS collections<br>- Functional API & form endpoints | - Staging URL deployment on Cloudflare/Vercel<br>- Successful test run receipt (`bun test` green)<br>- Form submission test confirmation | 35% Progress |
+| **Milestone 2: Coreering & CMS** | - Fully responsive page layouts<br>- Dynamic Payload CMS collections<br>- Functional API & form endpoints | - Staging URL deployment on Cloudflare/Vercel<br>- Successful test run receipt (`bun test` green)<br>- Form submission test confirmation | 35% Progress |
 | **Milestone 3: Launch, QA & Handover** | - Production domain cutover<br>- Lighthouse score >= 90 mobile audit<br>- Handover documentation & training video | - Production DNS resolution receipt<br>- Passing Lighthouse audit report<br>- Signed Handover Acceptance Note | 30% Final |
 ```
 

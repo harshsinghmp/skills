@@ -6,11 +6,11 @@ argument-hint: "[check-in|value-note|qbr|review-ask|referral-rebuy|churn-watch|s
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 43
   aliases: ["retention-loop", "client-retention", "renewals", "qbr", "review-ask", "referrals", "retain"]
   suggested_skills: ["muse-growth", "muse-client-comms", "muse-ops", "muse-analytics"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-growth", "muse-client-comms", "muse-ops", "muse-analytics"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-growth", "muse-client-comms", "muse-ops", "muse-analytics"]
     primary_triggers: ["post-delivery follow-up", "check in with client", "quarterly business review", "ask for a review", "referral offer", "churn signals", "client gone quiet"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🔁 retain — Post-Delivery Retention Loop
+# 🔁 muse-retain — Post-Delivery Retention Loop
 
 One head skill for everything after handoff. Delivery wins the project; the loop wins the next one. Cadence runs delivery+7d → monthly note → QBR w/ transcript → review-ask at delight peak → referral/repurchase offer. Churn signals (usage drop, silence >14d) break the cadence and route to `growth` churn mode.
 

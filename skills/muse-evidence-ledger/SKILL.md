@@ -6,11 +6,11 @@ argument-hint: "onboard project, record decision, verify claims, project brief"
 user-invocable: true
 version: 3.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: context-orchestration
+category: context
 metadata:
-  category: context-orchestration
+  category: context
   priority: 14
   aliases: ["claim-ledger","verification-ledger","citation-gate","project-evidence","evidence-tracker","evidence-ledger"]
   suggested_skills: ["muse-secretary","muse-updatedocs","muse-audit","muse-coupling-router","muse-context-anchor","muse-relay","muse-dead-letter","muse-updateagents","muse-coach","muse-periodic-retreat"]
@@ -38,14 +38,14 @@ metadata:
     suggested_skills: [muse-secretary, muse-updatedocs, muse-audit, muse-coupling-router, muse-context-anchor, muse-relay, muse-dead-letter, muse-updateagents, muse-coach, muse-periodic-retreat]
     requires_tools: [bash, view_file, grep, write_to_file, replace_file_content, list_dir]
   openclaw:
-    category: context-orchestration
+    category: context
     suggested_skills: [muse-secretary, muse-updatedocs, muse-audit, muse-coupling-router, muse-context-anchor, muse-relay, muse-dead-letter, muse-updateagents, muse-coach, muse-periodic-retreat]
     primary_triggers: ["verify claims","audit evidence","generate claim ledger","cite sources","missing receipts report","evidence status","project health","record decision","evidence decide","record commitment","evidence commit","evidence onboard","initialize evidence","evidence brief","brief me on this project","context switch","what's the state of this project"]
     requires_tools: [bash, view_file, grep, write_to_file, replace_file_content, list_dir]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode, antigravity]
 ---
 
-# 📜 Evidence Ledger — Persistent Project Evidence Tracking & Claim Verification Gate
+# 📜 muse-evidence-ledger — Persistent Project Evidence Tracking & Claim Verification Gate
 
 > Maintains a single source of truth per project: decisions, client commitments, verified claims, and status facts — all backed by receipts. Enforces the non-negotiable verification doctrine: *"No source, no claim. No verification path, no release."*
 
@@ -75,7 +75,7 @@ Execute this skill when:
 5. **Auditing Technical & Statistical Claims** (`/evidence audit`): Verifying documentation, proposals, or deliverables for ungrounded assertions, hallucinated benchmarks, or missing citations.
 6. **Context-Switching Between Projects** (`/evidence brief`): Generating a structured briefing to quickly understand a project's current factual state before diving in.
 
-7. **Sweeping Commitments & Deadlines** (`/evidence sweep`): Running autonomous sweeps over project artifacts and issues to auto-detect client commitments, 48h clock-stop triggers, and stamp overdue alerts (`bun skills/context-orchestration/muse-evidence-ledger/scripts/commitment-sweep.ts`).
+7. **Sweeping Commitments & Deadlines** (`/evidence sweep`): Running autonomous sweeps over project artifacts and issues to auto-detect client commitments, 48h clock-stop triggers, and stamp overdue alerts (`bun skills/context/muse-evidence-ledger/scripts/commitment-sweep.ts`).
 
 ### Anti-Triggers
 Do NOT use this skill when:
@@ -353,9 +353,9 @@ Entries are separated by horizontal rules (`---`). Superseded entries retain the
 ## 🧠 Memory Engine Dual-Scope Interop
 
 The evidence ledger integrates seamlessly with Muse Memory's dual-scope architecture:
-- **Global User Truth**: Read from `~/.memory/USER.md` via `get_context(query=...)`. Never invent cross-project facts.
+- **Global User Truth**: Read from `~/.memory/USER.md` via `memory_context(action="session", query=...)`. Never invent cross-project facts.
 - **Local Project Constraints**: Read and write project-specific facts to `./.memory/` and `CURRENT.md` (or `.agents/context/current.md`).
-- **No Direct YAML Mutation**: Strictly prohibits modifying internal raw YAML or database files directly. Always invoke MCP tools (`memory_capture`, `search`, `get_context`) or sovereign CLI commands.
+- **No Direct YAML Mutation**: Strictly prohibits modifying internal raw YAML or database files directly. Always invoke MCP tools (`memory_capture`, `memory_context` with `action="search"` / `action="session"`) or sovereign CLI commands.
 
 ## Pitfalls
 

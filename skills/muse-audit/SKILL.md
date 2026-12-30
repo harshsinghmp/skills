@@ -6,15 +6,15 @@ argument-hint: "[Quick|Standard|Deep]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: reflection-maintenance
+category: reflection
 metadata:
   skill_orchestration:
     pre: ["muse-context-anchor"]
     post: ["muse-dead-letter", "muse-updatedocs"]
     optional: ["muse-updateagents", "muse-evidence-ledger"]
-  category: reflection-maintenance
+  category: reflection
   priority: 18
   aliases: ["brain-audit","memory-audit","knowledge-audit","audit"]
   suggested_skills: ["muse-updatedocs","muse-updateagents","muse-evidence-ledger","muse-dead-letter","muse-coach","muse-periodic-retreat"]
@@ -24,14 +24,14 @@ metadata:
     suggested_skills: [muse-updatedocs, muse-updateagents, muse-evidence-ledger, muse-dead-letter, muse-coach, muse-periodic-retreat]
     requires_tools: [bash, view_file, grep, glob, write_to_file, replace_file_content]
   openclaw:
-    category: reflection-maintenance
+    category: reflection
     suggested_skills: [muse-updatedocs, muse-updateagents, muse-evidence-ledger, muse-dead-letter, muse-coach, muse-periodic-retreat]
     primary_triggers: ["audit knowledge base","check markdown dead links","audit memory hygiene","brain audit","fix broken documentation links"]
     requires_tools: [bash, view_file, grep, glob, write_to_file, replace_file_content]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🧠 Brain Audit — Knowledge Hygiene & Referential Integrity Auditor
+# 🧠 muse-audit — Knowledge Hygiene & Referential Integrity Auditor
 
 > Systematically audits agent memory banks, `.agents/context/`, `.memory/wiki/`, and documentation trees. Detects dead markdown links, broken symbol references, orphaned memory notes, leaked credentials, and stale contradictory statements — then closes the loop: severity-routed remediation, re-verification, and routing of unresolved findings to companion skills, reported step by step throughout.
 

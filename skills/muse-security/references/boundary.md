@@ -64,17 +64,17 @@ The boundary audit CLI provides deterministic verification for CI pipelines, pre
 ### Usage:
 ```bash
 # Full boundary audit of the current workspace
-bun skills/quality-review/muse-security/scripts/boundary-audit.ts
+bun skills/quality/muse-security/scripts/boundary-audit.ts
 
 # Audit specific workspace directory
-bun skills/quality-review/muse-security/scripts/boundary-audit.ts --path ./projects/client-a
+bun skills/quality/muse-security/scripts/boundary-audit.ts --path ./projects/client-a
 
 # Emit machine-readable JSON report
-bun skills/quality-review/muse-security/scripts/boundary-audit.ts --json
+bun skills/quality/muse-security/scripts/boundary-audit.ts --json
 
 # All boundary invariants (symlink, permission, worktree, process, tenant) run by default;
 # filter the machine-readable report instead of selecting checks
-bun skills/quality-review/muse-security/scripts/boundary-audit.ts --json
+bun skills/quality/muse-security/scripts/boundary-audit.ts --json
 ```
 
 ---
@@ -84,7 +84,7 @@ bun skills/quality-review/muse-security/scripts/boundary-audit.ts --json
 | Finding ID | Severity | Root Cause | Automated Remediation |
 | :--- | :--- | :--- | :--- |
 | **BND-001** | `CRITICAL` | Symlink escapes workspace root | Remove escaping symlink (`rm <link>`) or replace with internal copy. |
-| **BND-002** | `CRITICAL` | Stale or colliding worktree lease | Release expired lease (`bun skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts release`) or isolate to new worktree. |
+| **BND-002** | `CRITICAL` | Stale or colliding worktree lease | Release expired lease (`bun skills/context/muse-coupling-router/scripts/worktree-lease.ts release`) or isolate to new worktree. |
 | **BND-003** | `CRITICAL` | Insecure private key permissions | Enforce strict permissions: `chmod 600 <key_file>`. |
 | **BND-004** | `WARNING` | Executable `.env` file | Remove execute bit: `chmod -x .env`. |
 | **BND-005** | `CRITICAL` | Credential passed in process argv | Refactor subagent command invocation to read from `process.env`. |

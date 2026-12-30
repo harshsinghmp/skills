@@ -6,11 +6,11 @@ argument-hint: "[triage|mitigate|communicate|retro|audit]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 39
   aliases: ["incident-command", "outage-response", "sev-response", "incident-triage", "postmortem", "stop-the-bleeding", "incident-response"]
   suggested_skills: ["muse-ops", "muse-qa-launch", "muse-client-comms", "muse-devops"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-ops", "muse-qa-launch", "muse-client-comms", "muse-devops"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-ops", "muse-qa-launch", "muse-client-comms", "muse-devops"]
     primary_triggers: ["production is down", "site is down", "severity triage", "first 15 minutes", "stop the bleeding", "outage mitigation", "status page update", "incident comms", "blameless postmortem", "sev-1", "sev-2"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🚨 incident-response — Live Incident Command
+# 🚨 muse-incident-response — Live Incident Command
 
 One head skill for live incidents. Triage the severity, stop the bleeding, tell the truth on a cadence, then learn without blame. Every mode runs handsfree — defaults are stated inline, assumptions recorded in the deliverable, zero questions asked.
 

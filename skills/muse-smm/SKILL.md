@@ -6,11 +6,11 @@ argument-hint: "[strategy|calendar|content|community|influencer|ugc|analytics|cr
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 28
   aliases: ["organic-social", "social-media", "social-media-marketing", "community-management", "influencer-marketing", "ugc", "postiz", "social-media-posts", "carousel", "carousel-growth-engine", "tiktok-carousel", "aspect-ratio-guard", "smm"]
   suggested_skills: ["muse-content", "muse-design", "muse-analytics", "muse-paidads"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-content", "muse-design", "muse-analytics", "muse-paidads"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-content", "muse-design", "muse-analytics", "muse-paidads"]
     primary_triggers: ["organic social", "social media strategy", "content calendar", "social posts", "schedule via postiz", "postiz api", "community management", "influencer program", "ugc campaign", "social analytics", "carousel", "carousel generator", "tiktok carousel", "instagram carousel", "aspect ratio guard", "safe zone validator", "9:16 vs 1:1"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 📣 smm — Organic Social Department
+# 📣 muse-smm — Organic Social Department
 
 One head skill for organic social. Earn attention by being worth following, not by shouting louder. Every mode starts from the platform's native behavior (what the algorithm rewards) and the audience's actual reason to follow. Volume without a point of view is invisible. Consistency beats virality.
 

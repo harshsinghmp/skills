@@ -1,4 +1,4 @@
-# 📊 analytics
+# 📊 muse-analytics — Data & Analytics Department
 
 The data and analytics department head: one skill, eight modes — tracking, dashboards, attribution, reporting, cro, events, attribution-graph, audit. Decide the question, instrument cleanly, then optimize on evidence.
 
@@ -42,4 +42,4 @@ Audit our signup funnel, find the drop-off, and run a CRO test on the pricing pa
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

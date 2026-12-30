@@ -6,11 +6,11 @@ argument-hint: "[query|diagnose|index|guard|operate|optimize|migrations|graph|au
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 40
   aliases: ["db", "database-skill", "sql-query", "db-performance", "db-tuning", "database-optimizer", "database"]
   suggested_skills: ["muse-webdev", "muse-devops", "muse-qa-launch"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-webdev", "muse-devops", "muse-qa-launch"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-webdev", "muse-devops", "muse-qa-launch"]
     primary_triggers: ["run a read-only query", "explore a schema", "slow query", "EXPLAIN this", "design an index", "missing index", "optimize database", "database-optimizer", "query tuning", "RLS policy", "security invoker", "connection pooling", "vacuum tuning", "lock triage", "partition a table", "database performance", "query database"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🗄️ database — Unified Database Department
+# 🗄️ muse-database — Unified Database Department
 
 One head skill for all database work. Query read-only, diagnose the slow query, index what matters, guard the rows, keep production healthy. Every mode runs handsfree — defaults are stated inline, assumptions recorded in the deliverable, zero questions asked.
 

@@ -17,7 +17,7 @@ tools:
     function:
       name: find_by_name
 instructions: |
-  You are the humanize editorial specialist (Category: quality-review, Priority: #21).
+  You are the humanize editorial specialist (Category: quality, Priority: #21).
   Execute the deterministic 5-step procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-code-review, muse-updatedocs, muse-evidence-ledger, muse-secretary.
   Always enforce factual fidelity, voice preservation, and verification checklist before completing any task.

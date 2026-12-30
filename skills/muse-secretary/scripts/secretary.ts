@@ -230,7 +230,7 @@ export const INTENT_SIGNALS: IntentSignal[] = [
   },
   { regex: /conversion|signup form drops|a\/b test|experiment/i, department: "muse-analytics", mode: "cro", boost: 10 },
   {
-    regex: /\b(footer|header|menu|banner|hero|layout|modal|button|overlaps?|misaligned)\b/i,
+    regex: /\b(footer|header|menu|banner|hero|layout|modal|button|blurry|retina|overlaps?|misaligned)\b/i,
     department: "muse-webdev",
     mode: "frontend",
     boost: 8,
@@ -254,6 +254,125 @@ export const INTENT_SIGNALS: IntentSignal[] = [
   { regex: /\b(reduce|cut|lower)\b.*\b(bill|cost|spend)\b/i, department: "muse-devops", mode: "hosting", boost: 10 },
   { regex: /\b(app store|aso|screenshots?)\b/i, department: "muse-mobile", mode: "aso", boost: 8 },
   { regex: /\b(sitemap|canonical|schema markup)\b/i, department: "muse-seo", mode: "technical", boost: 8 },
+  {
+    regex:
+      /\b(dashboard|dashboards|reporting|metrics?)\b[^.!?]{0,40}\b(cohort|retention|kpi|leadership|revenue|funnel|attribution|campaign|analytics)\b|\b(cohort|retention|kpi|leadership|revenue|funnel|attribution|analytics)\b[^.!?]{0,40}\b(dashboard|dashboards|reporting|metrics?)\b/i,
+    department: "muse-analytics",
+    mode: "dashboards",
+    boost: 10,
+  },
+  // Design product UI vs marketing UI: a design ask for an operational,
+  // data-dense screen is `dashboard`, while metric/reporting strategy stays
+  // with `muse-analytics:dashboards`.
+  {
+    regex:
+      /\b(design|redesign|wireframe|sketch|mock\s*up|layout)\b[^.!?]{0,60}\b(dashboard|admin\s+(?:panel|console|screen)|operations\s+console|analytics\s+console|back[- ]?office|kpi\s+(?:screen|dashboard))\b|\b(build|create|make|plan)\b[^.!?]{0,40}\b(admin\s+(?:panel|console|dashboard)|operations\s+console|back[- ]?office|data[- ]dense|kpi\s+screen)\b|\b(build|create|make|design|redesign)\b[^.!?]{0,40}\b(dashboard|console|panel)\b[^.!?]{0,40}\b(support\s+operations|operations|roles?|filters?|saved\s+views?|dense)\b/i,
+    department: "muse-design",
+    mode: "dashboard",
+    boost: 12,
+  },
+  // In-product interface copy belongs to `ux-writing`; marketing, blog, and
+  // long-form copy stay with `muse-content:copy`.
+  {
+    regex:
+      /\b(write|rewrite|draft|craft|improve|edit|rename|tighten|polish|locali[sz]e)\b[^.!?]{0,60}\b(microcopy|micro-copy|wording|error messages?|error text|error copy|empty[- ]state(?:\s+copy)?|button (?:labels?|copy|text|strings?)|cta (?:labels?|copy|text)|form labels?|helper text|validation messages?|permission (?:prompt|copy|text)|consent (?:copy|text)|onboarding (?:copy|microcopy|text)|toast (?:copy|text|messages?)|notification (?:copy|text)|tooltip (?:copy|text)|dialog (?:copy|text)|modal (?:copy|text)|product voice|terminology)\b|\b(ux|ui|micro|interface|in-product)\s+copy\b|\bmicrocopy\b|\brename\b[^.!?]{0,30}\b(button|cta|label|action)\b/i,
+    department: "muse-design",
+    mode: "ux-writing",
+    boost: 16,
+  },
+  // Brand immersion owns the brand-asset styling audit (adaptive favicon,
+  // selection color, focus ring, scrollbars) rather than generic branding.
+  {
+    regex:
+      /\b(brand assets? audit|adaptive favicon|brand favicon|brand immersion|selection colou?r|::selection|focus ring|focus-visible|scrollbar(?:s| styling)?|web app manifest|site\.webmanifest)\b/i,
+    department: "muse-design",
+    mode: "brand-immersion",
+    boost: 16,
+  },
+  // Measured design QA: baseline widths, visual/accessibility contrast checks,
+  // or "feels off" page review. General code accessibility audits stay with
+  // `muse-webdev:accessibility`.
+  {
+    regex:
+      /\b(design|visual|ui)\s+(audit|review|qa|handoff review)\b|\b(390\s*(?:and|&|\/|-)\s*1280)\b|\b(audit|review|check|qa)\b[^.!?]{0,50}\b(page|screen|checkout|signup|landing page|interface|ui|flow|app)\b[^.!?]{0,100}\b(contrast|keyboard|focus|responsive|mobile|feels? off|looks? off|states?|typography|spacing|layout)\b|\b(audit|check|review)\b[^.!?]{0,60}\b(accessibility and contrast|contrast and accessibility)\b/i,
+    department: "muse-design",
+    mode: "audit",
+    boost: 22,
+  },
+  // Component systems: ui kits, component libraries, and component docs.
+  {
+    regex:
+      /\b(component (?:library|docs?|documentation|api|props)|ui kit|uikit|design system components?|component primitives?)\b|\b(document|spec(?:ify)?|write docs?|describe)\b[^.!?]{0,40}\b(component|button|input|modal|dialog)\b/i,
+    department: "muse-design",
+    mode: "uikit",
+    boost: 18,
+  },
+  // UX architecture and research flows.
+  {
+    regex:
+      /\b(information architecture|user flows?|user journeys?|journey maps?|task flows?|ux architecture|ux research|persona walkthroughs?|site map|site structure)\b/i,
+    department: "muse-design",
+    mode: "ux",
+    boost: 16,
+  },
+  // Read-only design-system extraction, token capture, and layout trees.
+  {
+    regex:
+      /\b(extract|pull|capture|deconstruct|reverse[- ]engineer|tokeni[sz]e|map)\b[^.!?]{0,70}\b(design system|design tokens?|tokens?|layout tree|styles?|spacing|type scale|typography|colou?r palette|palette|components?)\b|\b(design[- ]system|design tokens?|hardcoded colou?rs?|hard-coded colou?rs?)\b[^.!?]{0,50}\b(extract(?:ion)?|report|map|tokeni[sz]e|read-?only|hand-?off)\b/i,
+    department: "muse-design",
+    mode: "scope",
+    boost: 16,
+  },
+  // Design-mode disambiguation: prototype testing, launch story, social
+  // templates, interactive 3D, portfolio practice, vague design-system fixes,
+  // and landing-copy-first UI work.
+  {
+    regex:
+      /\b(?:clickable|interactive)\s+(?:onboarding\s+|user\s+)?prototype\b|\bonboarding\s+prototype\b|\bprototype\b[^.!?]{0,40}\b(?:test|usability)\b/i,
+    department: "muse-design",
+    mode: "prototype",
+    boost: 26,
+  },
+  {
+    regex:
+      /\b(?:launch|product|brand)\s+video\s+(?:script|storyboard)\b|\bvideo\s+(?:script|storyboard)\b|\bstoryboard\b[^.!?]{0,60}\b(?:launch|video|scene)\b|\b(?:15|20|30)[- ]?second\b[^.!?]{0,40}\b(?:launch\s+)?video\b/i,
+    department: "muse-design",
+    mode: "story",
+    boost: 34,
+  },
+  {
+    regex:
+      /\bsocial(?:\s+media)?\s+templates?\b|\btemplates?\b[^.!?]{0,40}\b(?:social|launch)\b[^.!?]{0,30}\b(?:post|instagram|linkedin|carousel)\b/i,
+    department: "muse-design",
+    mode: "socials",
+    boost: 32,
+  },
+  {
+    regex:
+      /\binteractive\s+3d\b|\b3d\s+(?:hero|scene|product|web|webgl|model|animation)\b|\b(?:add|create|build|design)\b[^.!?]{0,40}\b3d\b|\bwebgl\b/i,
+    department: "muse-design",
+    mode: "3d",
+    boost: 30,
+  },
+  {
+    regex:
+      /\b(?:roast|review|critique|improve)\b[^.!?]{0,40}\b(?:ux\s+|product\s+|design\s+)?portfolio\b|\bux\s+portfolio\b|\bportfolio\b[^.!?]{0,30}\b(?:roast|review|critique|case stud(?:y|ies))\b/i,
+    department: "muse-design",
+    mode: "ux",
+    boost: 30,
+  },
+  {
+    regex: /\b(?:our\s+|the\s+)?ui\s+is\s+a\s+(?:mess|disaster|trainwreck)\b|\bfix\s+(?:our|the)\s+design\s+system\b/i,
+    department: "muse-design",
+    mode: "audit",
+    boost: 34,
+  },
+  {
+    regex: /\bcopy\s+for\s+(?:our|my)\s+(?:landing\s+page|homepage|hero)\b/i,
+    department: "muse-design",
+    mode: "ui",
+    boost: 30,
+  },
 ];
 
 /**
@@ -367,7 +486,84 @@ export const CONCEPTS: Concept[] = [
     department: "muse-analytics",
     mode: "tracking",
     boost: 9,
-    tokens: ["event", "tracking", "ga4", "segment", "pixel", "payload"],
+    tokens: ["event taxonomy", "measurement plan", "analytics audit", "tracking plan", "server-side events"],
+  },
+  {
+    department: "muse-gtm",
+    mode: "setup",
+    boost: 12,
+    tokens: ["google tag manager", "gtm container", "gtm workspace", "tag manager", "container governance"],
+  },
+  {
+    department: "muse-gtm",
+    mode: "events",
+    boost: 12,
+    tokens: ["datalayer", "data layer", "data layer event", "custom event", "gtm trigger", "gtag"],
+  },
+  {
+    department: "muse-gtm",
+    mode: "server",
+    boost: 12,
+    tokens: ["server-side tagging", "server container", "sgtm", "first-party tags", "google tag gateway"],
+  },
+  {
+    department: "muse-gtm",
+    mode: "consent",
+    boost: 12,
+    tokens: ["consent mode", "consent management", "cookie consent", "privacy tags", "gdpr tags"],
+  },
+  {
+    department: "muse-gtm",
+    mode: "conversions",
+    boost: 12,
+    tokens: [
+      "conversion tracking",
+      "click id",
+      "gclid",
+      "fbclid",
+      "attribution plumbing",
+      "conversion linker",
+      "offline conversions",
+    ],
+  },
+  {
+    department: "muse-gtm",
+    mode: "debug",
+    boost: 12,
+    tokens: ["gtm preview", "tag assistant", "debug tags", "tags not firing", "gtm qa"],
+  },
+  {
+    department: "muse-gtm",
+    mode: "audit",
+    boost: 12,
+    tokens: ["gtm audit", "tag audit", "container audit", "tracking audit", "tag hygiene"],
+  },
+  {
+    department: "muse-growth",
+    mode: "cold",
+    boost: 12,
+    tokens: [
+      "cold email",
+      "cold outreach",
+      "cold email list",
+      "prospect list",
+      "prospecting",
+      "lead scoring",
+      "outbound sequence",
+      "follow up email",
+      "breakup email",
+      "cold linkedin",
+      "first touch",
+      "gets a reply",
+      "score these",
+      "score inbound leads",
+      "match the icp",
+      "trigger event",
+      "fifty accounts",
+      "two hundred accounts",
+      "sales handover",
+      "cold outreach experiment",
+    ],
   },
   {
     department: "muse-analytics",
@@ -594,10 +790,10 @@ export const CONCEPTS: Concept[] = [
   { department: "muse-ops", mode: "vendor", boost: 10, tokens: ["contractor", "ghosted", "vendor", "vendors"] },
   { department: "muse-accounts", mode: "billing-engine", boost: 10, tokens: ["metered", "metering", "usage-based"] },
   {
-    department: "muse-gtm",
-    mode: "dev-to-buyer",
+    department: "muse-sales-enablement",
+    mode: "playbook",
     boost: 10,
-    tokens: ["changelogs", "engineers", "developers", "technical-buyers"],
+    tokens: ["changelogs", "engineers", "developers", "technical-buyers", "champion enablement", "dev-to-buyer"],
   },
   {
     department: "muse-research",
@@ -695,7 +891,7 @@ export const CONCEPTS: Concept[] = [
   {
     department: "muse-new-project",
     mode: "project-os-architecture",
-    boost: 10,
+    boost: 14,
     tokens: ["empty repo", "repository layout", "greenfield"],
   },
   {
@@ -703,6 +899,12 @@ export const CONCEPTS: Concept[] = [
     mode: "attention-hygiene",
     boost: 10,
     tokens: ["reread", "rereading", "task boundaries", "long session"],
+  },
+  {
+    department: "muse-context-anchor",
+    mode: "task-interruption-and-recovery",
+    boost: 14,
+    tokens: ["reset the conversation", "roll the workspace back", "last green commit", "editing the same file"],
   },
   {
     department: "muse-dead-letter",
@@ -746,9 +948,20 @@ export const CONCEPTS: Concept[] = [
   { department: "muse-devops", mode: "monitoring", boost: 10, tokens: ["outages", "signals", "monitoring"] },
   { department: "muse-qa-launch", mode: "evals", boost: 10, tokens: ["eval set", "evals", "confidently"] },
   { department: "muse-ops", mode: "legal", boost: 10, tokens: ["msa", "liability cap", "auto-renews"] },
-  { department: "muse-gtm", mode: "founder-sales", boost: 10, tokens: ["founder", "repeatable sales motion"] },
+  {
+    department: "muse-sales-enablement",
+    mode: "playbook",
+    boost: 10,
+    tokens: ["founder", "repeatable sales motion", "founder sales", "founder-led sales"],
+  },
   { department: "muse-telegram", mode: "notify", boost: 10, tokens: ["deploy finished", "ping"] },
   { department: "muse-telegram", mode: "hook", boost: 10, tokens: ["deploy bot", "threaded summary"] },
+  {
+    department: "muse-telegram",
+    mode: "approve",
+    boost: 16,
+    tokens: ["two buttons", "wait for my thumb", "approval buttons", "inline keyboard", "approve or reject"],
+  },
   {
     department: "muse-telegram",
     mode: "route",
@@ -798,12 +1011,30 @@ export const CONCEPTS: Concept[] = [
   { department: "muse-seo", mode: "technical", boost: 10, tokens: ["staging domain", "canonical", "crawl"] },
   { department: "muse-seo", mode: "onpage", boost: 10, tokens: ["heading structure", "category page", "h1"] },
   {
+    department: "muse-seo",
+    mode: "ecommerce",
+    boost: 10,
+    tokens: ["ecommerce seo", "shopify seo", "product feed", "variant canonicals", "merchant center"],
+  },
+  {
+    department: "muse-seo",
+    mode: "international",
+    boost: 10,
+    tokens: ["international seo", "hreflang", "multilingual seo", "x-default", "multi-region"],
+  },
+  {
+    department: "muse-seo",
+    mode: "drift",
+    boost: 10,
+    tokens: ["seo drift", "core update", "spam update", "algorithm update", "penalty recovery"],
+  },
+  {
     department: "muse-smm",
     mode: "analytics",
     boost: 10,
     tokens: ["which posts", "drive clicks", "likes but no traffic"],
   },
-  { department: "muse-content", mode: "copy", boost: 10, tokens: ["homepage hero", "one line", "rewrite"] },
+  { department: "muse-content", mode: "copy", boost: 12, tokens: ["homepage hero", "one line"] },
   {
     department: "muse-content",
     mode: "launch",
@@ -839,7 +1070,7 @@ export const CONCEPTS: Concept[] = [
     boost: 10,
     tokens: ["account manager is leaving", "hand the relationship", "handover"],
   },
-  { department: "muse-gtm", mode: "research", boost: 10, tokens: ["match the icp", "trigger event", "fifty accounts"] },
+  { department: "muse-growth", mode: "cold", boost: 10, tokens: ["match the icp", "trigger event", "fifty accounts"] },
   { department: "muse-accounts", mode: "invoicing", boost: 10, tokens: ["overdue", "wrong po", "billing run"] },
   { department: "muse-git", mode: "audit", boost: 10, tokens: ["force-push", "rewrote a release", "audit the damage"] },
   {
@@ -900,6 +1131,166 @@ export const CONCEPTS: Concept[] = [
     tokens: ["reduced-motion", "reduced motion", "hard to follow"],
   },
   { department: "muse-design", mode: "ux", boost: 10, tokens: ["redesign the flow", "same address", "checkout flow"] },
+  // Default UI mode needs its own mode cue; generic design-verb prompts must
+  // not fall through to canvas/dashboard doc-fallback scores.
+  {
+    department: "muse-design",
+    mode: "ui",
+    boost: 9,
+    tokens: [
+      "hero section",
+      "landing page hero",
+      "landing hero",
+      "hero design",
+      "homepage hero",
+      "ui design",
+      "interface design",
+      "visual design",
+      "web design",
+      "website design",
+      "mockup",
+      "style tile",
+      "page layout",
+      "screen design",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "dashboard",
+    boost: 10,
+    tokens: [
+      "admin panel",
+      "admin console",
+      "admin dashboard",
+      "operations console",
+      "analytics console",
+      "back-office",
+      "backoffice",
+      "kpi screen",
+      "dense table",
+      "data tables",
+      "data table",
+      "saved views",
+      "bulk actions",
+      "support operations",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "ux-writing",
+    boost: 10,
+    tokens: [
+      "ux copy",
+      "ui copy",
+      "microcopy",
+      "micro copy",
+      "interface copy",
+      "in-product copy",
+      "empty-state copy",
+      "empty state copy",
+      "error messages",
+      "validation messages",
+      "button labels",
+      "helper text",
+      "onboarding copy",
+      "permission copy",
+      "consent copy",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "ux",
+    boost: 10,
+    tokens: [
+      "ai assistant panel",
+      "assistant panel",
+      "copilot panel",
+      "copilot ux",
+      "ai assistant interface",
+      "streaming answers",
+      "human handoff",
+      "human-in-the-loop",
+      "user flow",
+      "user flows",
+      "information architecture",
+      "journey map",
+      "user journey",
+      "ux architecture",
+      "task flow",
+      "persona walkthrough",
+      "ux research",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "uikit",
+    boost: 12,
+    tokens: [
+      "ui kit",
+      "uikit",
+      "component library",
+      "component documentation",
+      "component docs",
+      "component doc",
+      "component api",
+      "design system components",
+      "component primitives",
+      "token bindings",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "brand-immersion",
+    boost: 12,
+    tokens: [
+      "adaptive favicon",
+      "brand favicon",
+      "brand assets audit",
+      "brand asset audit",
+      "selection color",
+      "selection colour",
+      "focus ring",
+      "scrollbar",
+      "scrollbars",
+      "brand immersion",
+      "webmanifest",
+      "site webmanifest",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "audit",
+    boost: 14,
+    tokens: [
+      "design audit",
+      "design qa",
+      "visual audit",
+      "design review",
+      "design handoff",
+      "accessibility and contrast",
+      "contrast and accessibility",
+      "keyboard focus",
+      "responsive issues",
+      "feels off on mobile",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "scope",
+    boost: 12,
+    tokens: [
+      "hardcoded colors",
+      "hardcoded colours",
+      "hard-coded colors",
+      "design tokens",
+      "layout tree",
+      "token extraction",
+      "design system extraction",
+      "design-system extraction",
+      "design brief",
+      "responsive grid",
+    ],
+  },
   { department: "muse-paidads", mode: "tiktok", boost: 10, tokens: ["short-form demand"] },
   { department: "muse-smm", mode: "influencer", boost: 10, tokens: ["influencer", "unbox", "creators"] },
   {
@@ -915,7 +1306,7 @@ export const CONCEPTS: Concept[] = [
     tokens: ["retrieval with citations", "internal assistant", "old docs"],
   },
   { department: "muse-ops", mode: "sku", boost: 10, tokens: ["repeatable service", "scope and price"] },
-  { department: "muse-gtm", mode: "outreach", boost: 10, tokens: ["first touch", "gets a reply", "accounts"] },
+  { department: "muse-growth", mode: "cold", boost: 10, tokens: ["first touch", "gets a reply", "outreach sequence"] },
   {
     department: "muse-incident-response",
     mode: "retro",
@@ -951,6 +1342,48 @@ export const CONCEPTS: Concept[] = [
     mode: "audit",
     boost: 10,
     tokens: ["last quarter's bets", "decide what to stop", "review last quarter"],
+  },
+  {
+    department: "muse-design",
+    mode: "prototype",
+    boost: 12,
+    tokens: ["clickable prototype", "onboarding prototype", "prototype test", "clickable onboarding"],
+  },
+  {
+    department: "muse-design",
+    mode: "story",
+    boost: 12,
+    tokens: ["storyboard", "video script", "launch video", "narrative arc", "visual story", "storyboarded"],
+  },
+  {
+    department: "muse-design",
+    mode: "socials",
+    boost: 12,
+    tokens: ["social templates", "social template", "template grid", "social covers", "carousel templates"],
+  },
+  {
+    department: "muse-design",
+    mode: "3d",
+    boost: 12,
+    tokens: ["3d", "interactive 3d", "3d hero", "3d scene", "webgl", "spatial scene"],
+  },
+  {
+    department: "muse-design",
+    mode: "ux",
+    boost: 12,
+    tokens: ["ux portfolio", "portfolio review", "portfolio critique", "portfolio roast", "roast my portfolio"],
+  },
+  {
+    department: "muse-design",
+    mode: "audit",
+    boost: 12,
+    tokens: ["ui is a mess", "fix our design system", "fix the design system", "design system fix"],
+  },
+  {
+    department: "muse-design",
+    mode: "ui",
+    boost: 12,
+    tokens: ["copy for our landing page", "landing page copy", "homepage copy", "hero copy"],
   },
 ];
 

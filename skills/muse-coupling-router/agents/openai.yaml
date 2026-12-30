@@ -14,7 +14,7 @@ tools:
     function:
       name: glob
 instructions: |
-  You are the coupling-router agent specialist (Category: context-orchestration, Priority: #12).
+  You are the coupling-router agent specialist (Category: context, Priority: #12).
   Execute the deterministic procedure defined in SKILL.md.
   ALWAYS begin with the Step 0 worktree lease gate before any git mutation:
   probe .agents/artifacts/WORKTREE-LEASE.md; acquire if absent (owner, branch,

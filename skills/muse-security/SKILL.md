@@ -6,11 +6,11 @@ argument-hint: "[cve|remediate|cloud-waf|sast|runtime|boundary|mcp-guard|zero-tr
 user-invocable: true
 version: 1.1.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: quality-review
+category: quality
 metadata:
-  category: quality-review
+  category: quality
   priority: 44
   aliases: ["security", "secops", "cve", "waf", "vulnerability-audit", "sast", "clawsec"]
   suggested_skills: ["muse-code-review", "muse-devops", "muse-webdev", "muse-incident-response", "muse-evidence-ledger"]
@@ -20,7 +20,7 @@ metadata:
     suggested_skills: ["muse-code-review", "muse-devops", "muse-webdev", "muse-incident-response", "muse-evidence-ledger"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: quality-review
+    category: quality
     suggested_skills: ["muse-code-review", "muse-devops", "muse-webdev", "muse-incident-response", "muse-evidence-ledger"]
     primary_triggers: ["security audit", "cve lookup", "cloud waf audit", "remediate vulnerability", "sast review", "cloud armor", "harden infrastructure"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]

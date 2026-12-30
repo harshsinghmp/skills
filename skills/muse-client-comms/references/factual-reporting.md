@@ -32,7 +32,7 @@ A structured, audit-proof Markdown report detailing verified completions, active
 
 ```markdown
 # 📋 Sprint Progress Report: [Project Name]
-**Period**: [Start Date] to [End Date] | **Author**: Agency Delivery Team (Crew)
+**Period**: [Start Date] to [End Date] | **Author**: Agency Team (Crew)
 
 ### 1. ✅ Completed & Verified Deliverables
 - **Deliverable 1**: Integrated Cashfree AutoCollect dynamic virtual accounts.

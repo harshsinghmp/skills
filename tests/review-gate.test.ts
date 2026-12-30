@@ -80,10 +80,10 @@ describe("discovery excludes template skills", () => {
   it("ignores skills nested under templates/", () => {
     expect(
       isExcludedSkillPath(
-        "skills/core-engine/muse-updateagents/templates/.agents/skills/oklch-skill/SKILL.md"
+        "skills/core/muse-updateagents/templates/.agents/skills/oklch-skill/SKILL.md"
       )
     ).toBe(true);
-    expect(isExcludedSkillPath("skills/core-engine/muse-ops/SKILL.md")).toBe(false);
+    expect(isExcludedSkillPath("skills/core/muse-ops/SKILL.md")).toBe(false);
   });
 });
 

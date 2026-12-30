@@ -1,4 +1,4 @@
-# 🔁 retain
+# 🔁 muse-retain — Post-Delivery Retention Loop
 
 The post-delivery retention department head: one skill, ten modes — check-in, value-note, qbr, review-ask, referral-rebuy, churn-watch, sla, renewal, health, audit. Delivery wins the project; the loop wins the next one.
 
@@ -44,4 +44,4 @@ Run the QBR from this transcript and ask for a review at the close.
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

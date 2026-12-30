@@ -6,11 +6,11 @@ argument-hint: "[audit|flavor-packs|receipt-verification]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: quality-review
+category: quality
 metadata:
-  category: quality-review
+  category: quality
   priority: 16
   aliases: ["pip","ai-pip","performance-plan","pua"]
   suggested_skills: ["muse-dead-letter","muse-code-review","muse-gauntlet-loop"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: [muse-dead-letter, muse-code-review, muse-gauntlet-loop]
     requires_tools: [bash, view_file, edit_file]
   openclaw:
-    category: quality-review
+    category: quality
     suggested_skills: [muse-dead-letter, muse-code-review, muse-gauntlet-loop]
     primary_triggers: ["put AI on PIP","try harder","stop giving up","exhaustive debugging"]
     requires_tools: [bash, view_file, edit_file]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# PIP — Put your AI on a Performance Improvement Plan.
+# muse-pua — Put your AI on a Performance Improvement Plan.
 
 This is a difficult conversation.
 

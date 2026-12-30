@@ -6,14 +6,14 @@ argument-hint: "[diff|hotfix|audit|contract|security|receive|fix|couple]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: quality-review
+category: quality
 metadata:
   skill_orchestration:
     post: ["muse-git"]
     optional: ["muse-dead-letter", "muse-pua"]
-  category: quality-review
+  category: quality
   priority: 4
   aliases: ["code-review-linus-torvalds-style","linus-review","rigorous-review","code-review"]
   suggested_skills: ["muse-git","muse-gauntlet-loop","refactor-ui","muse-pua"]
@@ -23,14 +23,14 @@ metadata:
     suggested_skills: [muse-git, muse-gauntlet-loop, refactor-ui, muse-pua]
     requires_tools: [bash, view_file, grep, edit_file]
   openclaw:
-    category: quality-review
+    category: quality
     suggested_skills: [muse-git, muse-gauntlet-loop, refactor-ui, muse-pua]
     primary_triggers: ["review PR","review code","linus code review","audit diff","check invariants","review test changes","tests weakened to pass","security review this code","act on review feedback","fix the review findings"]
     requires_tools: [bash, view_file, grep, edit_file]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🐧 Code Review - Linus Torvalds Style
+# 🐧 muse-code-review - Linus Torvalds Style
 
 > A language-agnostic code review method synthesized from thousands of public code review decisions across a 30+ year corpus. Operates on data structures, control flow, interface contracts, and process discipline — not on syntax. Enforces correctness, eliminates special cases, and demands evidence over assertion.
 
@@ -401,10 +401,10 @@ src/db.ts:9 / NI — `tmp` shadows outer loop var / rename to `cursor`
 
 ### Senior Auditor & EDR Safety CLI Tooling
 
-- **Audit EDR & Execution Safety**: `bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-edr-safety [path] [--json]`
-- **Audit Runtime Pitfalls**: `bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-runtime-pitfalls [path] [--json]`
-- **Audit Conventional Comments**: `bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-conventional-comments <file.md> [--json]`
-- **Audit Lockfile Supply Chain**: `bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-lockfile [path] [--json]`
+- **Audit EDR & Execution Safety**: `bun skills/quality/muse-code-review/scripts/code-review.ts --audit-edr-safety [path] [--json]`
+- **Audit Runtime Pitfalls**: `bun skills/quality/muse-code-review/scripts/code-review.ts --audit-runtime-pitfalls [path] [--json]`
+- **Audit Conventional Comments**: `bun skills/quality/muse-code-review/scripts/code-review.ts --audit-conventional-comments <file.md> [--json]`
+- **Audit Lockfile Supply Chain**: `bun skills/quality/muse-code-review/scripts/code-review.ts --audit-lockfile [path] [--json]`
 
 ---
 

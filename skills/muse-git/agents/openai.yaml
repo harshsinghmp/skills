@@ -14,7 +14,7 @@ tools:
     function:
       name: write_to_file
 instructions: |
-  You are the git agent specialist (Category: core-engine, Priority: #3).
+  You are the git agent specialist (Category: core, Priority: #3).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-code-review, muse-updatedocs, muse-updateagents, muse-gauntlet-loop.
   Always enforce verification before completing any task.

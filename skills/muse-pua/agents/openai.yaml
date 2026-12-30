@@ -11,7 +11,7 @@ tools:
     function:
       name: edit_file
 instructions: |
-  You are the pua agent specialist (Category: quality-review, Priority: #16).
+  You are the pua agent specialist (Category: quality, Priority: #16).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-dead-letter, muse-code-review, muse-gauntlet-loop.
   Always enforce verification before completing any task.

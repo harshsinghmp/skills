@@ -6,11 +6,11 @@ argument-hint: "[onboarding|proposal|sow|sku|milestone|shape|retro|multi-client|
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
-category: agency-delivery
+category: agency
 metadata:
-  category: agency-delivery
+  category: agency
   priority: 33
   aliases: ["agency-ops", "client-operations", "project-management", "proposals", "sow", "account-management", "obsidian", "obsidian-vault", "obsidian-cli", "obsidian-markdown", "agency-legal", "contracts", "msa", "sku", "productized-sku", "ops"]
   suggested_skills: ["muse-relay", "muse-context-anchor", "muse-secretary", "muse-evidence-ledger", "muse-git"]
@@ -20,14 +20,14 @@ metadata:
     suggested_skills: ["muse-relay", "muse-context-anchor", "muse-secretary", "muse-evidence-ledger", "muse-git"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
-    category: agency-delivery
+    category: agency
     suggested_skills: ["muse-relay", "muse-context-anchor", "muse-secretary", "muse-evidence-ledger", "muse-git"]
     primary_triggers: ["onboard a client", "write a proposal", "statement of work", "track milestones", "project retro", "manage multiple clients", "scope a project", "obsidian", "obsidian vault", "obsidian cli", "obsidian markdown", "wikilinks", "callouts", "vault notes", "agency contract", "msa", "nda", "subcontractor agreement", "productized sku", "sku packager", "turnkey service", "value pricing triangulation"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🗂️ ops — Agency Operations Department
+# 🗂️ muse-ops — Agency Operations Department
 
 One head skill for agency operations. Protect both the client's outcome and the agency's margin. Scope is a promise: write it down, track it, and change it only through an explicit change order. Every client gets a clean workspace, a clear plan, and an honest retrospective.
 

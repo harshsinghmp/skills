@@ -48,7 +48,7 @@ Synthesize the client's problem into a 3-tier proposal:
 2. Issue the upfront milestone invoice (50% upfront deposit required before work begins).
 3. Coordinate with `accounts` for gateway clearing (Stripe / Razorpay / Wire).
 
-### Stage 5: Handover to Agency Delivery Council
+### Stage 5: Handover to Agency Council
 Once deposit clears:
 - Transition record from `pipeline` to `brand:intake` and `brand:accounts-access`.
 - Brief the Agency Council: Sol (Architecture/Webdev), Jasper (Creative/Design), Crew (Delivery/Ops), Nexus (Review Head).

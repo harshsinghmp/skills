@@ -249,7 +249,7 @@ ${issuesList}
 - **Immediate Deliverable 2**: Bi-weekly executive sync scheduled for the next 60 days.
 - **Warranty Extension**: Grant 14-day zero-cost SLA warranty extension on affected modules.
 
-*Signed on behalf of Agency Delivery*: \`Crew, Lead Operations Specialist\`
+*Signed on behalf of Agency*: \`Crew, Lead Operations Specialist\`
 `;
 }
 

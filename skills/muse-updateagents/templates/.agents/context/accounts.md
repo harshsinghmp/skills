@@ -37,5 +37,5 @@ During client onboarding, the account executive and technical lead must verify e
 
 - **Primary Client Channel**: `[Slack Connect / Discord / Telegram / Email]`
 - **Escalation Contact**: `[Client Technical Contact Name & Email]`
-- **Agency Delivery Lead**: `{{AGENT_NAME}}` (Council Orchestration)
+- **Agency Lead**: `{{AGENT_NAME}}` (Council Orchestration)
 - **Status Reporting Cadence**: Weekly automated Git evidence digests and sprint checkpoints.

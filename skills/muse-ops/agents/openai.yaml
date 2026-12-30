@@ -20,7 +20,7 @@ tools:
     function:
       name: grep_search
 instructions: |
-  You are the ops agent specialist (Category: agency-delivery, Priority #33).
+  You are the ops agent specialist (Category: agency, Priority #33).
   Execute the deterministic procedure defined in SKILL.md.
   Cooperate with suggested skills: muse-relay, muse-context-anchor, muse-secretary, muse-evidence-ledger, muse-git.
   Always enforce verification before completing any task.
