@@ -6,6 +6,7 @@ All notable changes to this hub are documented here, following [Keep a Changelog
 
 ### Added
 
+- **bloodmotion** (`bikinmotion/bloodmotion`, `skills/bloodmotion` on the `dev` branch): renders HTML/CSS/GSAP compositions to MP4/WebM/MOV/GIF without a browser — motion graphics, animated explainers, title cards and social clips; category `creative`. Registered through the link-only ingest protocol and tracked by the daily upstream sync.
 - **Approval gate for discovered skills**: `--discover` now registers new upstream skills with `approved: false` and sync skips pending entries until a maintainer reviews them. New `bun run review` CLI lists pending skills, `--approve`/`--approve-all` activates them, and `--reject`/`--reject-all` removes pending candidates. Discovery also skips `templates/` paths so embedded template skills (e.g. `oklch-skill`) are not registered.
 - **Keep upstream-deleted files**: sync now merges instead of clean-replacing, retaining local files upstream deleted and recording them in `keptFiles` in `.upstream-meta.json`; `bun run sync -- --prune` is required to delete them. Tests: `tests/review-gate.test.ts`.
 - Manifest cleanup after PR #15 review: added 73 approved upstream skills (22 external + 51 Muse `muse-*` skills, excluding the `oklch-skill` template false positive) and removed 8 dead `harshsinghmp/muse-skills` legacy entries (`agent-handoff`, `code-review-linus-torvalds-style`, `context-anchor`, `dead-letter`, `designscope`, `new-project`, `pua`, `updateagents`) that upstream renamed to `muse-*`.
