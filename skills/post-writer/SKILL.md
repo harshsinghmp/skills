@@ -102,6 +102,7 @@ Write the post following these rules:
 - Match the sentence length and paragraph rhythm from voice.md
 - Avoid every banned word, structure, and pattern listed in voice.md's absence section
 - Use the hook pattern that fits the chosen angle
+- For a series, make each hook understandable without earlier parts. Lead with the outcome and a specific number only when the source supports it.
 - End with the CTA style from voice.md
 
 Output the post inside a plain code block:
@@ -113,6 +114,10 @@ Output the post inside a plain code block:
 After the code block, add 2 to 3 sentences on why you chose this hook and structure, referencing specific patterns from voice.md.
 
 Before presenting the draft, review it in the running assistant against the supplied facts, voice and requested format. For a roster or step caption, map every required item to its matching caption passage and check ordering, duplicates and omissions. Do not replace requested structure with a generic post framework. Keep source notes separate from paste-ready copy. Claude is not a required reviewer in Codex.
+
+When the user requests a guide workflow, link the supplied guide at the first step that uses it and name the action it enables. Preserve the source's reason for each requested step.
+
+**Prose captions:** Open on a supported result or observation, attributed to the author or source as appropriate. Explain the point before any list. Include a limit only when the evidence supports it, and one useful next action when the requested format calls for it. Follow the author's voice and retain every requested roster or step.
 
 ## Step 4. Iterate
 

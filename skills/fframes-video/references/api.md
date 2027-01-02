@@ -69,14 +69,33 @@ impl Scene for Intro<'_> {
   0.5 s before the previous one ends and runs `duration() + 0.5` s. To land scene `i` on a cue
   (a lyric, a beat) after a 0.5 s transition, use `duration = cue[i + 1] - cue[i]` and
   `Overlap::Previous(0.5)`; the scene then covers `cue[i] - 0.5 .. cue[i + 1]`. Check with
-  `timeline`.
+  `timeline`. The first scene cannot have
+  a previous overlap.
 - `ctx.render_scenes(&frame)` in the video's `render_frame` renders the active scene(s).
 - `frame.index` / `frame.seconds()` are scene relative inside a scene; `frame.global_index`
-  is the video frame. `ctx.get_scene_info(&self.intro)` gives a scene's resolved range.
+  is the video frame. `frame.scene_info(ctx)` gives the resolved range and index of the scene
+  being rendered. `ctx.get_scene_info(&self.intro)` finds a scene by its address: for a scene
+  that is used twice, or a zero-sized one, it can give the info of another entry.
 - `ctx.current_video_size` is the output size (scaled by `--scale`); trees drawn at
   `WIDTH`x`HEIGHT` are scaled automatically.
 
 ## Animation
+
+To repeat a whole visual group, give all its drawing functions the same local
+`Frame`. Here a title plays at twice the speed in frames 30 through 119 of
+the current scene.
+
+```rust
+let title = fframes::FrameSequence::new(30..120, 10..40).rate(2, 1).looping();
+let overlay = title.frame(&frame).map(|local| self.title.render_frame(local, ctx));
+// Insert {overlay} in the parent svgr! tree.
+```
+
+Both ranges include their start and exclude their end. The title samples
+frames 10, 12, …, 38, then 10 again. Omit `.looping()` to stop at the end
+of the source. The local frame keeps `global_index` and `fps`. Its `index`
+can exceed `global_index`. Inside a scene, use `local.scene_info(ctx)`
+for the start of the current occurrence. Schedule any audio separately.
 
 For motion with fixed values, put `frame.animate(fframes::timeline!(...))` directly in the
 `svgr!` attribute. The SVG macro lifts the timeline into a `lazy_static` animation, resolving
@@ -107,8 +126,10 @@ fframes::svgr!(
 )
 ```
 
+- Each keyframe can use an end time or a duration. Omit both to use the next
+  keyframe's start or to let a final spring settle naturally.
 - The optimizer recognizes an attribute block whose sole expression is
-  `frame.animate(timeline!(...))` (also with `&timeline!(...)`). Use `f32` literals or
+  `frame.animate(timeline!(...))` (also with `&timeline!(...)`). Use `i32`, `i64`, or `f32` literals or
   imported `Color` / `Transform` constructors for the animated values; the cached timeline
   cannot capture locals such as `self`, a loop index, or a runtime start time.
 - This caching belongs to `svgr!`, not `timeline!` alone. Calls outside the macro, nested
@@ -117,7 +138,13 @@ fframes::svgr!(
   `frame.animate(&self.animation)` / `frame.animate_loop(&self.animation)`. Data-dependent
   staggering can also build one timeline per item in the constructor. Camera parameters,
   shader uniforms and custom projection can consume these cached animations.
-- Before the first keyframe the value is `from`, after the last it stays at `to`.
+- Before the first keyframe the value is `from` (a rotation already has the pivot of `to`), after the last it stays at `to`.
+- Prefer integer timelines when a coordinate should snap to whole pixels. Start with
+  `animate 0_i64 => 1000` or `animate -24_i32 => 0`. An open final spring ends once the
+  remaining motion always rounds to the target integer. This can shorten a loop without
+  dropping a later bounce. One unit must map to one output pixel for pixel alignment.
+  Keep floating-point values for subpixel motion, opacity, or scaled coordinates. Casting
+  a sampled float to an integer leaves the timeline duration unchanged.
 - Stored timelines also support `f64` and other types implementing `Animatable` with the
   required bounds; the inline optimizer supports the built-in forms listed above.
 - When a start time changes after construction, use `frame.animate_runtime(AnimateRuntimeInput {
@@ -184,9 +211,11 @@ family, size and weight in the `<text>` attributes. `text-anchor="middle"` cente
 - Video frames: `frame.get_synced_video_frame(ctx, "clip.mp4", &SyncVideoFrameInput { start_from, looping, speed, editor_fallback_image })`
   (`speed: 2.0` plays twice as fast, `..Default::default()` keeps 1.0)
   returns an `Option`: `let Some(video_frame) = .. else { return Svgr::empty() };` then
-  `let image = video_frame.into_image();` and `<image href={image.href()} .../>` (needs the
-  `compile-time-svgtree` feature). The video frame itself has no `href()`, and its methods
-  need `use fframes::FFramesSyncedVideoFrame;`.
+  `let image = video_frame.into_image();` and `<image href={image.href()} .../>`.
+  Bring the frame methods into scope with `use fframes::FFramesSyncedVideoFrame;`.
+  The default CPU renderer and previewer resolve these images during `render_frame`.
+  To reuse an image, keep its `ImageData` and build the `<image>` each frame. Keep
+  `compile-time-svgtree` enabled for projects that retain SVG trees or use Skia.
   `start_from` is when the video starts on the timeline, not a position in the file.
 - Footage: `Clip::new("IMG_0926.mov", 19.2..24.7)` is seconds 19.2 to 24.7 of the file,
   `Clip::new("cam.mp4", 0.0..)` the whole file (`.at(1.2)` starts it at 1.2 s of the scene, `.speed(1.5)`, `.reverse()`, `.looping()`).
@@ -315,7 +344,7 @@ GPU for Skia); `None` means the built-in CPU renderer.
 
 The Skia backend picks the fastest way to hand frames to the encoder on its own: hardware
 frames (`*_videotoolbox` encoders with `new_metal`; `h264_vulkan`/`hevc_vulkan` with
-`SkiaVulkanCtx::new_shared_with_encoder` and the `vulkan-video` feature), else conversion to
+`new_vulkan` and the `vulkan-video` feature), else conversion to
 the encoder's YUV format on the GPU, else on the CPU. `.frame_export(SkiaFrameExport::CpuConversion)`
 on the renderer turns that off.
 

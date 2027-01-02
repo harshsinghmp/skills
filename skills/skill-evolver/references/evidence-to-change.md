@@ -96,7 +96,13 @@ condition and continue independent public work; zero accessible hits are not pro
 that the unavailable collection is empty.
 
 **Competitors — load and execute:** `competitors-analysis` → **Entry Router** for
-the applicable Discover/Ingest/Profile/Landscape/Update work. For mechanism claims,
+the applicable code-backed Discover/Ingest/Profile/Landscape/Update work. Check
+its actual entry scope before handing off: for manual/native or market comparisons
+without code, inspect original documentation, supplied observations and task
+probes with available tools or an applicable research owner. Do not force cloning
+or claim that this source-analysis owner covers those tasks. Keep the same
+decision, counterevidence and benefit boundaries in the returned comparison.
+For code-backed mechanism claims,
 load its Repository Fact Gathering route and `references/mechanism_evidence.md`:
 bind the comparison baseline, trace the decisive mechanism lifecycle and state
 evidence depth. Pass the actual task surface, fixed source candidates/edition,
@@ -138,6 +144,11 @@ minimal delta, target ref, frozen business criterion, supported jobs and runtime
 defaults/side effects. Return the exact source/diff, preservation dispositions,
 affected task-result checks and remaining gaps. Do not infer heavy evaluation
 authorization from the tier or substitute a made artifact for the original result.
+
+When selecting checks for changed side effects, artifact recovery or prerequisite
+handling, use the matching [behavior replay cases](behavior-replay-cases.md).
+Select only the affected cases; their supplied observations exercise the
+executor's decisions and do not replace the actual target's consumer run.
 
 Use the target's actual execution Skill for consumer and recovery validation
 within authorization. For authorized publication or local availability, execute

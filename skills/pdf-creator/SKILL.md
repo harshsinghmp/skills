@@ -14,18 +14,35 @@ Create professional PDF documents from markdown with Chinese font support and th
 For an existing `.docx` source, use `docx-creator/references/word-to-pdf.md` instead.
 Choose by the authoritative input as well as the output suffix.
 
+When adapting a manufacturer PDF manual into a concise Chinese illustrated
+recipient guide, read [the illustrated-manual workflow](references/illustrated-manual.md)
+before drafting. Continue through this Skill's normal theme, backend and
+visual self-check requirements after assembling the Markdown source.
+
+For source changes, follow [maintainer testing](references/maintainer-testing.md)
+for the complete test environment and native-backend acceptance. Keep this
+source-checkout workflow separate from ordinary installed-Skill use.
+
 ## Quick Start
 
 Every `scripts/…` path below is **relative to this skill's own directory** — run the commands from there, or substitute the absolute path. Running them from the directory holding your markdown fails with `Failed to spawn: 'scripts/md_to_pdf.py'`. Omitting the output path is allowed and derives it from the input's basename (`input.md` → `input.pdf`, in the input's directory).
 
+Keep relative image paths relative to the input Markdown file's directory.
+The converter uses that directory for both backends, including when its
+temporary HTML and the command's working directory are elsewhere.
+
 ```bash
-# Default theme (formal: Songti SC + black/grey, A4 print)
+# Default theme
 uv run --with weasyprint scripts/md_to_pdf.py input.md output.pdf
 
-# Warm theme (training: PingFang SC + terra cotta)
+# Source directory and filename containing spaces and Chinese
+uv run --with weasyprint scripts/md_to_pdf.py \
+  "guide source/操作指南.md" "guide source/操作指南.pdf"
+
+# Use a named theme
 uv run --with weasyprint scripts/md_to_pdf.py input.md --theme warm-terra
 
-# Mobile theme (narrow page, large font — for phone reading / WeChat sharing)
+# Mobile theme
 uv run --with weasyprint scripts/md_to_pdf.py input.md --theme mobile
 
 # Batch convert all markdown files with a specific theme
@@ -40,15 +57,9 @@ python scripts/md_to_pdf.py --list-themes dummy.md
 
 ## Themes
 
-Stored in `themes/*.css`. Each theme is a standalone CSS file.
-
-| Theme | Page Size | Font | Color | Best for |
-|-------|-----------|------|-------|----------|
-| `default` | A4 | Songti SC + Heiti SC | Black/grey | Legal docs, contracts, formal reports |
-| `cjk-auto` | A4 | Songti SC + Heiti SC | Black/grey | Tables with uneven column content (course schedules, itemized lists) |
-| `warm-terra` | A4 | PingFang SC | Terra cotta (#d97756) + warm neutrals | Course outlines, training materials, workshops |
-| `warm-terra-menu` | A4 | PingFang SC | Terra cotta (#d97756) + warm neutrals | warm-terra variant hardened for module menus/lists: 2-column long-text tables wrap without first-column overflow + Menlo unicode-range keeps CJK inline-code from rendering blank in Preview/Adobe |
-| `mobile` | 148mm × 210mm | PingFang SC | Terra cotta + warm neutrals | Phone reading, WeChat sharing, on-the-go reference |
+Use `--list-themes` from Quick Start to read the available theme names and
+descriptions. Read [`themes/*.css`](themes/) for page geometry, font
+stacks, colors and per-theme layout rules.
 
 To create a new theme: copy `themes/default.css`, modify, save as `themes/your-theme.css`.
 
@@ -56,12 +67,12 @@ To create a new theme: copy `themes/default.css`, modify, save as `themes/your-t
 
 | Scenario | Recommended Theme | Why |
 |----------|-------------------|-----|
-| Print on A4 paper, handouts, contracts | `default` | Standard page size, formal typography |
-| Training materials, course outlines | `warm-terra` | Warm accent color, readable for workshop contexts |
-| Send via WeChat, read on phone | `mobile` | Narrow page (148mm), 15px font, 1.9 line-height — comfortable on small screens |
+| Print on A4 paper, handouts, contracts | `default` | [Print layout](themes/default.css) |
+| Training materials, course outlines | `warm-terra` | [Training layout](themes/warm-terra.css) |
+| Send via WeChat, read on phone | `mobile` | [Phone layout](themes/mobile.css) |
 | Both print AND mobile needed | Run twice with different themes | The skill is fast; generate both versions |
 
-**Decision rule:** If the user does not specify, default to `warm-terra` for training/course content and `default` for formal documents — but pick `cjk-auto` over `default` when the document's tables have uneven column content (schedules, itemized lists), which is what that theme's `table-layout: auto` exists for. Ask "是否需要手机版？" only when the output channel is unclear.
+**Decision rule:** If the user does not specify, default to `warm-terra` for training/course content and `default` for formal documents — but pick [`cjk-auto`](themes/cjk-auto.css) over `default` when the document's tables have uneven column content (schedules, itemized lists). Ask "是否需要手机版？" only when the output channel is unclear.
 
 ## Backends
 
@@ -76,7 +87,7 @@ Routing is pinned by `scripts/tests/test_backend_routing.py`. A theme you add yo
 | Backend | Install | Pros | Cons |
 |---------|---------|------|------|
 | `weasyprint` | `pip install weasyprint` | Precise CSS rendering, no browser needed, does not clip overflow | Subsets PingFang SC as CID Type 0C — unreadable in Preview/Adobe |
-| `chrome` | Google Chrome installed | Zero Python deps, renders PingFang correctly | **Clips anything past the @page box** (see below) |
+| `chrome` | Google Chrome installed, or Microsoft Edge on Windows | Zero Python deps, renders PingFang correctly | **Clips anything past the @page box** (see below) |
 
 Override with `--backend chrome` or `--backend weasyprint`; an explicit flag always wins over auto-detection.
 
@@ -86,7 +97,7 @@ Override with `--backend chrome` or `--backend weasyprint`; an explicit flag alw
 
 Chrome wraps each page in a `re W* n` clip path at the `@page` content box. Content past that box is still in the PDF's object layer but is **never painted**. Measured on A4 with `margin: 2.5cm 2cm 2cm 2cm`: the clip path ends at **538.90pt**, while the table's right border sits at **545.18pt** — so the border is silently amputated.
 
-**This is not a "wide table" problem — under `default` and `cjk-auto` it is every table.** Those themes set `table { table-layout: fixed; width: 100% }`, so a two-column table spans the same full content width as a ten-column one and lands its right border at the same 545.18pt. Measured: a trivial `| 周一 | 周二 |` table clips identically to a six-column fee schedule. Content width is irrelevant; the theme's own `width: 100%` plus cell padding is what crosses the line.
+**This is not a "wide table" problem — under `default` and `cjk-auto` it is every table.** Both themes set `table { width: 100% }`; `default` uses fixed columns, while `cjk-auto` overrides the typography patch with content-aware auto layout. A two-column table still spans the full content width. Measured: a trivial `| 周一 | 周二 |` table clips identically to a six-column fee schedule. Content width is irrelevant; the theme's own `width: 100%` plus cell padding is what crosses the line.
 
 The overflow itself is **by design**: the CJK typography layer sets `overflow-wrap: normal` precisely so content overflows rather than breaking mid-token (see "CJK Typography" below). That trade-off is safe under weasyprint and destructive under Chrome.
 
@@ -126,7 +137,7 @@ The reference is a measuring stick, never a deliverable — it may well have the
 
 The count comparison, in both directions: fewer rules than the reference means the renderer dropped some; more means the arguments are swapped or the two files are not the same document. Counts rather than positions, and document-wide rather than per page, because the two backends break the same source differently — measured on one 60-row CJK table, whose row content decides where the breaks land: 5 pages vs 3 for `default`, 3 vs 15 for `warm-terra-menu`, with the rule counts identical throughout.
 
-Calibrated across 5 themes × single- and multi-page × both argument orders, 20 runs: the 12 pairs containing no clipped file pass in both orders, and the 8 that do are caught in both orders. Separately, 14 real markdown documents × 2 themes = 28 single-file runs, zero false positives.
+Calibrated across 5 themes × single- and multi-page × both argument orders: the 12 pairs containing no clipped file pass in both orders, and the 8 that do are caught in both orders. Separately, 14 real markdown documents × 2 themes, zero false positives.
 
 ## Batch Convert
 
@@ -157,7 +168,7 @@ uv run --with pdfplumber --with pillow --with numpy \
 | Chrome `--print-to-pdf` | Default header/footer appears (filename, date, URL, page numbers) | Passes `--no-pdf-header-footer` |
 | Chrome `--print-to-pdf` on macOS | Chrome can write the PDF and then never exit (Chrome 154 does so whenever it is given `--user-data-dir`), so the command hangs; a killed Chrome also leaves a copy of the Chrome app in a temporary directory | Stops Chrome once the PDF ends in `%%EOF`, gives up after a timeout, and passes `--disable-features=MacAppCodeSignClone` |
 | No post-render check | "Exit code 0" assumed success; rendering bugs hidden | Auto-generates per-page PNG previews + typography lint |
-| No theme system | One-size-fits-all; phone reading impossible | Three curated themes (default / warm-terra / mobile) |
+| No theme system | One-size-fits-all; phone reading impossible | [Theme selection](#print-vs-mobile-choose-the-right-theme) |
 | `batch_convert.py` missing | Writing ad-hoc loops, inconsistent flags | Built-in batch mode with `--theme` support |
 
 **Rule:** For Markdown → PDF, use this skill rather than manual pandoc/Chrome commands.
@@ -177,13 +188,17 @@ For existing Word/WPS → PDF, use the docx-creator route above.
 
 **Table column 1 with short label gets mid-broken** (e.g. `4/28（周|二）下|午`): pandoc auto-emits `<colgroup><col style="width:X%">` from dash counts in the markdown separator row. For `| ----- | --- | --- | -------- |` (uneven dash widths), pandoc allocates col 1 ~17% — too narrow for a 9-char CJK label. Inline `style=""` beats external CSS at equal specificity, so `td:first-child { width:... }` is silently shadowed. Fix is in default theme: `table colgroup col { width: auto !important }` neutralizes pandoc's hint, letting `table-layout: fixed` distribute equally (25% per column for a 4-col table). To verify: `pandoc input.md -t html | grep colgroup` — if it shows `<col style="width:X%">`, the bug applies. **Scope:** the neutralizer lives only in `default.css`; `warm-terra` and `mobile` themes use different strategies (nowrap on th/td with last-child wrap, and full-flow wrap respectively) and intentionally omit it. The neutralizer is locked in by `scripts/tests/test_cjk_tables.py::test_default_theme_neutralizes_pandoc_colgroup_hint`.
 
+**Mobile narrow-page tables (`mobile` theme, 148mm wide)**: `themes/mobile.css` uses `!important` overrides (`table-layout: auto`, `white-space: normal`, `word-break: normal`, `overflow-wrap: anywhere`) so the auto-injected Layer 1 `keep-all` / `overflow-wrap: normal` patch cannot cause continuous CJK cells to overflow into adjacent columns on phone-width pages. Even with wrapping enabled, dense 4+ column CJK comparison tables read better on phones when restructured into bullet lists; and because `scripts/check_table_borders.py` verifies vertical rule ink rather than inter-column text overlap, reading the generated preview PNGs remains mandatory.
+
 ## Visual Self-Check (MANDATORY — Do Not Skip)
 
-**This is not optional.** After every PDF generation, the script automatically:
+**Visual inspection is mandatory.** When automatic self-checks run, the script
+performs them in this order:
 
-1. Converts each page to PNG via `pdftoppm` (poppler-utils) into a `<pdf-name>/` subdirectory under the **system temp dir** (NOT next to the PDF — previews are a throwaway self-check artifact and must never linger in your working tree / git repo). The exact path is printed after the run as `Previews: <path>/page-NN.png`; the files themselves are `page-1.png`, `page-2.png`, … with no zero padding
-2. Prints a structured self-check checklist reminding the caller to visually inspect each page
-3. Runs typography lint to detect CJK line-break anti-patterns
+1. Run [typography lint](#layer-2-typography-lint-post-render-detection-catches-the-rest)
+   under its stated prerequisite conditions.
+2. Convert each page to PNG via `pdftoppm` (poppler-utils) into a `<pdf-name>/` subdirectory under the **system temp dir** (NOT next to the PDF — previews are a throwaway self-check artifact and must never linger in your working tree / git repo). Read the printed `Previews:` directory and existing `First page:` path. Poppler may zero-pad page numbers according to the page count; enumerate the actual `page-*.png` files instead of constructing filenames.
+3. Print the structured self-check checklist for page inspection.
 
 **Why mandatory**: "PDF generated cleanly" ≠ "rendering matches markdown intent". Common silent failures include:
 - Paragraphs collapsing into one (CommonMark soft-break on consecutive non-blank lines)
@@ -193,15 +208,18 @@ For existing Word/WPS → PDF, use the docx-creator route above.
 - Code block garbling
 - Chrome default headers/footers (if bypassed this skill)
 
-**Workflow**, at the pause point between generating and delivering — two steps, and the second is not covered by the first:
+**Workflow**, at the pause point between generating and delivering:
 
-1. **Read the pages.** `Read` each `page-N.png` at the printed `Previews:` path and verify against the markdown source. If anything renders differently from intent, **fix the markdown** (use `- ` real lists instead of pseudo-lists, insert blank lines, restructure tables) and rerun. The script does NOT silently "fix" non-standard markdown — that would mask the signal that the source is wrong, causing the same markdown to render incorrectly in other processors (Obsidian, GitHub, VS Code preview).
+1. **Read the pages.** Enumerate and `Read` each actual PNG in the printed `Previews:` directory and verify against the markdown source. If anything renders differently from intent, **fix the markdown** (use `- ` real lists instead of pseudo-lists, insert blank lines, restructure tables) and rerun. The script does NOT silently "fix" non-standard markdown — that would mask the signal that the source is wrong, causing the same markdown to render incorrectly in other processors (Obsidian, GitHub, VS Code preview).
 
 2. **If the document has any table, run `scripts/check_table_borders.py` on the PDF** — and if the render went through Chrome, run its `--reference` form, which is the only form that is a verdict there (both forms are in "Chrome clips, it does not merely overflow" above). Step 1 cannot substitute for this. The missing border reads as a styling choice, and the checklist in step 1 primes you to look for text cut off, which is exactly what does not happen. Do not deliver a PDF with tables on the strength of step 1 alone.
 
-Neither step catches everything. The PNGs come from `pdftoppm`, which renders CID Type 0C fonts that macOS Preview and Adobe Reader show as blanks — so a font-embedding defect can look perfect in step 1 and be unreadable on the recipient's machine. That one is handled by theme routing, not by looking (see "Backends"); the check to run by hand is in Troubleshooting under "Inline code with mixed CJK + ASCII".
+3. **Check executable command copying when the PDF contains commands.** As the author, extract the command block from the final PDF (for example with `pdftotext -layout`), excluding prose and page footers while preserving its line breaks. Compare it with the Markdown source for tokens, quotes, pipes, redirections and continuation semantics. Visible code is not proof of faithful copying: a wrapped line can become a separate command or put `|` at the start of a new shell statement. For shell, `sh -n` checks syntax only; it cannot prove the arguments or redirection targets are unchanged. Use a harmless argument-capture stub when that meaning needs an execution check. If wrapping changes a command, manually add explicit continuations at safe boundaries in the source, rebuild, and extract the final PDF again. Do not insert backslashes automatically, change all code blocks to `nowrap`, or execute live diagnostic commands merely to test copying. This comparison is author-run; the script's checklist does not enforce it.
 
-**Disable** with `--no-preview` for batch / non-interactive runs:
+These checks do not catch everything. The PNGs come from `pdftoppm`, which renders CID Type 0C fonts that macOS Preview and Adobe Reader show as blanks — so a font-embedding defect can look perfect in step 1 and be unreadable on the recipient's machine. That one is handled by theme routing, not by looking (see "Backends"); the check to run by hand is in Troubleshooting under "Inline code with mixed CJK + ASCII".
+
+**Disable automated lint and previews** with `--no-preview` for batch /
+non-interactive runs. This does not waive the delivery checks above:
 
 ```bash
 python scripts/md_to_pdf.py input.md output.pdf --no-preview
@@ -211,13 +229,13 @@ python scripts/md_to_pdf.py input.md output.pdf --no-preview
 
 ## CJK Typography (default behavior)
 
-The script applies two layers of CJK-aware processing automatically — **without modifying the user's markdown source or theme CSS files**:
+The script applies CJK-aware processing automatically — **without modifying the user's markdown source or theme CSS files**:
 
-### Layer 1: CSS patch (auto-injected, fixes ~80% of cases)
+### Layer 1: CSS patch (auto-injected)
 
 `_load_theme()` appends a CJK typography CSS patch to the loaded theme CSS. The patch:
 
-- `table { table-layout: fixed; width: 100% }` — equal column widths prevent weasyprint auto-layout from squeezing one column to ~10% width when an adjacent column has 5x more content
+- `table { table-layout: fixed; width: 100% }` — equal column widths prevent weasyprint auto-layout from squeezing one column to ~10% width when an adjacent column has 5x more content. The `cjk-auto` theme overrides this with `table-layout: auto !important` and `white-space: normal !important` on cells, allocating content-aware widths while letting long cells wrap; `mobile` likewise overrides Layer 1 with `table-layout: auto !important`, `white-space: normal !important`, `word-break: normal !important`, and `overflow-wrap: anywhere !important` so narrow 148mm pages never let continuous CJK runs collide across columns.
 - `td, th { word-break: keep-all; overflow-wrap: normal; line-break: strict }` — don't slice CJK characters apart. The deliberate trade-off encoded by `overflow-wrap: normal` (not `break-word`) is to let content overflow slightly rather than fall back to mid-token breaks — rationale documented in the `CJK typography patch (auto-injected` comment block in `md_to_pdf.py` and locked in by `scripts/tests/test_cjk_tables.py`
 - `th { white-space: nowrap }` — short headers stay one line for predictable column widths
 
@@ -225,7 +243,7 @@ This silently fixes the most common anti-pattern (cell content forcibly wrapped 
 
 ### Layer 2: Typography lint (post-render detection, catches the rest)
 
-After PDF generation, the script runs `pdftotext -layout` per page and scans for known CJK anti-patterns per "中文文案排版指北" (Chinese typography style guide):
+After PDF generation, when previews are enabled and both `pdfinfo` and `pdftotext` are available, the script runs `pdftotext -layout` per page and scans for known CJK anti-patterns per "中文文案排版指北" (Chinese typography style guide). If either tool is missing, skip this optional lint:
 
 - Single CJK character alone on a line (cell still too narrow even after Layer 1)
 - Line ending with `（` followed by content next line (broken bracket pair)
@@ -240,7 +258,7 @@ Findings are printed to stderr with page+line locations. They are **warnings, no
 
 ### Why not silently auto-fix everything?
 
-Layer 2 deliberately does NOT modify the markdown. Per CLAUDE.md "禁止隐式行为" rule: silently rewriting non-standard markdown (e.g. expanding pseudo-lists into real lists) would mask the signal that the source is wrong, causing the same markdown to render incorrectly in other processors. Layer 1 is acceptable because it patches **rendering behavior** for already-standard markdown (a standard table that weasyprint happens to render imperfectly for CJK), not the markdown source itself.
+Layer 2 deliberately does NOT modify the markdown. Silently rewriting non-standard markdown (e.g. expanding pseudo-lists into real lists) would mask the signal that the source is wrong, causing the same markdown to render incorrectly in other processors. Layer 1 is acceptable because it patches **rendering behavior** for already-standard markdown (a standard table that weasyprint happens to render imperfectly for CJK), not the markdown source itself.
 
 ### Known limitations
 
